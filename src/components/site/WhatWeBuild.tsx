@@ -1,0 +1,339 @@
+import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
+import { Button, CONTACT_HREF, Eyebrow, Heading, Section } from "@/components/system";
+import {
+  BillingMock,
+  CrmMock,
+  ErpMock,
+  SitesMock,
+  WhatsAppMock,
+} from "@/components/site/WhatWeBuildMockups";
+import { PREVIEW_PRODUCTS, PREVIEW_SERVICES } from "@/data/preview-landing";
+import { cn } from "@/lib/utils";
+
+type Tab = {
+  id: string;
+  label: string;
+  /** One-line outcome. */
+  outcome: string;
+  points: readonly [string, string, string];
+  /** Service page the "Open this service" button goes to. */
+  slug: string;
+  /** What the mockup shows, read out in place of the (decorative) mockup text. */
+  description: string;
+  mockup: ReactNode;
+};
+
+const TABS: readonly Tab[] = [
+  {
+    id: "erp",
+    label: "ERP",
+    outcome: PREVIEW_PRODUCTS[0].line,
+    points: [
+      "Live stock with low-stock alerts",
+      "Orders, jobs and dispatch in one view",
+      "Daily and monthly reports, no spreadsheet",
+    ],
+    slug: "erp",
+    description:
+      "Sample ERP dashboard with order and revenue tiles, a weekly revenue and orders chart, and a recent orders table.",
+    mockup: <ErpMock />,
+  },
+  {
+    id: "crm",
+    label: "CRM",
+    outcome: PREVIEW_PRODUCTS[1].line,
+    points: [
+      "Every lead in one pipeline",
+      "Follow-up reminders that do not slip",
+      "Full history for each customer",
+    ],
+    slug: "crm",
+    description:
+      "Sample CRM pipeline with four stages, from new leads to won deals, and a lead card in each.",
+    mockup: <CrmMock />,
+  },
+  {
+    id: "billing",
+    label: "Billing",
+    outcome: PREVIEW_PRODUCTS[2].line,
+    points: [
+      "GST-ready invoices in seconds",
+      "Receipts and dues tracked per customer",
+      "Monthly books ready for your accountant",
+    ],
+    slug: "billing-accounting",
+    description:
+      "Sample GST tax invoice with rupee line items, a subtotal, an 18 percent GST row and a total.",
+    mockup: <BillingMock />,
+  },
+  {
+    id: "whatsapp",
+    label: "WhatsApp",
+    outcome: PREVIEW_SERVICES[2].line,
+    points: [
+      "Order and booking confirmations",
+      "Instant answers to common questions",
+      "Hand-off to your team when needed",
+    ],
+    slug: "whatsapp-automation",
+    description:
+      "Sample WhatsApp chat where a customer places an order, confirms it and pays.",
+    mockup: <WhatsAppMock />,
+  },
+  {
+    id: "sites",
+    label: "Websites & apps",
+    outcome: `${PREVIEW_SERVICES[0].line} ${PREVIEW_SERVICES[1].line}`,
+    points: [
+      "Fast, mobile-first websites",
+      "Custom apps for staff and customers",
+      "Built to turn visits into enquiries",
+    ],
+    slug: "websites",
+    description:
+      "Sample website in a browser frame next to a phone showing a customer orders app.",
+    mockup: <SitesMock />,
+  },
+];
+
+export function WhatWeBuild() {
+  const [index, setIndex] = useState(0);
+  const mobileListRef = useRef<HTMLDivElement>(null);
+  const active = TABS[index];
+
+  // On phones/tablets the pills scroll sideways. Bring the chosen pill into view without moving the page.
+  useEffect(() => {
+    const list = mobileListRef.current;
+    const tab = list?.querySelector<HTMLElement>('[aria-selected="true"]');
+    if (!list || !tab || list.scrollWidth <= list.clientWidth) return;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    list.scrollTo({
+      left: tab.offsetLeft - (list.clientWidth - tab.offsetWidth) / 2,
+      behavior: reduce ? "auto" : "smooth",
+    });
+  }, [index]);
+
+  const onKeyDown = (prefix: "svc-tab" | "svc-pill") => (event: KeyboardEvent<HTMLDivElement>) => {
+    const last = TABS.length - 1;
+    let next = index;
+    if (event.key === "ArrowDown" || event.key === "ArrowRight") next = index === last ? 0 : index + 1;
+    else if (event.key === "ArrowUp" || event.key === "ArrowLeft") next = index === 0 ? last : index - 1;
+    else if (event.key === "Home") next = 0;
+    else if (event.key === "End") next = last;
+    else return;
+    event.preventDefault();
+    setIndex(next);
+    document.getElementById(`${prefix}-${TABS[next].id}`)?.focus();
+  };
+
+  return (
+    // cta={false}: both "Open this service" and "Get a Quote" live side-by-side inside the active tab panel.
+    <Section id="services" label="Services" tone="tint" pad="compact" cta={false}>
+      {/* Header row: eyebrow + heading left, "See all services" bottom-aligned right on desktop */}
+      <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+        <div className="min-w-0">
+          <Eyebrow>17+ services</Eyebrow>
+          <Heading
+            size="h1"
+            as="h2"
+            text="What we build, for businesses."
+            accent="for businesses"
+            className="mt-2 max-w-4xl"
+          />
+        </div>
+        <Button
+          variant="secondary"
+          to="/services"
+          arrow
+          className="self-start lg:self-auto"
+        >
+          See all services
+        </Button>
+      </div>
+
+      {/* Content grid: 12 columns on desktop (5 left rail / 7 right stage), equal height via items-stretch */}
+      <div className="mt-5 grid gap-6 lg:mt-6 lg:grid-cols-12 lg:items-stretch lg:gap-8">
+        {/* LEFT RAIL (5 cols on desktop) */}
+        <div className="flex min-w-0 flex-col lg:col-span-5">
+          {/* Desktop vertical tablist: active tab expands in place to show outcome, bullets, and side-by-side CTAs */}
+          <div
+            role="tablist"
+            aria-label="What we build"
+            aria-orientation="vertical"
+            onKeyDown={onKeyDown("svc-tab")}
+            className="hidden flex-1 flex-col divide-y divide-tone-line border-y border-tone-line lg:flex"
+          >
+            {TABS.map((tab, tabIndex) => {
+              const on = tabIndex === index;
+              const tabId = `svc-tab-${tab.id}`;
+              const panelId = `svc-panel-${tab.id}`;
+              return (
+                <div key={tab.id} className={cn("flex flex-col py-2.5", on && "flex-1")}>
+                  <button
+                    id={tabId}
+                    type="button"
+                    role="tab"
+                    aria-selected={on}
+                    aria-controls={panelId}
+                    tabIndex={on ? 0 : -1}
+                    onClick={() => setIndex(tabIndex)}
+                    className="group flex w-full cursor-pointer items-center text-left focus-visible:outline-2 focus-visible:outline-offset-2"
+                  >
+                    <span
+                      className={cn(
+                        "inline-flex w-[15.5rem] shrink-0 items-center justify-between rounded-full px-5 py-2 font-display text-[clamp(1.25rem,1.45vw,1.6rem)] leading-[1.15] tracking-[-0.03em] transition-colors duration-200 motion-reduce:transition-none",
+                        on
+                          ? "bg-[#e11d48] text-white shadow-sm"
+                          : "border border-black/15 bg-white text-tone-fg group-hover:border-black/35",
+                      )}
+                    >
+                      <span className="truncate">{tab.label}</span>
+                      <span
+                        className={cn(
+                          "ml-2 size-2 shrink-0 rounded-full transition-opacity duration-200 motion-reduce:transition-none",
+                          on ? "bg-white opacity-100" : "bg-[#e11d48] opacity-0 group-hover:opacity-60",
+                        )}
+                        aria-hidden
+                      />
+                    </span>
+                  </button>
+
+                  <div
+                    id={panelId}
+                    role="tabpanel"
+                    aria-labelledby={tabId}
+                    aria-hidden={!on}
+                    className={cn(
+                      "grid transition-[grid-template-rows,opacity,visibility] duration-300 ease-out motion-reduce:transition-none",
+                      on ? "visible grid-rows-[1fr] opacity-100" : "invisible grid-rows-[0fr] opacity-0",
+                    )}
+                  >
+                    <div className="overflow-hidden">
+                      <div className="pt-3 pb-2 pl-2">
+                        <p className="type-body max-w-[46ch] text-tone-fg">{tab.outcome}</p>
+                        <ul className="mt-3 grid gap-1.5">
+                          {tab.points.map((point) => (
+                            <li key={point} className="type-caption flex items-start gap-2.5 text-tone-muted">
+                              <i className="mt-[0.45rem] size-1.5 shrink-0 rounded-full bg-tone-accent" aria-hidden />
+                              <span>{point}</span>
+                            </li>
+                          ))}
+                        </ul>
+                        <div className="mt-4 flex flex-wrap items-center gap-3">
+                          <Button to="/services/$slug" params={{ slug: tab.slug }}>
+                            Open this service
+                          </Button>
+                          <Button variant="secondary" href={CONTACT_HREF} arrow={false}>
+                            Get a Quote
+                          </Button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+
+          {/* Mobile & tablet (<1024px): snap-scrolling pill row + active panel directly underneath */}
+          <div className="lg:hidden">
+            <div
+              ref={mobileListRef}
+              role="tablist"
+              aria-label="What we build"
+              onKeyDown={onKeyDown("svc-pill")}
+              className="-mx-[var(--ds-pad-x)] flex snap-x snap-mandatory gap-2 overflow-x-auto px-[var(--ds-pad-x)] pb-1 [&::-webkit-scrollbar]:hidden [scrollbar-width:none]"
+            >
+              {TABS.map((tab, tabIndex) => {
+                const on = tabIndex === index;
+                return (
+                  <button
+                    key={tab.id}
+                    id={`svc-pill-${tab.id}`}
+                    type="button"
+                    role="tab"
+                    aria-selected={on}
+                    aria-controls="svc-mobile-panel"
+                    tabIndex={on ? 0 : -1}
+                    onClick={() => setIndex(tabIndex)}
+                    className={cn(
+                      "type-body inline-flex min-h-11 shrink-0 snap-start cursor-pointer items-center rounded-full border px-5 whitespace-nowrap transition-colors duration-200 motion-reduce:transition-none",
+                      on
+                        ? "border-[#e11d48] bg-[#e11d48] text-white"
+                        : "border-black/15 bg-white text-tone-fg hover:border-black/40",
+                    )}
+                  >
+                    {tab.label}
+                  </button>
+                );
+              })}
+            </div>
+
+            <div
+              id="svc-mobile-panel"
+              role="tabpanel"
+              aria-labelledby={`svc-pill-${active.id}`}
+              className="mt-5"
+            >
+              <div key={active.id} className="ds-enter">
+                <p className="type-body-lg max-w-[55ch] text-tone-fg">{active.outcome}</p>
+                <ul className="mt-4 grid gap-2">
+                  {active.points.map((point) => (
+                    <li key={point} className="type-body flex items-start gap-2.5 text-tone-muted">
+                      <i className="mt-[0.55rem] size-1.5 shrink-0 rounded-full bg-tone-accent" aria-hidden />
+                      <span>{point}</span>
+                    </li>
+                  ))}
+                </ul>
+                <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+                  <Button
+                    to="/services/$slug"
+                    params={{ slug: active.slug }}
+                    className="w-full sm:w-auto"
+                  >
+                    Open this service
+                  </Button>
+                  <Button
+                    variant="secondary"
+                    href={CONTACT_HREF}
+                    arrow={false}
+                    className="w-full sm:w-auto"
+                  >
+                    Get a Quote
+                  </Button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* RIGHT STAGE (7 cols on desktop): fixed-size stacked crossfade, equal height to left rail */}
+        <div
+          role="img"
+          aria-label={active.description}
+          className="@container relative isolate flex min-w-0 flex-col overflow-hidden rounded-[1.75rem] bg-[#0a0a0a] p-3 sm:p-4 lg:col-span-7 lg:h-full"
+        >
+          <div
+            className="pointer-events-none absolute -top-24 -right-16 size-72 rounded-full bg-[#e11d48]/25 blur-3xl"
+            aria-hidden
+          />
+          <div className="relative grid flex-1 grid-cols-[minmax(0,1fr)]" aria-hidden>
+            {TABS.map((tab, tabIndex) => (
+              <div
+                key={tab.id}
+                className={cn(
+                  "col-start-1 row-start-1 flex min-w-0 flex-col transition-[opacity,transform,visibility] duration-500 ease-out motion-reduce:transition-none",
+                  tabIndex === index
+                    ? "visible translate-y-0 opacity-100"
+                    : "invisible translate-y-3 opacity-0 motion-reduce:translate-y-0 max-lg:absolute max-lg:inset-x-0 max-lg:top-0",
+                )}
+              >
+                {tab.mockup}
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </Section>
+  );
+}

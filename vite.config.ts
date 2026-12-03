@@ -4,6 +4,27 @@ import tsConfigPaths from "vite-tsconfig-paths";
 import { tanstackStart } from "@tanstack/react-start/plugin/vite";
 import { nitro } from "nitro/vite";
 import viteReact from "@vitejs/plugin-react";
+import { SERVICE_GROUPS } from "./src/data/services";
+import { SERVICE_PAGES } from "./src/data/service-pages";
+
+/**
+ * Marketing routes are static content, so they are prerendered at build time and
+ * served from the CDN edge instead of running a server function on every request.
+ * `/services/$slug` is dynamic, so every slug is listed explicitly.
+ */
+const PRERENDER_PATHS = [
+  "/",
+  "/services",
+  "/work",
+  "/research",
+  "/careers",
+  "/privacy",
+  "/about",
+  "/products",
+  "/scan",
+  ...SERVICE_PAGES.map((item) => `/services/${item.slug}`),
+  ...SERVICE_GROUPS.map((group) => `/services/${group.slug}`),
+];
 
 export default defineConfig({
   plugins: [
@@ -11,9 +32,18 @@ export default defineConfig({
     tsConfigPaths({ projects: ["./tsconfig.json"] }),
     tanstackStart({
       server: { entry: "server" },
+      pages: PRERENDER_PATHS.map((path) => ({ path })),
+      prerender: {
+        enabled: true,
+        // Only the listed pages, not whatever links the crawler happens to find.
+        crawlLinks: false,
+        failOnError: true,
+      },
     }),
     nitro({
       preset: process.env.VERCEL ? "vercel" : "node-server",
+      // Anything that still renders on demand (404s, /scan/$slug) runs in Mumbai.
+      vercel: { functions: { regions: ["bom1"] } },
     }),
     viteReact(),
   ],

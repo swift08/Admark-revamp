@@ -4,16 +4,17 @@ import {
   Link,
   createRootRouteWithContext,
   useRouter,
+  useRouterState,
   HeadContent,
   Scripts,
 } from "@tanstack/react-router";
+import { useEffect } from "react";
 
 import { WhatsAppFloat } from "@/components/site/WhatsAppFloat";
-import { MassiveSchema } from "@/components/seo/MassiveSchema";
 import { GtmNoscript } from "@/components/analytics/GoogleTagManager";
 import { GtmRouteTracker } from "@/components/analytics/GtmRouteTracker";
 import { GTM_ID, getGtmBootstrapScript, isGtmConfigured } from "@/lib/gtm";
-import logoAdmark from "@/assets/logo-admark.webp";
+import { captureAttribution } from "@/lib/attribution";
 import appCss from "../styles.css?url";
 
 function NotFoundComponent() {
@@ -88,23 +89,15 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [
-      { rel: "icon", type: "image/webp", href: "/favicon.webp" },
+      { rel: "icon", type: "image/png", href: "/favicon.png?v=2" },
+      { rel: "icon", type: "image/webp", href: "/favicon.webp?v=2" },
       { rel: "stylesheet", href: appCss },
-      { rel: "preload", href: logoAdmark, as: "image", type: "image/webp" },
-      { rel: "preconnect", href: "https://fonts.googleapis.com" },
-      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "" },
+      // Self-hosted fonts (see styles.css). The two latin files cover all the text, so start them now.
+      { rel: "preload", href: "/fonts/bricolage-latin.woff2", as: "font", type: "font/woff2", crossOrigin: "anonymous" },
+      { rel: "preload", href: "/fonts/dm-sans-latin.woff2", as: "font", type: "font/woff2", crossOrigin: "anonymous" },
       ...(isGtmConfigured()
         ? [{ rel: "preconnect", href: "https://www.googletagmanager.com" as const }]
         : []),
-      {
-        rel: "preload",
-        href: "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;600;700;800&family=DM+Sans:opsz,wght@9..40,400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap",
-        as: "style",
-      },
-      {
-        rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;600;700;800&family=DM+Sans:opsz,wght@9..40,400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap",
-      },
     ],
     scripts: isGtmConfigured() && GTM_ID
       ? [
@@ -138,11 +131,17 @@ function RootShell({ children }: { children: React.ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const search = useRouterState({ select: (state) => state.location.searchStr });
+
+  // Ad attribution (utm_*, gclid, fbclid): saved on whatever page the visitor lands on, so it
+  // survives a first hop to /work or /about before they reach the contact form.
+  useEffect(() => {
+    captureAttribution();
+  }, [search]);
 
   return (
     <QueryClientProvider client={queryClient}>
       <GtmRouteTracker />
-      <MassiveSchema />
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <Outlet />
     </QueryClientProvider>

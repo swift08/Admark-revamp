@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://admarkdigitals.com/sitemap.xml
+Sitemap: https://www.admarkdigitals.com/sitemap.xml

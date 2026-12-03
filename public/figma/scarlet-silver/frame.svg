@@ -1,0 +1,26 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="1672" height="941" viewBox="0 0 1672 941" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="lavender-backdrop">
+<path id="Vector" d="M0 0H1672V941H0V0Z" fill="url(#paint0_linear_0_21)"/>
+<path id="Vector_2" opacity="0.67" d="M0 0H1672V941H0V0Z" fill="url(#paint1_radial_0_21)"/>
+<path id="Vector_3" opacity="0.7" d="M0 0H1672V941H0V0Z" fill="url(#paint2_radial_0_21)"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_21" x1="0" y1="0" x2="1500" y2="941" gradientUnits="userSpaceOnUse">
+<stop stop-color="#E9EAF3"/>
+<stop offset="0.48" stop-color="#DEDFEA"/>
+<stop offset="1" stop-color="#A7A7B8"/>
+</linearGradient>
+<radialGradient id="paint1_radial_0_21" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(1190 104.85) scale(720 410.4)">
+<stop stop-color="#FFE5E9"/>
+<stop offset="0.36" stop-color="#FFD1DC" stop-opacity="0.96"/>
+<stop offset="0.7" stop-color="#FFB0C2" stop-opacity="0.43"/>
+<stop offset="1" stop-color="#FFDCE7" stop-opacity="0"/>
+</radialGradient>
+<radialGradient id="paint2_radial_0_21" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(1632 423.45) scale(647 348.519)">
+<stop stop-color="#84000B"/>
+<stop offset="0.34" stop-color="#D3132E"/>
+<stop offset="0.62" stop-color="#FF6179" stop-opacity="0.83"/>
+<stop offset="1" stop-color="#FF9CAF" stop-opacity="0"/>
+</radialGradient>
+</defs>
+</svg>

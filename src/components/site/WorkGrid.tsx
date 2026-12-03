@@ -84,7 +84,11 @@ function CoverflowCard({ card, active }: { card: WorkShowcase; active: boolean }
     <article className="relative h-[22rem] w-[13.5rem] overflow-hidden rounded-2xl border border-border-dim bg-surface sm:h-[26rem] sm:w-[16rem]">
       <img
         src={card.image}
-        alt=""
+        alt={card.imageAlt}
+        width={card.imageWidth}
+        height={card.imageHeight}
+        loading="lazy"
+        decoding="async"
         className="absolute inset-0 h-full w-full object-cover"
         draggable={false}
       />

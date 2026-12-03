@@ -33,6 +33,11 @@ export type WorkShowcase = {
   tag: string;
   body: string;
   image: string;
+  /** Intrinsic size of `image`, so the browser can reserve space before it loads. */
+  imageWidth: number;
+  imageHeight: number;
+  /** Describes what the picture shows. */
+  imageAlt: string;
   url: string;
 };
 
@@ -107,7 +112,11 @@ export const WORK_SHOWCASE: WorkShowcase[] = [
     name: "Manufacturing",
     tag: "ERP · Operations",
     body: "Shop-floor systems and production tooling built around real workflows — not templates.",
-    image: "/work/work-manufacturing.png",
+    image: "/work/work-manufacturing.webp",
+    imageWidth: 600,
+    imageHeight: 900,
+    imageAlt:
+      "Close-up of machined steel flanges on a workbench in front of a CNC machining centre in a dimly lit factory",
     url: "/work",
   },
   {
@@ -115,7 +124,11 @@ export const WORK_SHOWCASE: WorkShowcase[] = [
     name: "SaaS Platforms",
     tag: "Product · Scale",
     body: "Multi-tenant products with clean architecture, billing-ready foundations, and room to grow.",
-    image: "/work/work-saas.png",
+    image: "/work/work-saas.webp",
+    imageWidth: 600,
+    imageHeight: 900,
+    imageAlt:
+      "Laptop on a dark desk showing an analytics dashboard with line, bar and donut charts, with more chart panels floating beside it",
     url: "https://rexu.in/",
   },
   {
@@ -123,7 +136,11 @@ export const WORK_SHOWCASE: WorkShowcase[] = [
     name: "Beauty & Salon",
     tag: "Brand · Bookings",
     body: "Polished digital presence for wellness and salon brands that need to convert walk-ins online.",
-    image: "/work/work-salon.png",
+    image: "/work/work-salon.webp",
+    imageWidth: 600,
+    imageHeight: 900,
+    imageAlt:
+      "Bright salon interior with a marble vanity, a vase of roses and skincare bottles, and styling chairs reflected in a tall arched mirror",
     url: "/work",
   },
   {
@@ -131,7 +148,11 @@ export const WORK_SHOWCASE: WorkShowcase[] = [
     name: "Infrastructure",
     tag: "Web · Corporate",
     body: "Authoritative sites for builders and infrastructure firms — clear, credible, conversion-led.",
-    image: "/work/work-infrastructure.png",
+    image: "/work/work-infrastructure.webp",
+    imageWidth: 600,
+    imageHeight: 900,
+    imageAlt:
+      "Concrete and steel building under construction at sunset, with scaffolding and an exposed steel frame against an orange and purple sky",
     url: "https://www.vividinfrastructures.com/",
   },
   {
@@ -139,7 +160,11 @@ export const WORK_SHOWCASE: WorkShowcase[] = [
     name: "Drones & Aerospace",
     tag: "Web · Brand",
     body: "High-ambition digital platforms for aerospace and drone companies ready to look the part.",
-    image: "/work/work-aerospace.png",
+    image: "/work/work-aerospace.webp",
+    imageWidth: 600,
+    imageHeight: 900,
+    imageAlt:
+      "Black camera drone with a gimbal and a red navigation light hovering inside a dark hangar lit in blue",
     url: "https://dronarkaerospace.com",
   },
 ];

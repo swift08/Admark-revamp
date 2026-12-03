@@ -1,82 +1,67 @@
-# AdMark Digitals - Full Context Documentation
+# AdMark Digitals
 
-## 1. Company Overview
-AdMark Digitals is a premier software development agency and digital infrastructure studio headquartered in Saraswathipuram, Mysore, with operational footprints in Bengaluru and Hyderabad. The agency operates with a research-first philosophy, building custom software, scalable SaaS products, bespoke ERP systems, and high-performance websites for startups and MSMEs.
+## Company
 
-Founded by a coalition of young entrepreneurs and operators from Mysore—including Tejasvi Jois (CEO), Harshith V. Malipatil (COO), Revanth Kumar S (CTO), and Prajwal B. P. (CFO)—the agency merges technical excellence with strong business fundamentals. The founders are notable achievers from ATME College of Engineering and are prominent figures in the Mysore tech startup ecosystem.
+AdMark Digitals is a research-led digital studio. It designs and builds websites, SaaS products, custom ERP and internal software, and the systems around them, for startups and enterprises.
 
-## 2. Core Capabilities & Service Pillars
-AdMark Digitals groups its capabilities into five distinct pillars:
+The studio is based at one office:
 
-### 2.1 Digital Infrastructure (Web & Apps)
-- Enterprise-grade Web Applications
-- React, Next.js, and TanStack Router based Frontends
-- Custom CMS and Headless Commerce Solutions
-- Cross-platform Mobile Applications (React Native, Flutter)
-- High-conversion Landing Pages with advanced animations (Lenis, GSAP, Framer Motion)
+Prashanth Plaza, 5th Cross, 4th Main, Saraswathipuram, Mysuru 570009, Karnataka, India
 
-### 2.2 Artificial Intelligence & Automation
-- Custom AI/ML Solutions tailored for local business logic
-- Python-based backend pipelines for data processing
-- Workflow automation scripts integrating multiple APIs
-- Predictive analytics for logistics and manufacturing
+People also work from Bengaluru and Hyderabad. Those are teams, not offices, and there is no second street address.
 
-### 2.3 SaaS & ERP Systems
-- Bespoke Enterprise Resource Planning (ERP) tools for Manufacturing and Logistics
-- White-labeled SaaS platforms designed for multi-tenant scalability
-- Real-time inventory management and supply chain tracking
+The team named on the site is Tejasvi Jois (CEO), Harshith V. Malipatil (COO), Revanth Kumar S (CTO) and Prajwal B. P. (CFO).
 
-### 2.4 Safety Technology
-AdMark Digitals is heavily invested in safety tech through its sister initiatives and brands (e.g., REXU, Safewheels).
-- Emergency safety platforms with QR-based digital shields
-- Fleet safety software and driver monitoring solutions
-- Employee and women safety technology systems
+## What the studio builds
 
-### 2.5 Talent & Mentorship
-- Mentoring final year computer science engineering students from ATME and other Mysore colleges.
-- Providing project development guidance for academic requirements.
-- Offering structured internships across engineering, design, and operations.
+Work is grouped into five pillars. Each has its own page.
 
-## 3. The Process (From Research to Launch)
-AdMark operates on a strict, predictable six-stage process to eliminate scope creep and ensure quality:
-1. **Discovery:** Auditing business models, market gaps, and user intent without assumptions.
-2. **Research:** Competitive teardowns, tracking user signals, and technical feasibility studies.
-3. **Strategy:** Wireframes, information architecture, conversion logic, and finalizing the tech stack.
-4. **Development:** Modular, version-controlled engineering against staged milestones using agile methodologies.
-5. **Testing:** Rigorous performance, security, accessibility, and end-to-end QA before release.
-6. **Launch & Scale:** Deployment, continuous monitoring, and scaling infrastructure as load demands.
+- Digital Solutions (https://www.admarkdigitals.com/services/digital-solutions): websites, apps, custom software and SaaS products, including business sites, e-commerce, admin dashboards and CRM or ERP systems.
+- AI and Intelligent Systems (https://www.admarkdigitals.com/services/ai-intelligent-systems): predictive models, language and vision work, recommendation systems, WhatsApp chat agents, workflow automation and generative features. A model is only proposed when the process and the data justify it.
+- Data and Analytics (https://www.admarkdigitals.com/services/data-analytics): dataset collection, cleaning, structuring and annotation, plus dashboards and reporting.
+- Business Growth and Strategy (https://www.admarkdigitals.com/services/business-growth): market analysis, digital transformation advice, growth planning and process review. The written plan can be carried out with or without AdMark building it.
+- Workforce and Tech Hiring (https://www.admarkdigitals.com/services/workforce-solutions): developers, QA and DevOps added to a client's team, as staff augmentation, a dedicated team, a contract or a fixed project.
 
-## 4. Sectors Served
-The agency's architecture is versatile and industry-agnostic. Key sectors include:
-- Manufacturing
-- Infrastructure & Construction
-- Beauty, Salon, & Wellness
-- SaaS Startups
-- Events & Hospitality
-- Logistics & Transportation
-- Drones & Aerospace
-- Education & EdTech
-- Safety Tech
+A marketing site is usually a few weeks. A custom SaaS or ERP build is longer and depends on scope, integrations and how much research the work needs. Technical SEO (semantic markup, structured data, Core Web Vitals, a sitemap and metadata) is part of a build. Ongoing content and SEO work are scoped separately. Most clients stay on a monthly or quarterly agreement for monitoring, patches, scaling and further features.
 
-## 5. Technology Stack
-AdMark Digitals employs a modern, bleeding-edge tech stack to ensure maximum performance (LCP/TTFB) and developer experience.
-- **Frontend:** React 19, TypeScript, Tailwind CSS v4, TanStack Router (Start), Radix UI, Framer Motion, Lenis for smooth scrolling, Three.js & Postprocessing for WebGL rendering.
-- **Backend:** Node.js, Python, Nitro, H3, standard REST/GraphQL paradigms.
-- **Infrastructure:** Vercel for serverless deployment, GitHub for CI/CD, and edge-caching networks.
+## How an engagement runs
 
-## 6. Sister Brands & Ventures
-The AdMark ecosystem encompasses several distinct brands:
-- **REXU:** An emergency safety startup in India providing personal QR platforms and fleet safety software.
-- **Safewheels:** A logistics and mobility venture.
-- **Spice Trip:** A specialized platform/brand.
-- **Kapila Riverfront Resort:** Hospitality partner/brand.
-- **Alliance Square Properties:** Real estate partner/brand.
+Every build goes through the same six stages, and the client is told which stage the work is in.
 
-## 7. Contact & Operations
-- **Headquarters:** Prashanth Plaza, 5th Cross, 4th Main, Saraswathipuram, Mysuru 570009, Karnataka, India
-- **Additional Offices:** Bengaluru, Hyderabad
-- **Email:** tejasvijois@gmail.com
-- **Phone:** +91 96866 58055
+1. Discovery. The business model, the market gap and user intent are audited. Nothing is assumed.
+2. Research. Competitors, user signals and technical feasibility.
+3. Strategy. Wireframes, information architecture, conversion logic and a locked technology stack.
+4. Development. Modular, version-controlled work against staged milestones.
+5. Testing. Performance, security, accessibility and end-to-end checks before release.
+6. Launch and scale. Deploy, watch it, and scale the infrastructure as the load grows.
 
-## 8. Summary
-AdMark Digitals is not just an agency; it is a technology partner that translates business hypotheses into measurable outcomes. By focusing on metrics, performance, and rigorous engineering standards, they build digital assets that scale seamlessly for the modern enterprise.
+A project starts with the form at https://www.admarkdigitals.com/#contact. The studio replies within one business day.
+
+## Work already on the site
+
+The work page (https://www.admarkdigitals.com/work) and the homepage show:
+
+- REXU (https://rexu.in/), a safety platform. A QR on a vehicle or ID lets someone reach emergency contacts without installing an app.
+- Rent Flow, rent management for properties with more than one owner.
+- Dronark Aerospace (https://dronarkaerospace.com), a drone and aerospace company.
+- Vivid Infrastructures (https://www.vividinfrastructures.com/), an infrastructure firm in Mysore.
+- Naidile (https://www.naidile.com).
+- Nandini Decor (https://www.nandinidecor.com).
+- DEE Events (https://www.deeevents.in).
+
+Alliance Square (https://www.alliancesquare.com/) is shown on the homepage as a client the studio works with.
+
+## Careers
+
+Internships are listed at https://www.admarkdigitals.com/careers, across web development, UI and UX, business development and digital marketing. Roles are in Mysuru, Bengaluru or remote. Applicants use the contact form and name the role.
+
+## Contact
+
+- Email: info@admarkdigitals.com
+- Phone: +91 96866 58055
+- Phone: +91 96320 92273
+- WhatsApp: +91 96866 58055 (https://wa.me/919686658055)
+- Office: Prashanth Plaza, 5th Cross, 4th Main, Saraswathipuram, Mysuru 570009, Karnataka, India
+- Teams also in: Bengaluru and Hyderabad
+- LinkedIn: https://www.linkedin.com/company/admark-digitals
+- Site: https://www.admarkdigitals.com/

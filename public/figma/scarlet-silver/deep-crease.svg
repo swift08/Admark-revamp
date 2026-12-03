@@ -1,0 +1,25 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="887" height="958.019" viewBox="0 0 887 958.019" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="deep-crease" filter="url(#filter0_f_0_15)">
+<path id="Vector" d="M19 19.0192C278 17.0192 507 171.019 671 427.019C795 620.019 859 792.019 868 939.019H544C628 738.019 576 488.019 453 293.019C339 113.019 181 38.0192 19 19.0192Z" fill="url(#paint0_linear_0_15)"/>
+<path id="Vector_2" d="M417 256.019C563 424.019 654 648.019 624 839.019C618 879.019 606 914.019 589 939.019H773C739 674.019 628 416.019 417 256.019Z" fill="url(#paint1_linear_0_15)"/>
+</g>
+<defs>
+<filter id="filter0_f_0_15" x="0" y="2.05954e-09" width="887" height="958.019" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="9.5" result="effect1_foregroundBlur_0_15"/>
+</filter>
+<linearGradient id="paint0_linear_0_15" x1="357" y1="198.019" x2="810" y2="770.019" gradientUnits="userSpaceOnUse">
+<stop stop-color="#AC0010"/>
+<stop offset="0.3" stop-color="#540006"/>
+<stop offset="0.64" stop-color="#070102"/>
+<stop offset="1" stop-color="#010203"/>
+</linearGradient>
+<linearGradient id="paint1_linear_0_15" x1="594" y1="693.019" x2="749" y2="682.019" gradientUnits="userSpaceOnUse">
+<stop stop-color="#F1F1FC" stop-opacity="0.8"/>
+<stop offset="0.14" stop-color="#D8DBE9" stop-opacity="0.63"/>
+<stop offset="0.43" stop-color="#959AA9" stop-opacity="0.36"/>
+<stop offset="1" stop-color="#727985" stop-opacity="0"/>
+</linearGradient>
+</defs>
+</svg>

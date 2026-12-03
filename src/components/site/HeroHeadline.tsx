@@ -1,8 +1,8 @@
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { useEffect, useState } from "react";
+
 const PHRASES = [
   "SaaS that scales",
-  "digital foundations",
   "growth engines",
   "websites that convert",
 ] as const;
@@ -28,12 +28,15 @@ export function HeroHeadline({ className }: HeroHeadlineProps) {
   const phrase = PHRASES[index];
 
   return (
-    <h1 className={className}>
-      <span className="block">We build</span>
-      <span
-        className="relative block min-h-[1.05em] text-brand-red"
-        aria-live="polite"
-        aria-atomic="true"
+    <div className={className}>
+      <h1>
+        <span className="block">We build </span>
+        <span className="block text-brand-red">digital foundations </span>
+        <span className="block">that grow with you.</span>
+      </h1>
+      <div
+        className="relative mt-2 min-h-[1.05em] text-[0.62em] font-medium text-brand-red"
+        aria-hidden="true"
       >
         <AnimatePresence mode="wait" initial={false}>
           <motion.span
@@ -54,8 +57,7 @@ export function HeroHeadline({ className }: HeroHeadlineProps) {
             {phrase}
           </motion.span>
         </AnimatePresence>
-      </span>
-      <span className="block">that grow with you.</span>
-    </h1>
+      </div>
+    </div>
   );
 }

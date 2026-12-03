@@ -1,0 +1,28 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="888" height="936.033" viewBox="0 0 888 936.033" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="red-fold" filter="url(#filter0_f_0_18)">
+<path id="Vector" d="M8 8.03262C273 6.03262 504 96.0326 697 271.033C781 348.033 837 429.033 880 492.033V928.033H851C852 760.033 771 552.033 651 374.033C471 109.033 249 24.0326 8 8.03262Z" fill="url(#paint0_linear_0_18)"/>
+<path id="Vector_2" d="M8 8.03262C273 6.03262 504 96.0326 697 271.033C781 348.033 837 429.033 880 492.033V928.033H851C852 760.033 771 552.033 651 374.033C471 109.033 249 24.0326 8 8.03262Z" fill="url(#paint1_radial_0_18)"/>
+</g>
+<defs>
+<filter id="filter0_f_0_18" x="0" y="3.04474e-09" width="888" height="936.033" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="4" result="effect1_foregroundBlur_0_18"/>
+</filter>
+<linearGradient id="paint0_linear_0_18" x1="509" y1="146.033" x2="919" y2="800.033" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FF9CA9"/>
+<stop offset="0.12" stop-color="#FF4059"/>
+<stop offset="0.3" stop-color="#FF001E"/>
+<stop offset="0.51" stop-color="#EE0015"/>
+<stop offset="0.72" stop-color="#B60016"/>
+<stop offset="0.88" stop-color="#771526"/>
+<stop offset="1" stop-color="#5B535F"/>
+</linearGradient>
+<radialGradient id="paint1_radial_0_18" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(379 132.033) scale(489 293.4)">
+<stop stop-color="#FFF4F6" stop-opacity="0.93"/>
+<stop offset="0.13" stop-color="#FFC4D0" stop-opacity="0.64"/>
+<stop offset="0.48" stop-color="#FF566F" stop-opacity="0.2"/>
+<stop offset="1" stop-color="#FF001C" stop-opacity="0"/>
+</radialGradient>
+</defs>
+</svg>

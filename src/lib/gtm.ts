@@ -22,6 +22,22 @@ export function pushGtmPageView(payload: GtmPageViewPayload): void {
   window.dataLayer.push(payload);
 }
 
+export type LeadMethod = "form" | "phone" | "whatsapp";
+
+/** Fired from a user action. Never call this on page load. */
+export function pushGenerateLead(method: LeadMethod): void {
+  if (typeof window === "undefined") return;
+  window.dataLayer = window.dataLayer || [];
+  window.dataLayer.push({ event: "generate_lead", method });
+}
+
+/** Fired when a form is submitted (a user action, never on page load). `fields` carries extra context. */
+export function pushFormSubmit(formId: string, fields: Record<string, string | undefined> = {}): void {
+  if (typeof window === "undefined") return;
+  window.dataLayer = window.dataLayer || [];
+  window.dataLayer.push({ event: "form_submit", form_id: formId, ...fields });
+}
+
 declare global {
   interface Window {
     dataLayer?: Array<Record<string, unknown>>;

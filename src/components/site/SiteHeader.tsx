@@ -7,9 +7,8 @@ import { SERVICE_GROUPS } from "@/data/services";
 import { cn } from "@/lib/utils";
 
 const NAV_LINKS = [
-  { href: "/#process", label: "How we work", isRoute: false },
-  { to: "/work", label: "Work", isRoute: true },
-  { to: "/careers", label: "Careers", isRoute: true },
+  { to: "/work", label: "Work" },
+  { to: "/careers", label: "Careers" },
 ] as const;
 
 export function SiteHeader() {
@@ -109,25 +108,15 @@ export function SiteHeader() {
                 </div>
               </div>
             </div>
-            {NAV_LINKS.map((link) =>
-              link.isRoute ? (
-                <Link
-                  key={link.to}
-                  to={link.to}
-                  className="hover:text-foreground transition-colors"
-                >
-                  {link.label}
-                </Link>
-              ) : (
-                <a
-                  key={link.href}
-                  href={link.href}
-                  className="hover:text-foreground transition-colors"
-                >
-                  {link.label}
-                </a>
-              ),
-            )}
+            {NAV_LINKS.map((link) => (
+              <Link
+                key={link.to}
+                to={link.to}
+                className="hover:text-foreground transition-colors"
+              >
+                {link.label}
+              </Link>
+            ))}
             <a
               href="/#contact"
               className="inline-flex items-center gap-1.5 rounded-lg border border-brand-red bg-gradient-to-br from-black from-35% via-black to-brand-red px-4 py-2.5 text-sm font-medium text-white transition-[filter] hover:brightness-110"
@@ -217,27 +206,16 @@ export function SiteHeader() {
                 </li>
               ))}
             </ul>
-            {NAV_LINKS.map((link) =>
-              link.isRoute ? (
-                <Link
-                  key={link.to}
-                  to={link.to}
-                  className="min-h-11 py-3 text-base text-foreground border-b border-border-dim hover:text-brand-red transition-colors"
-                  onClick={closeMenu}
-                >
-                  {link.label}
-                </Link>
-              ) : (
-                <a
-                  key={link.href}
-                  href={link.href}
-                  className="min-h-11 py-3 text-base text-foreground border-b border-border-dim hover:text-brand-red transition-colors"
-                  onClick={closeMenu}
-                >
-                  {link.label}
-                </a>
-              ),
-            )}
+            {NAV_LINKS.map((link) => (
+              <Link
+                key={link.to}
+                to={link.to}
+                className="min-h-11 py-3 text-base text-foreground border-b border-border-dim hover:text-brand-red transition-colors"
+                onClick={closeMenu}
+              >
+                {link.label}
+              </Link>
+            ))}
             <a
               href="/#contact"
               className="mt-8 flex min-h-12 items-center justify-center bg-brand-red px-4 py-3 text-sm font-medium text-white hover:bg-foreground hover:text-background transition-colors"

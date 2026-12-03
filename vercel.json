@@ -19,7 +19,7 @@
       ]
     },
     {
-      "source": "/(.*)\\.(webp|png|jpg|jpeg|gif|svg|ico|mp4|webm)$",
+      "source": "/(.*)\\.(webp|png|jpg|jpeg|gif|svg|ico|mp4|webm)",
       "headers": [
         {
           "key": "Cache-Control",
@@ -28,7 +28,33 @@
       ]
     },
     {
-      "source": "/(.*)\\.(js|css|woff|woff2|ttf|eot)$",
+      "source": "/llms.txt",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400"
+        },
+        {
+          "key": "Content-Type",
+          "value": "text/plain; charset=utf-8"
+        }
+      ]
+    },
+    {
+      "source": "/llms-full.txt",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400"
+        },
+        {
+          "key": "Content-Type",
+          "value": "text/plain; charset=utf-8"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)\\.(js|css|woff|woff2|ttf|eot)",
       "headers": [
         {
           "key": "Cache-Control",
