@@ -3,10 +3,11 @@ import { ArrowUpRight } from "lucide-react";
 import { PageShell } from "@/components/site/PageShell";
 import { Button, CONTACT_HREF, Eyebrow, Heading, Section } from "@/components/system";
 import { PREVIEW_PAPERS } from "@/data/preview-landing";
+import { RESEARCH_ARTICLES } from "@/data/research-articles";
 
-const TITLE = "Research & Blog | AdMark Digitals";
+const TITLE = "Research & Blog | Admark Digitals";
 const DESCRIPTION =
-  "Published IEEE Xplore and IJERT research papers by the AdMark Digitals founders, plus engineering and business-software articles.";
+  "Published IEEE Xplore and IJERT research papers by the Admark Digitals founders, plus R&D articles on transformer monitoring and source-grounded AI.";
 
 export type ResearchBlogPost = {
   slug: string;
@@ -18,20 +19,18 @@ export type ResearchBlogPost = {
 };
 
 /**
- * Add blog articles here as they are written. While empty, the page renders a clean
- * "coming soon" note without inventing fake posts.
+ * Blog articles come from src/data/research-articles.ts, so the listing and article pages
+ * always match.
  */
-const RESEARCH_BLOGS: readonly ResearchBlogPost[] = [
-  // TODO(blogs): add published blog entries here:
-  // {
-  //   slug: "replacing-excel-with-custom-erp",
-  //   title: "When to replace Excel with a custom ERP",
-  //   summary: "A practical checklist for MSMEs outgrowing spreadsheets.",
-  //   category: "Operations",
-  //   date: "2026-12",
-  //   href: "/research/replacing-excel-with-custom-erp",
-  // },
-];
+const RESEARCH_BLOGS: readonly ResearchBlogPost[] = RESEARCH_ARTICLES.map((article) => ({
+  slug: article.slug,
+  title: article.title.replace(/\.$/, ""),
+  summary: article.summary,
+  category: article.category,
+  date: article.date,
+  href: `/research/${article.slug}`,
+}));
+
 
 export const Route = createFileRoute("/research")({
   head: () => ({
@@ -164,7 +163,7 @@ function ResearchPage() {
               className="mt-3 max-w-2xl"
             />
           </div>
-          <Button href={CONTACT_HREF}>Get a Quote</Button>
+          <Button href={CONTACT_HREF}>Book a Free Consultation</Button>
         </div>
       </Section>
     </PageShell>

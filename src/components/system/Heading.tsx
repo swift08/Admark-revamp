@@ -51,7 +51,7 @@ export function Heading({ size = "h1", as, text, accent, id, className }: Headin
       {accent && at !== -1 ? (
         <>
           {text.slice(0, at)}
-          <span className="text-tone-accent">{accent}</span>
+          <span className="ds-accent">{accent}</span>
           {text.slice(at + accent.length)}
         </>
       ) : (

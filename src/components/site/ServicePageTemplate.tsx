@@ -1,38 +1,36 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowDown, ArrowUpRight, Plus } from "lucide-react";
-import { useState } from "react";
+import { ArrowDown, ArrowUpRight, Check } from "lucide-react";
 import { Button, CONTACT_HREF, Eyebrow, Heading, Section } from "@/components/system";
 import type { ServicePageItem } from "@/data/service-pages";
 import { cn } from "@/lib/utils";
 
 type ServicePageTemplateProps = {
   service: ServicePageItem;
-  otherServices: readonly ServicePageItem[];
+  otherServices: readonly { name: string; slug: string }[];
 };
 
+const LIST_ITEM = "type-body flex items-start gap-2.5 text-tone-muted";
+const CARD = "rounded-card border border-tone-line bg-white p-6 sm:p-7";
+const TH = "type-caption px-4 py-3 text-left font-medium text-tone-muted";
+
 /**
- * 9-section service/product page template matching Product_service_page_template.pdf:
- *  1. Title + Promise (breadcrumb, promise, CTAs, hero visual)
- *  2. What it is
- *  3. Who needs it (4 business types)
- *  4. How it works (4 numbered steps)
- *  5. Built for (client logos + case links)
- *  6. Results (3 stat blocks — rendered when verified numbers are present)
- *  7. Testimonials (this service only — rendered when quotes are present)
- *  8. Image examples ("Real screens" — rendered when screenshots are present)
- *  9. FAQ + CTA
+ * Service and product page template. Sections 1 to 4 and 9 are on every page. The other sections
+ * appear only when the page's data supplies them, so a page never shows an empty placeholder.
  */
 export function ServicePageTemplate({ service, otherServices }: ServicePageTemplateProps) {
-  const [openFaq, setOpenFaq] = useState<number | null>(0);
   const hasBuiltFor = service.builtFor.length > 0;
   const hasResults = service.results.length > 0;
   const hasTestimonials = service.testimonials.length > 0;
+  const steps = service.howItWorks;
 
   return (
     <>
       {/* 1. TITLE + PROMISE */}
       <Section id="overview" label={service.name} tone="light" pad="roomy" cta={false}>
-        <nav aria-label="Breadcrumb" className="type-caption mb-6 flex flex-wrap items-center gap-2 text-tone-muted">
+        <nav
+          aria-label="Breadcrumb"
+          className="type-caption mb-6 flex flex-wrap items-center gap-2 text-tone-muted"
+        >
           <Link to="/services" className="transition-colors hover:text-tone-fg">
             Services
           </Link>
@@ -40,19 +38,29 @@ export function ServicePageTemplate({ service, otherServices }: ServicePageTempl
           <span className="text-tone-fg">{service.name}</span>
         </nav>
 
-        <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)]">
+        <div className="max-w-3xl">
           <div>
             <Eyebrow>{service.category}</Eyebrow>
             <Heading
               size="display"
               as="h1"
-              text={`${service.name}: ${service.shortLine}`}
-              accent={service.name}
+              text={service.h1?.text ?? service.name}
+              accent={service.h1?.accent ?? service.name}
               className="mt-4"
             />
-            <p className="type-body-lg mt-5 max-w-2xl text-tone-muted">{service.promise}</p>
+            {/* The one-line description is a subtitle, not part of the heading. */}
+            <p className="type-body-lg mt-4 max-w-2xl font-medium text-tone-fg">
+              {service.shortLine}
+            </p>
+            <p className="type-body mt-3 max-w-2xl text-tone-muted">{service.promise}</p>
+            {service.buildStatus ? (
+              <div className="mt-6 max-w-2xl rounded-card border border-tone-line bg-white p-4 sm:p-5">
+                <p className="type-caption font-medium text-tone-fg">{service.buildStatus.label}</p>
+                <p className="type-body mt-1 text-tone-muted">{service.buildStatus.note}</p>
+              </div>
+            ) : null}
             <div className="mt-8 flex flex-wrap items-center gap-3">
-              <Button href={CONTACT_HREF}>Get a Quote</Button>
+              <Button href={CONTACT_HREF}>Book a Free Consultation</Button>
               {hasResults ? (
                 <Button variant="secondary" href="#results" arrow={false}>
                   See results
@@ -63,19 +71,6 @@ export function ServicePageTemplate({ service, otherServices }: ServicePageTempl
                   See Our Work
                 </Button>
               )}
-            </div>
-          </div>
-
-          <div className="flex aspect-[16/10] flex-col justify-between rounded-card border border-dashed border-tone-line bg-[#f5f5f6] p-6 sm:p-8">
-            <span className="type-caption text-tone-muted">
-              {service.category} / {service.name}
-            </span>
-            <div>
-              <p className="type-caption font-medium text-tone-muted">Image placeholder</p>
-              <p className="font-display text-2xl font-bold tracking-tight text-tone-fg sm:text-3xl">
-                {service.name}
-              </p>
-              <p className="type-body mt-2 max-w-md text-tone-muted">{service.shortLine}</p>
             </div>
           </div>
         </div>
@@ -104,23 +99,39 @@ export function ServicePageTemplate({ service, otherServices }: ServicePageTempl
         </div>
       </Section>
 
-      {/* 3. WHO HAS DONE IT */}
-      <Section id="who-needs-it" label="Who has done it" tone="light" pad="regular" cta={false}>
-        <Eyebrow>Who has done it</Eyebrow>
+      {/* 2b. PROBLEMS */}
+      {service.problems ? (
+        <Section id="problems" label="Problems it solves" tone="light" pad="regular" cta={false}>
+          <Eyebrow>Problems it solves</Eyebrow>
+          <Heading
+            size="h2"
+            as="h2"
+            text={service.problems.title}
+            accent={service.problems.accent}
+            className="mt-3"
+          />
+          <ul className="mt-8 grid gap-3 sm:grid-cols-2">
+            {service.problems.items.map((item) => (
+              <li key={item} className="rounded-card border border-tone-line bg-[#f5f5f6] p-5">
+                <p className="type-body text-tone-fg">&ldquo;{item}&rdquo;</p>
+              </li>
+            ))}
+          </ul>
+        </Section>
+      ) : null}
 
-        <Heading
-          size="h2"
-          as="h2"
-          text="Who it is for"
-          accent="for"
-          className="mt-3"
-        />
-        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {/* 3. WHO IT IS FOR */}
+      <Section id="who-needs-it" label="Who it is for" tone="tint" pad="regular" cta={false}>
+        <Eyebrow>Who it is for</Eyebrow>
+        <Heading size="h2" as="h2" text="Who needs it." accent="needs it." className="mt-3" />
+        <div
+          className={cn(
+            "mt-8 grid gap-4 sm:grid-cols-2",
+            service.whoNeedsIt.length % 4 === 0 ? "lg:grid-cols-4" : "lg:grid-cols-3",
+          )}
+        >
           {service.whoNeedsIt.map((item, idx) => (
-            <div
-              key={item.title}
-              className="rounded-card border border-tone-line bg-[#f5f5f6] p-6"
-            >
+            <div key={item.title} className="rounded-card border border-tone-line bg-[#f5f5f6] p-6">
               <span className="type-caption font-medium text-tone-accent tabular-nums">
                 {String(idx + 1).padStart(2, "0")}
               </span>
@@ -129,6 +140,12 @@ export function ServicePageTemplate({ service, otherServices }: ServicePageTempl
             </div>
           ))}
         </div>
+        {service.decisionMakers ? (
+          <p className="type-body mt-8 text-tone-muted">
+            <span className="font-medium text-tone-fg">Typical decision-makers: </span>
+            {service.decisionMakers}
+          </p>
+        ) : null}
       </Section>
 
       {/* 4. HOW IT WORKS */}
@@ -137,13 +154,13 @@ export function ServicePageTemplate({ service, otherServices }: ServicePageTempl
         <Heading
           size="h2"
           as="h2"
-          text="How we build and roll it out, in four steps."
-          accent="four steps."
+          text={service.processHeading?.text ?? "How we build and roll it out, in four steps."}
+          accent={service.processHeading?.accent ?? "four steps."}
           className="mt-3 max-w-3xl"
         />
         <ol className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {service.howItWorks.map((step, idx) => (
-              <li
+          {steps.map((step, idx) => (
+            <li
               key={step.title}
               className="flex flex-col rounded-card border border-tone-line bg-white/[0.04] p-6"
             >
@@ -152,14 +169,278 @@ export function ServicePageTemplate({ service, otherServices }: ServicePageTempl
               </span>
               <h3 className="type-h3 mt-3 text-tone-fg">{step.title}</h3>
               <p className="type-body mt-2 text-tone-muted">{step.line}</p>
+              {step.points ? (
+                <ul className="type-caption mt-4 space-y-2 text-tone-muted">
+                  {step.points.map((point) => (
+                    <li key={point} className="flex gap-2">
+                      <span
+                        aria-hidden
+                        className="mt-1.5 size-1 shrink-0 rounded-full bg-tone-accent"
+                      />
+                      <span>{point}</span>
+                    </li>
+                  ))}
+                </ul>
+              ) : null}
+              {step.responsible ? (
+                <p className="type-caption mt-auto pt-4 text-tone-fg">
+                  <span className="font-medium">Responsible:</span> {step.responsible}
+                </p>
+              ) : null}
             </li>
           ))}
         </ol>
       </Section>
 
-      {/* 5. BUILT FOR */}
+      {/* 4b. SCOPE: what is included and what is not */}
+      {service.scope ? (
+        <Section id="scope" label="What is included" tone="light" pad="regular" cta={false}>
+          <Eyebrow>What is included</Eyebrow>
+          <Heading
+            size="h2"
+            as="h2"
+            text="What is included, and what is not."
+            accent="is not."
+            className="mt-3"
+          />
+          <p className="type-body-lg mt-5 max-w-3xl text-tone-muted">{service.scope.intro}</p>
+          <div className="mt-8 grid gap-6 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
+            <div className="grid gap-4 md:grid-cols-3 lg:grid-cols-1 xl:grid-cols-3">
+              {service.scope.included.map((group) => (
+                <div key={group.title} className={CARD}>
+                  <h3 className="type-h3 text-tone-fg">{group.title}</h3>
+                  <ul className="mt-4 space-y-2.5">
+                    {group.items.map((item) => (
+                      <li key={item} className={LIST_ITEM}>
+                        <Check className="mt-1 size-4 shrink-0 text-tone-fg" aria-hidden />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+            <div className="rounded-card border border-tone-line bg-[#f5f5f6] p-6 sm:p-7">
+              <h3 className="type-h3 text-tone-fg">Not included, unless agreed in the project</h3>
+              <ul className="mt-4 space-y-2.5">
+                {service.scope.excluded.map((item) => (
+                  <li key={item} className={LIST_ITEM}>
+                    <span
+                      aria-hidden
+                      className="mt-2.5 size-1.5 shrink-0 rounded-full bg-tone-muted"
+                    />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+              <p className="type-caption mt-6 text-tone-muted">{service.scope.excludedNote}</p>
+            </div>
+          </div>
+        </Section>
+      ) : null}
+
+      {/* 4c. MODULES */}
+      {service.modules ? (
+        <Section id="modules" label="Modules" tone="tint" pad="regular" cta={false}>
+          <Eyebrow>Modules</Eyebrow>
+          <Heading
+            size="h2"
+            as="h2"
+            text={service.modules.title ?? "Modules we can develop for you."}
+            accent={service.modules.accent ?? "develop for you."}
+            className="mt-3"
+          />
+          <p className="type-body-lg mt-5 max-w-3xl text-tone-muted">{service.modules.intro}</p>
+          <div className="mt-8 overflow-x-auto rounded-card border border-tone-line bg-white">
+            <table className="w-full min-w-[28rem] border-collapse">
+              <thead>
+                <tr className="border-b border-tone-line">
+                  <th scope="col" className={TH}>
+                    Module
+                  </th>
+                  <th scope="col" className={TH}>
+                    Availability
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                {service.modules.items.map((item) => (
+                  <tr key={item.name} className="border-b border-tone-line last:border-b-0">
+                    <th
+                      scope="row"
+                      className="type-body px-4 py-3 text-left font-medium text-tone-fg"
+                    >
+                      {item.name}
+                    </th>
+                    <td className="type-body px-4 py-3 text-tone-muted">{item.availability}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="type-caption mt-4 max-w-3xl text-tone-muted">{service.modules.note}</p>
+        </Section>
+      ) : null}
+
+      {/* 4d. TECHNOLOGY AND INTEGRATIONS */}
+      {service.technology ? (
+        <Section id="technology" label="Technology" tone="light" pad="regular" cta={false}>
+          <Eyebrow>Technology and integrations</Eyebrow>
+          <Heading
+            size="h2"
+            as="h2"
+            text="Tools and integrations, chosen per project."
+            accent="chosen per project."
+            className="mt-3"
+          />
+          <div className="mt-8 grid gap-6 lg:grid-cols-2">
+            <div className={CARD}>
+              <h3 className="type-h3 text-tone-fg">Technology</h3>
+              <ul className="mt-4 space-y-2.5">
+                {service.technology.tools.map((item) => (
+                  <li key={item} className={LIST_ITEM}>
+                    <span
+                      aria-hidden
+                      className="mt-2.5 size-1.5 shrink-0 rounded-full bg-tone-muted"
+                    />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+              <p className="type-caption mt-5 text-tone-muted">{service.technology.toolsNote}</p>
+            </div>
+            <div className={CARD}>
+              <h3 className="type-h3 text-tone-fg">Integrations</h3>
+              <ul className="mt-4 space-y-2.5">
+                {service.technology.integrations.map((item) => (
+                  <li key={item} className={LIST_ITEM}>
+                    <span
+                      aria-hidden
+                      className="mt-2.5 size-1.5 shrink-0 rounded-full bg-tone-muted"
+                    />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+              <p className="type-caption mt-5 text-tone-muted">
+                {service.technology.integrationsNote}
+              </p>
+            </div>
+          </div>
+        </Section>
+      ) : null}
+
+      {/* 4e. DEPLOYMENT */}
+      {service.deployment ? (
+        <Section
+          id="deployment"
+          label="Deployment and hosting"
+          tone="tint"
+          pad="regular"
+          cta={false}
+        >
+          <Eyebrow>Deployment and hosting</Eyebrow>
+          <Heading
+            size="h2"
+            as="h2"
+            text="Cloud or on your own servers."
+            accent="own servers."
+            className="mt-3"
+          />
+          <div className="mt-8 grid gap-6 lg:grid-cols-2">
+            {service.deployment.options.map((option) => (
+              <div key={option.title} className={CARD}>
+                <h3 className="type-h3 text-tone-fg">{option.title}</h3>
+                <ul className="mt-4 space-y-2.5">
+                  {option.points.map((point) => (
+                    <li key={point} className={LIST_ITEM}>
+                      <span
+                        aria-hidden
+                        className="mt-2.5 size-1.5 shrink-0 rounded-full bg-tone-muted"
+                      />
+                      <span>{point}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+          <p className="type-caption mt-6 max-w-3xl text-tone-muted">{service.deployment.note}</p>
+        </Section>
+      ) : null}
+
+      {/* 4f. PRICING: a custom quote, never a fixed price */}
+      {service.pricing ? (
+        <Section id="pricing" label="Pricing" tone="red" pad="regular" cta={false}>
+          <Eyebrow>Pricing</Eyebrow>
+          <Heading
+            size="h2"
+            as="h2"
+            text={service.pricing.title}
+            accent={service.pricing.accent}
+            className="mt-3"
+          />
+          <p className="type-body-lg mt-5 max-w-3xl text-tone-fg">{service.pricing.intro}</p>
+          <div className="mt-8 grid gap-6 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
+            <div className="rounded-card bg-black/15 p-6 sm:p-7">
+              <h3 className="type-h3 text-tone-fg">What the quote depends on</h3>
+              <ul className="mt-4 space-y-2.5">
+                {service.pricing.factors.map((item) => (
+                  <li key={item} className="type-body flex items-start gap-2.5 text-tone-fg">
+                    <span
+                      aria-hidden
+                      className="mt-2.5 size-1.5 shrink-0 rounded-full bg-tone-fg"
+                    />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div className="flex flex-col justify-between gap-6 rounded-card bg-black/15 p-6 sm:p-7">
+              <div>
+                <h3 className="type-h3 text-tone-fg">Timeline and team</h3>
+                <p className="type-body mt-3 text-tone-fg">{service.pricing.timeline}</p>
+              </div>
+              <div>
+                <Button href={CONTACT_HREF}>Book a Free Consultation</Button>
+              </div>
+            </div>
+          </div>
+        </Section>
+      ) : null}
+
+      {/* 4g. SUPPORT AFTER LAUNCH */}
+      {service.support ? (
+        <Section id="support" label="Support" tone="light" pad="regular" cta={false}>
+          <Eyebrow>Support</Eyebrow>
+          <Heading
+            size="h2"
+            as="h2"
+            text={service.support.title}
+            accent={service.support.accent}
+            className="mt-3"
+          />
+          <div className="mt-8 grid gap-6 lg:grid-cols-2">
+            {service.support.options.map((option) => (
+              <div key={option.title} className={CARD}>
+                <h3 className="type-h3 text-tone-fg">{option.title}</h3>
+                <p className="type-body mt-3 text-tone-muted">{option.body}</p>
+              </div>
+            ))}
+          </div>
+          <p className="type-caption mt-6 max-w-3xl text-tone-muted">{service.support.note}</p>
+        </Section>
+      ) : null}
+
+      {/* 5. BUILT FOR: only approved client logos (shown when present) */}
       {hasBuiltFor ? (
-        <Section id="built-for" label="Who we have built it for" tone="light" pad="regular" cta={false}>
+        <Section
+          id="built-for"
+          label="Who we have built it for"
+          tone="light"
+          pad="regular"
+          cta={false}
+        >
           <Eyebrow>Built for</Eyebrow>
           <Heading
             size="h2"
@@ -207,7 +488,7 @@ export function ServicePageTemplate({ service, otherServices }: ServicePageTempl
         </Section>
       ) : null}
 
-      {/* 6. RESULTS */}
+      {/* 6. RESULTS: only verified results (shown when present) */}
       {hasResults ? (
         <Section id="results" label="Results" tone="red" pad="regular" cta={false}>
           <Eyebrow>Results</Eyebrow>
@@ -235,7 +516,7 @@ export function ServicePageTemplate({ service, otherServices }: ServicePageTempl
         </Section>
       ) : null}
 
-      {/* 7. TESTIMONIALS (this product/service only) */}
+      {/* 7. TESTIMONIALS: only approved quotes (shown when present) */}
       {hasTestimonials ? (
         <Section id="testimonials" label="Testimonials" tone="tint" pad="regular" cta={false}>
           <Eyebrow>Client feedback</Eyebrow>
@@ -252,7 +533,9 @@ export function ServicePageTemplate({ service, otherServices }: ServicePageTempl
                 key={item.quote}
                 className="flex flex-col justify-between rounded-card border border-tone-line bg-white p-6 sm:p-8"
               >
-                <blockquote className="type-body-lg text-tone-fg">“{item.quote}”</blockquote>
+                <blockquote className="type-body-lg text-tone-fg">
+                  &ldquo;{item.quote}&rdquo;
+                </blockquote>
                 <figcaption className="type-caption mt-6 text-tone-muted">
                   <span className="font-semibold text-tone-fg">{item.author}</span> · {item.role}
                 </figcaption>
@@ -262,100 +545,21 @@ export function ServicePageTemplate({ service, otherServices }: ServicePageTempl
         </Section>
       ) : null}
 
-      {/* 8. IMAGE PLACEHOLDER (real screens come back later) */}
-      <Section id="screens" label="Real screens" tone="light" pad="regular" cta={false}>
-        <Eyebrow>Real screens</Eyebrow>
-        <Heading
-          size="h2"
-          as="h2"
-          text="Examples we have shipped."
-          accent="shipped."
-          className="mt-3"
-        />
-        <div className="mt-8 grid gap-6 md:grid-cols-3">
-          {["01", "02", "03"].map((slot) => (
-            <div
-              key={slot}
-              className="flex aspect-[16/10] flex-col justify-between rounded-card border border-dashed border-tone-line bg-[#f5f5f6] p-6"
-            >
-              <span className="type-caption font-medium text-tone-accent tabular-nums">{slot}</span>
-              <p className="type-caption text-tone-muted">Image placeholder</p>
-            </div>
-          ))}
-        </div>
-      </Section>
-
-      {/* 9. FAQ + CTA */}
-      <Section
-        id="faq"
-        label="FAQ and next steps"
-        tone="tint"
-        pad="roomy"
-        cta={false}
-      >
-        <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)]">
-          <div>
-            <Eyebrow>Questions</Eyebrow>
-            <Heading
-              size="h2"
-              as="h2"
-              text="Common questions."
-              accent="questions."
-              className="mt-3"
-            />
-            <div className="mt-6 divide-y divide-tone-line border-y border-tone-line">
-              {service.faqs.map((item, idx) => {
-                const isOpen = openFaq === idx;
-                const panelId = `service-faq-panel-${idx}`;
-                const btnId = `service-faq-btn-${idx}`;
-                return (
-                  <div key={item.q}>
-                    <button
-                      id={btnId}
-                      type="button"
-                      aria-expanded={isOpen}
-                      aria-controls={panelId}
-                      onClick={() => setOpenFaq(isOpen ? null : idx)}
-                      className="flex min-h-14 w-full items-center justify-between gap-4 py-4 text-left"
-                    >
-                      <span className="type-body-lg font-medium text-tone-fg">{item.q}</span>
-                      <Plus
-                        aria-hidden
-                        className={cn(
-                          "size-5 shrink-0 text-tone-accent transition-transform duration-200",
-                          isOpen && "rotate-45",
-                        )}
-                      />
-                    </button>
-                    <div
-                      id={panelId}
-                      role="region"
-                      aria-labelledby={btnId}
-                      className={cn(
-                        "grid transition-[grid-template-rows,visibility] duration-200",
-                        isOpen ? "visible grid-rows-[1fr]" : "invisible grid-rows-[0fr]",
-                      )}
-                    >
-                      <div className="overflow-hidden">
-                        <p className="type-body pb-5 text-tone-muted">{item.a}</p>
-                      </div>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-
-          <div data-tone="red" className="rounded-card bg-tone-bg p-7 text-tone-fg sm:p-9">
+      {/* 9. Next steps: CTA and other services. FAQs live on the homepage only (owner, Q73). */}
+      <Section id="next-steps" label="Next steps" tone="tint" pad="roomy" cta={false}>
+        <div className="grid items-start gap-10">
+          <div
+            data-tone="red"
+            className="rounded-card bg-tone-bg p-7 text-tone-fg sm:p-9 lg:max-w-2xl"
+          >
             <Eyebrow>Start here</Eyebrow>
-            <h2 className="type-h2 mt-3 text-tone-fg">
-              Want {service.name} for your business?
-            </h2>
+            <h2 className="type-h2 mt-3 text-tone-fg">Want {service.name} for your business?</h2>
             <p className="type-body mt-3 text-tone-muted">
-              Tell us what your team is managing today and we will scope the right build with you.
+              {service.ctaSupport ??
+                "Tell us what your team is managing today and we will scope the right build with you."}
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
-              <Button href={CONTACT_HREF}>Get a Quote</Button>
+              <Button href={CONTACT_HREF}>Book a Free Consultation</Button>
               <Button variant="secondary" to="/services">
                 All services
               </Button>

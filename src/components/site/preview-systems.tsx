@@ -6,7 +6,13 @@ const MARQUEE_LINES = [
   { words: ["Websites", "Mobile Apps", "Automation"], outline: true, seconds: 42, reverse: true },
 ] as const;
 
-function MarqueeLine({ line, className }: { line: (typeof MARQUEE_LINES)[number]; className?: string }) {
+function MarqueeLine({
+  line,
+  className,
+}: {
+  line: (typeof MARQUEE_LINES)[number];
+  className?: string;
+}) {
   return (
     <div className={cn("word-marquee", line.outline && "is-outline", className)} aria-hidden>
       <div
@@ -33,10 +39,11 @@ function MarqueeLine({ line, className }: { line: (typeof MARQUEE_LINES)[number]
 
 export function ServiceMarquees({ children }: { children?: ReactNode }) {
   return (
-    <div className="overflow-hidden pt-4 pb-2">
-      <MarqueeLine line={MARQUEE_LINES[0]} className="pt-4 pb-2" />
+    // The big decorative word strips are skipped on phones: they only add about 230px of empty scrolling.
+    <div className="overflow-hidden sm:pt-4 sm:pb-2">
+      <MarqueeLine line={MARQUEE_LINES[0]} className="max-sm:hidden sm:pt-4 sm:pb-2" />
       {children}
-      <MarqueeLine line={MARQUEE_LINES[1]} className="pt-6 pb-4" />
+      <MarqueeLine line={MARQUEE_LINES[1]} className="max-sm:hidden sm:pt-6 sm:pb-4" />
     </div>
   );
 }

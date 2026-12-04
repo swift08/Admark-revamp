@@ -1,13 +1,33 @@
 /** Copy and links for the homepage. */
 
-export const PREVIEW_TITLE = "AdMark Digitals | Software for Mysuru businesses";
+export const PREVIEW_TITLE = "Admark Digitals | Business Technology Consultancy in Mysuru";
 export const PREVIEW_DESCRIPTION =
-  "AdMark Digitals in Mysuru replaces spreadsheets with ERP, CRM, billing, websites, apps and WhatsApp automation.";
+  "Admark Digitals helps businesses solve operational challenges through custom software, AI automation, web applications and business technology consulting.";
 
 export const PREVIEW_AEO_LEAD =
-  "AdMark Digitals is a software company in Mysuru that builds ERP, CRM, billing software, WhatsApp automation, websites and apps for logistics, healthcare, real estate and events.";
-export const PREVIEW_AEO_HIGHLIGHT = "56+ projects delivered.";
-export const PREVIEW_AEO = `${PREVIEW_AEO_LEAD} ${PREVIEW_AEO_HIGHLIGHT}`;
+  "Admark Digitals is a business technology consultancy. We help small and growing businesses, across industries, fix operational problems with ERP, CRM, billing, websites, apps and WhatsApp automation.";
+
+/** Approved 60 to 80 word company description for AI answers (Section 13, Q232). */
+export const AEO_DESCRIPTION =
+  "Admark Digitals is a business technology consultancy based in Mysuru, founded in 2024. We help small and growing businesses, across industries, fix operational problems with ERP, CRM, billing, websites, mobile apps and WhatsApp automation. We do not install a generic product and ask you to adapt. We study how your team works, and we say so when software is not the right answer. The initial consultation is free.";
+
+/** Entity facts for About and structured data (Section 13, Q231 and Q234). */
+export const AEO_FACTS = {
+  foundedYear: "2024",
+  headquarters: "Mysuru, Karnataka, India",
+  founders: 4,
+  employees: 7,
+  employeesNote: "Includes founders, employees and interns.",
+  legalForm: "Unincorporated business. Registration as a Limited Liability Partnership (LLP) is planned, not complete.",
+  industries: [
+    "Manufacturing",
+    "Real estate",
+    "Logistics and transportation",
+    "Traders and distributors",
+    "Events and travel",
+    "Other service-based and operational businesses",
+  ],
+} as const;
 
 /**
  * Client logos for the hero marquee: tightly cropped WebP files in /public/clients, all 80px
@@ -58,20 +78,8 @@ export const PREVIEW_TOOLS = [
   {
     id: "sticker",
     name: "Sticker Sheet Maker",
-    line: "Turn an Excel list into printed address labels. Free, no login.",
+    line: "Turn an Excel list into printed address labels. Free forever, no login. We do not store your data.",
     soon: false,
-  },
-  {
-    id: "invoice",
-    name: "Invoice Generator",
-    line: "Make professional invoices in seconds.",
-    soon: true,
-  },
-  {
-    id: "gst",
-    name: "GST Calculator",
-    line: "Quickly calculate GST, with a clean breakdown.",
-    soon: true,
   },
 ] as const;
 
@@ -142,31 +150,12 @@ export const PREVIEW_CASES = [
     outcome: "Paper dependency removed",
   },
   {
-    name: "Srivatsanika Events",
+    name: "Srivatsanka Events",
     outcome: "No more lost leads",
   },
 ] as const;
 
 export const PREVIEW_INSTAGRAM = "https://www.instagram.com/admarkdigitals/";
-
-/** Role and company type already used on the homepage. No names were on file. */
-export const PREVIEW_QUOTES = [
-  {
-    q: "AdMark didn't sell us a website. They sold us a working hypothesis, then proved it on the page.",
-    n: "Operations Lead",
-    c: "Manufacturing client",
-  },
-  {
-    q: "The ERP they built saved us four hours a day in week one. By month three it had paid for itself.",
-    n: "Founder",
-    c: "Logistics startup",
-  },
-  {
-    q: "Most agencies talk in deliverables. These guys talk in metrics, and then ship to them.",
-    n: "Co-founder",
-    c: "Wellness SaaS",
-  },
-] as const;
 
 /** Published papers. Paper 3 is pending. */
 export const PREVIEW_PAPERS: ReadonlyArray<{

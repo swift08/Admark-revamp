@@ -1,34 +1,24 @@
-import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { ArrowUpRight } from "lucide-react";
+import { createFileRoute, notFound } from "@tanstack/react-router";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { PageShell } from "@/components/site/PageShell";
 import { ServicePageTemplate } from "@/components/site/ServicePageTemplate";
-import { Button, CONTACT_HREF, Eyebrow, Heading, Section } from "@/components/system";
 import {
   getServicePageBySlug,
   SERVICE_PAGES,
   type ServicePageItem,
 } from "@/data/service-pages";
-import { getServiceBySlug, type ServiceGroup } from "@/data/services";
-
-type ServiceLoaderData =
-  | { kind: "service"; item: ServicePageItem }
-  | { kind: "legacy-pillar"; item: ServiceGroup };
 
 export const Route = createFileRoute("/services/$slug")({
-  loader: ({ params }): ServiceLoaderData => {
+  loader: ({ params }): ServicePageItem => {
     const service = getServicePageBySlug(params.slug);
-    if (service) return { kind: "service", item: service };
-
-    const legacy = getServiceBySlug(params.slug);
-    if (legacy) return { kind: "legacy-pillar", item: legacy };
-
+    if (service) return service;
     throw notFound();
   },
   head: ({ loaderData }) => {
-    const slug = loaderData?.item.slug;
+    const slug = loaderData?.slug;
     const href = slug ? `https://www.admarkdigitals.com/services/${slug}` : undefined;
-    const title = loaderData?.item.metaTitle || "Service | AdMark Digitals";
-    const description = loaderData?.item.metaDescription || "";
+    const title = loaderData?.metaTitle || "Service | Admark Digitals";
+    const description = loaderData?.metaDescription || "";
     return {
       meta: [
         { title },
@@ -43,115 +33,52 @@ export const Route = createFileRoute("/services/$slug")({
   component: ServiceDetailPage,
 });
 
+function buildServiceSchema(service: ServicePageItem) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: service.name,
+    description: service.metaDescription,
+    url: `https://www.admarkdigitals.com/services/${service.slug}`,
+    provider: {
+      "@id": "https://www.admarkdigitals.com/#organization",
+      "@type": "Organization",
+      name: "Admark Digitals",
+      url: "https://www.admarkdigitals.com/",
+    },
+    areaServed: [
+      { "@type": "City", name: "Mysuru" },
+      { "@type": "State", name: "Karnataka" },
+      { "@type": "Country", name: "India" },
+    ],
+  };
+}
+
 function ServiceDetailPage() {
-  const data = Route.useLoaderData();
+  const service = Route.useLoaderData();
 
-  if (data.kind === "service") {
-    const samePillar = SERVICE_PAGES.filter(
-      (s) => s.pillar === data.item.pillar && s.slug !== data.item.slug,
-    );
-    const otherServices =
-      samePillar.length >= 3
-        ? samePillar
-        : [
-            ...samePillar,
-            ...SERVICE_PAGES.filter(
-              (s) => s.pillar !== data.item.pillar && s.slug !== data.item.slug,
-            ).slice(0, 6 - samePillar.length),
-          ];
-    return (
-      <PageShell>
-        <ServicePageTemplate service={data.item} otherServices={otherServices} />
-      </PageShell>
-    );
-  }
-
-  // Legacy pillar routes (/services/digital-solutions, etc.) stay live on the shared design system
-  // so existing search links never 404.
-  const pillar = data.item;
+  const samePillar = SERVICE_PAGES.filter(
+    (s) => s.pillar === service.pillar && s.slug !== service.slug,
+  );
+  const automaticOthers =
+    samePillar.length >= 3
+      ? samePillar
+      : [
+          ...samePillar,
+          ...SERVICE_PAGES.filter(
+            (s) => s.pillar !== service.pillar && s.slug !== service.slug,
+          ).slice(0, 6 - samePillar.length),
+        ];
+  // A page can name its own related pages (ERP, Q114). Otherwise the list is built automatically.
+  // Related names that no longer have a page (retired pillars) are dropped, so no link is dead.
+  const otherServices = (service.related ?? automaticOthers).filter((item) =>
+    SERVICE_PAGES.some((page) => page.slug === item.slug),
+  );
 
   return (
     <PageShell>
-      <Section id="pillar-hero" label={pillar.title} tone="light" pad="roomy" cta={false}>
-        <nav aria-label="Breadcrumb" className="type-caption mb-6 flex flex-wrap items-center gap-2 text-tone-muted">
-          <Link to="/services" className="transition-colors hover:text-tone-fg">
-            Services
-          </Link>
-          <span aria-hidden>/</span>
-          <span className="text-tone-fg">{pillar.title}</span>
-        </nav>
-
-        <Eyebrow>Service area</Eyebrow>
-        <Heading size="display" as="h1" text={pillar.title} className="mt-4 max-w-4xl" />
-        <p className="type-body-lg mt-5 max-w-2xl text-tone-muted">{pillar.tagline}</p>
-
-        <div className="mt-8 flex flex-wrap gap-3">
-          <Button href={CONTACT_HREF}>Get a Quote</Button>
-          <Button variant="secondary" to="/services">
-            All services
-          </Button>
-        </div>
-      </Section>
-
-      <Section id="pillar-offerings" label="What is included" tone="tint" pad="regular" cta={false}>
-        <div className="grid gap-8 lg:grid-cols-2">
-          <div className="rounded-card border border-tone-line bg-white p-6 sm:p-8">
-            <Eyebrow>Core offerings</Eyebrow>
-            <ul className="mt-5 divide-y divide-tone-line">
-              {pillar.services.map((item) => (
-                <li key={item} className="type-h3 py-4 text-tone-fg first:pt-0 last:pb-0">
-                  {item}
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div className="rounded-card border border-tone-line bg-white p-6 sm:p-8">
-            <Eyebrow>Capabilities</Eyebrow>
-            <ul className="mt-5 grid gap-3 sm:grid-cols-2">
-              {pillar.subServices.map((item) => (
-                <li key={item} className="type-body flex items-start gap-2 text-tone-muted">
-                  <span className="text-tone-accent" aria-hidden>+</span>
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </Section>
-
-      <Section id="pillar-overview" label="Overview" tone="light" pad="regular" cta={false}>
-        <div className="grid gap-8 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]">
-          <div>
-            <Eyebrow>Overview</Eyebrow>
-            <Heading size="h2" as="h2" text="How we approach this work." accent="this work." className="mt-3" />
-          </div>
-          <div className="space-y-4">
-            {pillar.overview.map((paragraph) => (
-              <p key={paragraph} className="type-body-lg text-tone-muted">
-                {paragraph}
-              </p>
-            ))}
-          </div>
-        </div>
-      </Section>
-
-      <Section id="pillar-services" label="Explore specific services" tone="red" pad="regular" cta={false}>
-        <Eyebrow>Specific services</Eyebrow>
-        <Heading size="h2" as="h2" text="Explore our core service pages." accent="service pages." className="mt-3" />
-        <div className="mt-6 flex flex-wrap gap-3">
-          {SERVICE_PAGES.map((item) => (
-            <Link
-              key={item.slug}
-              to="/services/$slug"
-              params={{ slug: item.slug }}
-              className="type-caption inline-flex min-h-11 items-center gap-1.5 rounded-full border border-tone-line bg-black/15 px-4 text-tone-fg transition-colors hover:bg-black/25"
-            >
-              {item.name}
-              <ArrowUpRight className="size-3.5" aria-hidden />
-            </Link>
-          ))}
-        </div>
-      </Section>
+      <JsonLd data={buildServiceSchema(service)} />
+      <ServicePageTemplate service={service} otherServices={otherServices} />
     </PageShell>
   );
 }

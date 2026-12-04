@@ -30,14 +30,14 @@ const REAL_RADIOLOGY = PREVIEW_CASES[0];
  * Three case studies rendered in the slider below.
  * Slide 1 uses the verified Trust & Hope Radiology figures.
  * TODO(case studies 2 & 3): Replace the dummy figures and copy for Safe Wheels Group
- * and Srivatsanika Events with verified client data when ready.
+ * and Srivatsanka Events with verified client data when ready.
  */
 const CASE_SLIDES: readonly CaseSlide[] = [
   {
     id: "trust-and-hope-radiology",
     name: REAL_RADIOLOGY.name,
     stats: [
-      { to: 2, prefix: "₹", suffix: "L+", decimals: 1, label: "saved every month" },
+      { to: 2, prefix: "₹", suffix: "L+", label: "saved every month" },
       { to: 80, suffix: "%", label: "less manual work" },
     ],
     problem: REAL_RADIOLOGY.problem,
@@ -58,9 +58,9 @@ const CASE_SLIDES: readonly CaseSlide[] = [
     isDraft: true,
   },
   {
-    // TODO(dummy data): replace Srivatsanika Events figures and copy with real client metrics.
-    id: "srivatsanika-events",
-    name: "Srivatsanika Events",
+    // TODO(dummy data): replace Srivatsanka Events figures and copy with real client metrics.
+    id: "srivatsanka-events",
+    name: "Srivatsanka Events",
     stats: [
       { to: 3, suffix: "x", label: "faster lead response" },
       { to: 0, suffix: "", label: "missed enquiries" },
@@ -76,7 +76,8 @@ const CASE_SLIDES: readonly CaseSlide[] = [
 const COUNT_MS = 1400;
 
 /**
- * Big number that counts up once, the first time it is mostly in view.
+ * Big number that counts up once, the first time it comes into view. It is the exact final value
+ * before that, with no JavaScript, and under reduced motion; it always ends on the exact value.
  * The final value is always in the DOM so crawlers and assistive tech never see an intermediate number.
  * Under reduced motion nothing animates.
  */
@@ -103,14 +104,24 @@ function CountUp({
       return;
     }
     const at = (value: number) => `${prefix}${value.toFixed(decimals)}${suffix}`;
-    setShown(at(0));
+    // The exact value stays on screen until the number is really in view: nothing that has not
+    // been seen yet ever shows a half-counted figure (a screenshot, a print, a number off-screen).
+    setShown(final);
 
     let frame = 0;
+    let settle = 0;
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (!entry.isIntersecting) return;
         observer.disconnect();
         const start = performance.now();
+        setShown(at(0));
+        // Safety net: if the tab is hidden mid-count the browser pauses animation frames, which
+        // would leave a half-counted number on screen. This timer always lands on the exact value.
+        settle = window.setTimeout(() => {
+          cancelAnimationFrame(frame);
+          setShown(final);
+        }, COUNT_MS + 150);
         const step = (now: number) => {
           const t = Math.min(1, (now - start) / COUNT_MS);
           if (t < 1) {
@@ -122,12 +133,13 @@ function CountUp({
         };
         frame = requestAnimationFrame(step);
       },
-      { threshold: 0.4 },
+      { threshold: 0.2 },
     );
     observer.observe(element);
     return () => {
       observer.disconnect();
       cancelAnimationFrame(frame);
+      window.clearTimeout(settle);
     };
   }, [motionAllowed, to, prefix, suffix, decimals, final]);
 
@@ -174,13 +186,7 @@ export function CaseProof() {
   };
 
   return (
-    <Section
-      id="case-studies"
-      label="Case studies"
-      tone="red"
-      pad="regular"
-      cta={false}
-    >
+    <Section id="case-studies" label="Case studies" tone="red" pad="regular" cta={false}>
       <div
         role="region"
         aria-roledescription="carousel"
@@ -192,18 +198,21 @@ export function CaseProof() {
         {/* Header row: heading left, slide counter & prev/next controls right */}
         <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <Eyebrow>Case studies</Eyebrow>
+            <Eyebrow className="max-sm:hidden">Case studies</Eyebrow>
             <Heading
               size="h1"
               as="h2"
               text="Real business problems. Measurable results."
               accent="Measurable results"
-              className="mt-3 max-w-3xl"
+              className="max-w-3xl max-sm:text-[1.875rem] sm:mt-3"
             />
           </div>
 
-          <div className="flex items-center justify-end gap-2 self-start sm:min-w-[10.5rem] sm:self-end">
-            <span className="type-caption mr-1.5 font-medium text-tone-fg tabular-nums" aria-live="polite">
+          <div className="flex items-center justify-end gap-2 self-start max-sm:hidden sm:min-w-[10.5rem] sm:self-end">
+            <span
+              className="type-caption mr-1.5 font-medium text-tone-fg tabular-nums"
+              aria-live="polite"
+            >
               {String(index + 1).padStart(2, "0")} / {String(total).padStart(2, "0")}
             </span>
             <button
@@ -226,7 +235,7 @@ export function CaseProof() {
         </div>
 
         {/* Sliding viewport */}
-        <div className="mt-6 overflow-hidden">
+        <div className="mt-4 overflow-hidden sm:mt-6">
           <div
             className="flex transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none"
             style={{ transform: `translateX(-${index * 100}%)` }}
@@ -240,24 +249,22 @@ export function CaseProof() {
               ] as const;
 
               return (
-                <article
-                  key={slide.id}
-                  aria-hidden={!isCurrent}
-                  className="w-full shrink-0"
-                >
+                <article key={slide.id} aria-hidden={!isCurrent} className="w-full shrink-0">
                   <p className="type-h3 text-tone-fg">{slide.name}</p>
 
                   {/* Numerals size from their own column (cqw), so they are as large as fits at any width. */}
-                  <div className="mt-5 grid gap-8 sm:grid-cols-2 sm:gap-0">
+                  <div className="mt-3 grid grid-cols-2 sm:mt-5 sm:gap-0">
                     {slide.stats.map((stat, statIdx) => (
                       <div
                         key={stat.label}
                         className={cn(
                           "@container min-w-0",
-                          statIdx === 0 ? "sm:pr-10" : "sm:border-l sm:border-white/40 sm:pl-10",
+                          statIdx === 0
+                            ? "pr-4 sm:pr-10"
+                            : "border-l border-white/40 pl-4 sm:pl-10",
                         )}
                       >
-                        <p className="font-display text-[clamp(3.75rem,30cqw,7.75rem)] leading-[0.9] font-bold tracking-[-0.06em] text-tone-fg tabular-nums">
+                        <p className="font-display text-[clamp(2.25rem,30cqw,7.75rem)] leading-[0.9] font-bold tracking-[-0.06em] text-tone-fg tabular-nums">
                           <CountUp
                             to={stat.to}
                             prefix={stat.prefix}
@@ -265,19 +272,27 @@ export function CaseProof() {
                             decimals={stat.decimals}
                           />
                         </p>
-                        <p className="type-body-lg mt-2 text-tone-fg">{stat.label}</p>
+                        <p className="type-caption mt-1.5 text-tone-fg sm:type-body-lg sm:mt-2">
+                          {stat.label}
+                        </p>
                       </div>
                     ))}
                   </div>
 
-                  <dl className="mt-7 md:grid md:grid-cols-3 md:border-t md:border-white/40 md:pt-6">
+                  <dl className="mt-3 sm:mt-7 md:grid md:grid-cols-3 md:border-t md:border-white/40 md:pt-6">
                     {steps.map(([label, text]) => (
                       <div
                         key={label}
-                        className="border-t border-white/40 py-4 md:border-t-0 md:border-l md:py-0 md:pr-8 md:pl-8 md:first:border-l-0 md:first:pl-0 md:last:pr-0"
+                        // Phones keep only the result; the problem and what we built are on the full case study.
+                        className={cn(
+                          label !== "Result" && "max-md:hidden",
+                          "border-t border-white/40 py-3 sm:py-4 md:border-t-0 md:border-l md:py-0 md:pr-8 md:pl-8 md:first:border-l-0 md:first:pl-0 md:last:pr-0",
+                        )}
                       >
                         <dt className="type-caption font-medium text-tone-fg">{label}</dt>
-                        <dd className="type-body-lg mt-1.5 text-tone-fg">{text}</dd>
+                        <dd className="type-body mt-1 text-tone-fg sm:type-body-lg sm:mt-1.5">
+                          {text}
+                        </dd>
                       </div>
                     ))}
                   </dl>
@@ -288,16 +303,39 @@ export function CaseProof() {
         </div>
 
         {/* Bottom row: CTAs left, slide selector pills right */}
-        <div className="mt-7 flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-4 flex items-center justify-between gap-3 sm:mt-7 sm:flex-row">
           <div className="flex flex-wrap items-center gap-3">
             <Button to="/work">Read case study</Button>
-            <Button variant="secondary" href={CONTACT_HREF}>
+            <Button variant="secondary" href={CONTACT_HREF} className="max-sm:hidden">
               Get the same for your business
             </Button>
           </div>
 
+          {/* Phones: counter and arrows next to the button instead of a second row of pills. */}
+          <div className="flex items-center gap-1.5 sm:hidden">
+            <span className="type-caption mr-1 font-medium text-tone-fg tabular-nums">
+              {String(index + 1).padStart(2, "0")} / {String(total).padStart(2, "0")}
+            </span>
+            <button
+              type="button"
+              onClick={prev}
+              aria-label="Previous case study"
+              className="inline-flex size-11 cursor-pointer items-center justify-center rounded-full border border-white/60 text-tone-fg focus-visible:outline-2 focus-visible:outline-offset-2"
+            >
+              <ArrowLeft className="size-4" aria-hidden />
+            </button>
+            <button
+              type="button"
+              onClick={next}
+              aria-label="Next case study"
+              className="inline-flex size-11 cursor-pointer items-center justify-center rounded-full border border-white/60 text-tone-fg focus-visible:outline-2 focus-visible:outline-offset-2"
+            >
+              <ArrowRight className="size-4" aria-hidden />
+            </button>
+          </div>
+
           <div
-            className="flex items-center justify-end gap-2 self-start sm:min-w-[10.5rem] sm:self-auto"
+            className="flex items-center justify-end gap-2 self-start max-sm:hidden sm:min-w-[10.5rem] sm:self-auto"
             role="tablist"
             aria-label="Choose a case study"
           >

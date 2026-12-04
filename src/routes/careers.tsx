@@ -1,12 +1,15 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
 import { PageShell } from "@/components/site/PageShell";
-import { Button, CONTACT_HREF, Eyebrow, Heading, Section } from "@/components/system";
+import { Button, Eyebrow, Heading, Section } from "@/components/system";
 import { CAREER_OPENINGS } from "@/data/careers";
 
-const TITLE = "Careers & Internships | AdMark Digitals";
+const TITLE = "Careers & Internships | Admark Digitals";
 const DESCRIPTION =
-  "Join AdMark Digitals. Open internships in web development, UI/UX, business development, and digital marketing across Mysuru, Bengaluru, and remote.";
+  "Join Admark Digitals. Open internships in web development, UI/UX, business development, and digital marketing in Mysuru and remote.";
+
+/** The Careers block on the Contact page: where to send a CV or portfolio. */
+const APPLY_HREF = "/contact#careers";
 
 export const Route = createFileRoute("/careers")({
   head: () => ({
@@ -35,7 +38,7 @@ function CareersPage() {
           className="mt-4 max-w-4xl"
         />
         <p className="type-body-lg mt-5 max-w-2xl text-tone-muted">
-          AdMark is a research-led studio. Interns work on real client and product work, not slide
+          Admark is a research-led studio. Interns work on real client and product work, not slide
           decks. {CAREER_OPENINGS.length} internships open across four disciplines.
         </p>
       </Section>
@@ -67,7 +70,7 @@ function CareersPage() {
                 <p className="type-body mt-2 max-w-2xl text-tone-muted">{opening.description}</p>
               </div>
               <a
-                href={CONTACT_HREF}
+                href={APPLY_HREF}
                 className="type-caption inline-flex min-h-11 shrink-0 items-center gap-1 font-medium text-tone-fg hover:underline"
               >
                 Apply
@@ -90,7 +93,7 @@ function CareersPage() {
               className="mt-3 max-w-2xl"
             />
           </div>
-          <Button href={CONTACT_HREF}>Apply via contact</Button>
+          <Button href={APPLY_HREF}>Apply via contact</Button>
         </div>
       </Section>
     </PageShell>

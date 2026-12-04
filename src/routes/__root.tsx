@@ -1,12 +1,12 @@
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
   Outlet,
   Link,
-  createRootRouteWithContext,
+  createRootRoute,
   useRouter,
   useRouterState,
   HeadContent,
   Scripts,
+  type ErrorComponentProps,
 } from "@tanstack/react-router";
 import { useEffect } from "react";
 
@@ -39,7 +39,7 @@ function NotFoundComponent() {
   );
 }
 
-function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
+function ErrorComponent({ reset }: ErrorComponentProps) {
   const router = useRouter();
 
   return (
@@ -73,18 +73,19 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
   );
 }
 
-export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
+export const Route = createRootRoute({
   head: () => ({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "AdMark Digitals: Growth Architects" },
+      { title: "Admark Digitals | Business Technology Consultancy in Mysuru" },
       {
         name: "description",
         content:
-          "Research-first digital agency engineering scalable websites, SaaS, ERP and mobile platforms for startups and MSMEs.",
+          "Admark Digitals helps businesses solve operational challenges through custom software, AI automation, web applications and business technology consulting.",
       },
-      { name: "author", content: "AdMark Digitals" },
+      { name: "author", content: "Admark Digitals" },
+      { name: "msvalidate.01", content: "C77814824434DACBDFBF0C5DE99AC3B9" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -130,7 +131,6 @@ function RootShell({ children }: { children: React.ReactNode }) {
 }
 
 function RootComponent() {
-  const { queryClient } = Route.useRouteContext();
   const search = useRouterState({ select: (state) => state.location.searchStr });
 
   // Ad attribution (utm_*, gclid, fbclid): saved on whatever page the visitor lands on, so it
@@ -140,10 +140,10 @@ function RootComponent() {
   }, [search]);
 
   return (
-    <QueryClientProvider client={queryClient}>
+    <>
       <GtmRouteTracker />
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <Outlet />
-    </QueryClientProvider>
+    </>
   );
 }

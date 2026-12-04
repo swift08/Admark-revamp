@@ -18,12 +18,12 @@ export const CAREER_OPENINGS: CareerOpening[] = [
     role: "UI / UX Design Intern",
     type: "Remote · Full-time",
     description:
-      "Research user flows, wireframe conversion paths, and deliver high-fidelity screens aligned with AdMark's research-led process.",
+      "Research user flows, wireframe conversion paths, and deliver high-fidelity screens aligned with Admark's research-led process.",
   },
   {
     id: "bd-intern",
     role: "Business Development Intern",
-    type: "Bangalore · Hybrid",
+    type: "Remote",
     description:
       "Support outreach, proposal scoping, and client discovery for startups and MSMEs across our core service pillars.",
   },

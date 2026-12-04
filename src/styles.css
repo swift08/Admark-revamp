@@ -182,8 +182,8 @@
     overflow-x: clip;
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
-    /* The nav bar is fixed at the top (about 110px tall including its gap), so anchors stop below it. */
-    scroll-padding-top: 7rem;
+    /* The nav bar is fixed at the top (about 115px tall including its gap) and anchors keep 16px clear of it, so anchors stop below it. */
+    scroll-padding-top: 8rem;
   }
   @media (prefers-reduced-motion: no-preference) {
     html {
@@ -425,7 +425,7 @@
   transform: scale(0.97);
 }
 
-/* Phones: the sticky Get a Quote / WhatsApp bar covers the bottom of the page, so leave room. */
+/* Phones: the sticky Start a Project / WhatsApp bar covers the bottom of the page, so leave room. */
 @media (max-width: 47.99rem) {
   html.has-cta-bar body {
     padding-bottom: 4.5rem;
@@ -477,6 +477,25 @@
   }
 }
 
+/* Hero dashboard decoration: gentle float. Uses the individual `translate` property so it never
+   fights the static rotate/perspective transforms, and only runs when motion is allowed. */
+@keyframes hero-float {
+  50% {
+    translate: 0 -7px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero-float-a {
+    animation: hero-float 6.5s ease-in-out infinite;
+  }
+  .hero-float-b {
+    animation: hero-float 7s ease-in-out -2.5s infinite;
+  }
+  .hero-float-c {
+    animation: hero-float 6s ease-in-out -4.5s infinite;
+  }
+}
+
 .word-marquee {
   overflow: hidden;
 }
@@ -497,8 +516,13 @@
   color: var(--ink);
 }
 .word-marquee.is-outline .word-marquee-track .word {
-  color: transparent;
-  -webkit-text-stroke: 1.5px var(--ink);
+  /* Fill with the section background and paint it over the stroke. A transparent fill shows the
+     overlapping contours inside variable-font letters as stray lines. The stroke is doubled because
+     only its outer half stays visible. */
+  color: var(--ds-bg, #fff);
+  -webkit-text-stroke: 3px var(--ink);
+  paint-order: stroke fill;
+  stroke-linejoin: round;
 }
 .word-marquee-track em {
   padding-right: 0.4em;
@@ -521,6 +545,21 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .word-marquee-track {
+    animation: none;
+  }
+}
+
+/* Mobile menu backdrop: a short fade, none under reduced motion. */
+@keyframes nav-backdrop-in {
+  from {
+    opacity: 0;
+  }
+}
+.nav-backdrop {
+  animation: nav-backdrop-in 180ms ease-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  .nav-backdrop {
     animation: none;
   }
 }
@@ -737,18 +776,32 @@
 }
 /* Phones: narrower columns and cards so a card still fits with its neighbours fading in and out. */
 @media (max-width: 700px) {
+  .roll-viewport {
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 6%, #000 94%, transparent 100%);
+    mask-image: linear-gradient(90deg, transparent 0%, #000 6%, #000 94%, transparent 100%);
+  }
   .roll-col {
-    width: 12.5rem;
-    flex-basis: 12.5rem;
+    width: 11rem;
+    flex-basis: 11rem;
   }
   .roll-card {
     height: 9.2rem;
   }
+  /* Two cards per column instead of three: the roll is about 150px shorter on a phone. */
+  .roll-col > .roll-card:nth-child(n + 3) {
+    display: none;
+  }
+  .roll-viewport {
+    margin-top: 1rem;
+  }
+  .roll-tilt {
+    padding: 0.7rem 0 0.9rem;
+  }
 }
 @media (max-width: 420px) {
   .roll-col {
-    width: 11.5rem;
-    flex-basis: 11.5rem;
+    width: 10.25rem;
+    flex-basis: 10.25rem;
   }
   .roll-card {
     padding-inline: 0.7rem;

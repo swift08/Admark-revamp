@@ -1,5 +1,5 @@
 /* ==========================================================================
-   AdMark design system: shared primitives.
+   Admark design system: shared primitives.
    Every value below was lifted from the existing site (styles.css, the
    landing page and preview-* components). Nothing here is a new palette.
 
@@ -39,9 +39,9 @@
   /* Section spacing scale. Gutter and horizontal padding scale smoothly with the viewport. */
   --ds-gutter: clamp(0.5rem, 1vw, 1rem); /* page edge to frame, and vertical gap between frames */
   --ds-pad-x: clamp(1rem, 4vw, 4.5rem); /* 16px at 375px -> 72px at 1800px+ */
-  --ds-pad-y-compact: 2rem;
-  --ds-pad-y-regular: 2.5rem;
-  --ds-pad-y-roomy: 3rem;
+  --ds-pad-y-compact: 1.5rem;
+  --ds-pad-y-regular: 1.75rem;
+  --ds-pad-y-roomy: 2rem;
 
   /* Motion */
   --ds-ease: cubic-bezier(0.16, 1, 0.3, 1);
@@ -55,6 +55,8 @@
   --ds-fg-muted: color-mix(in srgb, #0a0a0a 64%, transparent);
   --ds-line: color-mix(in srgb, #0a0a0a 10%, transparent);
   --ds-accent: #e11d48;
+  /* Brand red lifted for dark grounds: 6.2:1 on #0a0a0a (brand red is only 4.2:1 there). */
+  --ds-accent-on-dark: #ff4d6d;
   --ds-dot: #e11d48;
   --ds-eyebrow-fg: var(--ds-fg-muted);
   --ds-outline: color-mix(in srgb, #0a0a0a 50%, transparent);
@@ -120,6 +122,7 @@
 
 [data-tone="tint"] {
   --ds-bg: var(--ds-tint);
+  --ds-accent: #d41a42; /* brand red is 4.3:1 on the grey tint; this is 4.8:1 so small red numerals pass AA */
 }
 
 [data-tone="dark"] {
@@ -127,6 +130,7 @@
   --ds-fg: #ffffff;
   --ds-fg-muted: color-mix(in srgb, #ffffff 72%, transparent);
   --ds-line: color-mix(in srgb, #ffffff 14%, transparent);
+  --ds-accent: var(--ds-accent-on-dark);
   --ds-eyebrow-fg: #ffffff;
   --ds-outline: color-mix(in srgb, #ffffff 55%, transparent);
   --ds-outline-hover: color-mix(in srgb, #ffffff 12%, transparent);
@@ -143,7 +147,7 @@
   --ds-fg: #ffffff;
   --ds-fg-muted: #ffffff; /* muted white fails 4.5:1 on red */
   --ds-line: color-mix(in srgb, #ffffff 35%, transparent);
-  --ds-accent: #0a0a0a; /* red text would vanish on red */
+  --ds-accent: #ffffff; /* 4.7:1 on red. Heading accents add an underline (.ds-accent) so they still read as emphasis. */
   --ds-dot: #ffffff;
   --ds-eyebrow-fg: #ffffff;
   --ds-outline: color-mix(in srgb, #ffffff 85%, transparent);
@@ -159,6 +163,65 @@
 
 [data-tone] :focus-visible {
   outline-color: var(--ds-focus);
+}
+
+/* Heading accent. On a red section the accent is white, so it gets an underline to still read as emphasis. */
+.ds-accent {
+  color: var(--ds-accent);
+}
+[data-tone="red"] .ds-accent {
+  text-decoration-line: underline;
+  text-decoration-thickness: 0.07em;
+  text-underline-offset: 0.14em;
+  text-decoration-skip-ink: none;
+}
+
+/* Shared checkbox. Hollow with a 2px border, filled with a tick when checked. Drawn by us because
+   the browser's native box turns solid black under color-scheme: dark and looks ticked when it is not. */
+.ds-check {
+  appearance: none;
+  -webkit-appearance: none;
+  display: inline-grid;
+  flex: none;
+  place-content: center;
+  width: 1.375rem;
+  height: 1.375rem;
+  margin: 0;
+  border: 2px solid var(--ds-fg);
+  border-radius: 0.375rem;
+  background-color: var(--ds-bg);
+  cursor: pointer;
+  transition:
+    background-color 150ms,
+    border-color 150ms;
+}
+.ds-check::after {
+  content: "";
+  width: 0.375rem;
+  height: 0.7rem;
+  border: solid var(--ds-bg);
+  border-width: 0 2.5px 2.5px 0;
+  transform: translateY(-1px) rotate(45deg) scale(0);
+  transition: transform 150ms;
+}
+.ds-check:checked {
+  background-color: var(--ds-fg);
+}
+.ds-check:checked::after {
+  transform: translateY(-1px) rotate(45deg) scale(1);
+}
+.ds-check:focus-visible {
+  outline: 2px solid var(--ds-focus);
+  outline-offset: 2px;
+}
+.ds-check[aria-invalid="true"] {
+  border-color: #b91c1c;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ds-check,
+  .ds-check::after {
+    transition: none;
+  }
 }
 
 /* -------------------------------------------------------------------------
@@ -303,9 +366,13 @@
   white-space: nowrap;
   text-decoration: none;
   cursor: pointer;
-  transition-property: color, background-color, border-color, box-shadow, filter;
-  transition-duration: var(--ds-dur-fast);
+  touch-action: manipulation;
+  transition-property: color, background-color, border-color, box-shadow, filter, transform;
+  transition-duration: 150ms;
   transition-timing-function: var(--ds-ease);
+}
+.ds-btn:active:not(:disabled) {
+  transform: scale(0.98);
 }
 .ds-btn svg {
   width: 1rem;

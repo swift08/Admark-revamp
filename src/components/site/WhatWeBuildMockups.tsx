@@ -23,7 +23,15 @@ function inrShort(value: number) {
   return value >= 100000 ? `₹${+(value / 100000).toFixed(2)}L` : `₹${Math.round(value / 1000)}k`;
 }
 
-function MockFrame({ title, children, className }: { title: string; children: ReactNode; className?: string }) {
+function MockFrame({
+  title,
+  children,
+  className,
+}: {
+  title: string;
+  children: ReactNode;
+  className?: string;
+}) {
   return (
     <div
       className={cn(
@@ -61,8 +69,18 @@ const WEEK_REVENUE = REVENUE_K.reduce((sum, k) => sum + k * 1000, 0);
 const WEEK_ORDERS = ORDERS.reduce((sum, n) => sum + n, 0);
 
 const KPI_TILES = [
-  { label: "Orders today", value: String(ORDERS[ORDERS.length - 1]), note: "+12% vs last Sunday", tone: "up" },
-  { label: "Revenue today", value: inr(REVENUE_K[REVENUE_K.length - 1] * 1000), note: "+8% vs last Sunday", tone: "up" },
+  {
+    label: "Orders today",
+    value: String(ORDERS[ORDERS.length - 1]),
+    note: "+12% vs last Sunday",
+    tone: "up",
+  },
+  {
+    label: "Revenue today",
+    value: inr(REVENUE_K[REVENUE_K.length - 1] * 1000),
+    note: "+8% vs last Sunday",
+    tone: "up",
+  },
   { label: "Open jobs", value: "6", note: "2 due today", tone: "flat" },
   { label: "Low stock", value: "3", note: "Reorder soon", tone: "warn" },
 ] as const;
@@ -97,7 +115,9 @@ function SalesChart() {
   const revY = (k: number) => baseline - (k / 100) * plotH;
   const ordY = (n: number) => baseline - (n / 32) * plotH;
   const cx = (i: number) => left + slot * i + slot / 2;
-  const line = ORDERS.map((n, i) => `${i === 0 ? "M" : "L"}${cx(i).toFixed(1)} ${ordY(n).toFixed(1)}`).join(" ");
+  const line = ORDERS.map(
+    (n, i) => `${i === 0 ? "M" : "L"}${cx(i).toFixed(1)} ${ordY(n).toFixed(1)}`,
+  ).join(" ");
   const peak = REVENUE_K.indexOf(Math.max(...REVENUE_K));
 
   return (
@@ -112,8 +132,21 @@ function SalesChart() {
         const y = baseline - (tick / 4) * plotH;
         return (
           <g key={tick}>
-            <line x1={left} x2={W - right} y1={y} y2={y} stroke="rgba(255,255,255,0.1)" strokeDasharray={tick === 0 ? undefined : "3 4"} />
-            <text x={left - 6} y={y + 3.5} textAnchor="end" fontSize="10.5" fill="rgba(255,255,255,0.62)">
+            <line
+              x1={left}
+              x2={W - right}
+              y1={y}
+              y2={y}
+              stroke="rgba(255,255,255,0.1)"
+              strokeDasharray={tick === 0 ? undefined : "3 4"}
+            />
+            <text
+              x={left - 6}
+              y={y + 3.5}
+              textAnchor="end"
+              fontSize="10.5"
+              fill="rgba(255,255,255,0.62)"
+            >
               {tick === 0 ? "₹0" : `₹${tick * 25}k`}
             </text>
             <text x={W - right + 6} y={y + 3.5} fontSize="10.5" fill="rgba(255,255,255,0.62)">
@@ -134,9 +167,24 @@ function SalesChart() {
           opacity={i === peak ? 1 : 0.82}
         />
       ))}
-      <path d={line} fill="none" stroke="#ffffff" strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" />
+      <path
+        d={line}
+        fill="none"
+        stroke="#ffffff"
+        strokeWidth="2"
+        strokeLinejoin="round"
+        strokeLinecap="round"
+      />
       {ORDERS.map((n, i) => (
-        <circle key={DAYS[i]} cx={cx(i)} cy={ordY(n)} r="3.2" fill="#111113" stroke="#ffffff" strokeWidth="1.8" />
+        <circle
+          key={DAYS[i]}
+          cx={cx(i)}
+          cy={ordY(n)}
+          r="3.2"
+          fill="#111113"
+          stroke="#ffffff"
+          strokeWidth="1.8"
+        />
       ))}
       <g transform={`translate(${cx(peak)} ${revY(REVENUE_K[peak]) - 6})`}>
         <rect x="-21" y="-17" width="42" height="16" rx="8" fill="#ffffff" />
@@ -145,7 +193,14 @@ function SalesChart() {
         </text>
       </g>
       {DAYS.map((day, i) => (
-        <text key={day} x={cx(i)} y={H - 8} textAnchor="middle" fontSize="10.5" fill="rgba(255,255,255,0.62)">
+        <text
+          key={day}
+          x={cx(i)}
+          y={H - 8}
+          textAnchor="middle"
+          fontSize="10.5"
+          fill="rgba(255,255,255,0.62)"
+        >
           {day}
         </text>
       ))}
@@ -160,7 +215,9 @@ export function ErpMock() {
         {KPI_TILES.map((tile) => (
           <div key={tile.label} className="rounded-xl border border-white/10 bg-white/[0.05] p-2.5">
             <p className="type-caption text-white/70">{tile.label}</p>
-            <p className="mt-1 font-display text-xl font-semibold tracking-tight tabular-nums">{tile.value}</p>
+            <p className="mt-1 font-display text-xl font-semibold tracking-tight tabular-nums">
+              {tile.value}
+            </p>
             <p
               className={cn(
                 "mt-0.5 text-xs",
@@ -201,41 +258,48 @@ export function ErpMock() {
             ].map(([label, value]) => (
               <div key={label}>
                 <dt className="text-xs text-white/65">{label}</dt>
-                <dd className="font-display text-base font-semibold tracking-tight tabular-nums">{value}</dd>
+                <dd className="font-display text-base font-semibold tracking-tight tabular-nums">
+                  {value}
+                </dd>
               </div>
             ))}
           </dl>
         </div>
 
         <div className="flex flex-col gap-3">
-        <div className="overflow-hidden rounded-xl border border-white/10 bg-white/[0.03]">
-          <p className="border-b border-white/10 px-3 py-2.5 text-sm font-medium">Recent orders</p>
-          <table className="w-full text-left text-xs">
-            <thead className="text-white/60">
-              <tr>
-                <th className="px-3 py-2 font-normal">Order</th>
-                <th className="hidden px-1 py-2 font-normal sm:table-cell lg:hidden xl:table-cell">Customer</th>
-                <th className="px-1 py-2 text-right font-normal">Amount</th>
-                <th className="px-3 py-2 text-right font-normal">Status</th>
-              </tr>
-            </thead>
-            <tbody>
-              {ORDER_ROWS.map((row) => (
-                <tr key={row.id} className="border-t border-white/10">
-                  <td className="px-3 py-1.5 tabular-nums">{row.id}</td>
-                  <td className="hidden max-w-[7rem] truncate px-1 py-1.5 text-white/80 sm:table-cell lg:hidden xl:table-cell">
-                    {row.customer}
-                  </td>
-                  <td className="px-1 py-1.5 text-right tabular-nums">{inr(row.amount)}</td>
-                  <td className="px-3 py-1.5 text-right">
-                    <span className={cn("rounded-full px-2 py-0.5", STATUS_STYLE[row.status])}>{row.status}</span>
-                  </td>
+          <div className="overflow-hidden rounded-xl border border-white/10 bg-white/[0.03]">
+            <p className="border-b border-white/10 px-3 py-2.5 text-sm font-medium">
+              Recent orders
+            </p>
+            <table className="w-full text-left text-xs">
+              <thead className="text-white/60">
+                <tr>
+                  <th className="px-3 py-2 font-normal">Order</th>
+                  <th className="hidden px-1 py-2 font-normal sm:table-cell lg:hidden xl:table-cell">
+                    Customer
+                  </th>
+                  <th className="px-1 py-2 text-right font-normal">Amount</th>
+                  <th className="px-3 py-2 text-right font-normal">Status</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-
+              </thead>
+              <tbody>
+                {ORDER_ROWS.map((row) => (
+                  <tr key={row.id} className="border-t border-white/10">
+                    <td className="px-3 py-1.5 tabular-nums">{row.id}</td>
+                    <td className="hidden max-w-[7rem] truncate px-1 py-1.5 text-white/80 sm:table-cell lg:hidden xl:table-cell">
+                      {row.customer}
+                    </td>
+                    <td className="px-1 py-1.5 text-right tabular-nums">{inr(row.amount)}</td>
+                    <td className="px-3 py-1.5 text-right">
+                      <span className={cn("rounded-full px-2 py-0.5", STATUS_STYLE[row.status])}>
+                        {row.status}
+                      </span>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </div>
       </div>
     </MockFrame>
@@ -254,37 +318,85 @@ const PIPELINE: Stage[] = [
     name: "New",
     dot: "bg-sky-400",
     leads: [
-      { name: "Anita Rao", deal: "Clinic website", source: "Website", value: 45000, next: "Call today" },
-      { name: "Kumar Traders", deal: "Billing software", source: "Referral", value: 30000, next: "Tomorrow" },
+      {
+        name: "Anita Rao",
+        deal: "Clinic website",
+        source: "Website",
+        value: 45000,
+        next: "Call today",
+      },
+      {
+        name: "Kumar Traders",
+        deal: "Billing software",
+        source: "Referral",
+        value: 30000,
+        next: "Tomorrow",
+      },
     ],
   },
   {
     name: "Contacted",
     dot: "bg-amber-400",
     leads: [
-      { name: "Hebbal Pharma", deal: "Stock ERP", source: "Phone", value: 85000, next: "Today 4 pm" },
-      { name: "Mysuru Events", deal: "CRM setup", source: "Instagram", value: 60000, next: "Thu 10 am" },
+      {
+        name: "Hebbal Pharma",
+        deal: "Stock ERP",
+        source: "Phone",
+        value: 85000,
+        next: "Today 4 pm",
+      },
+      {
+        name: "Mysuru Events",
+        deal: "CRM setup",
+        source: "Instagram",
+        value: 60000,
+        next: "Thu 10 am",
+      },
     ],
   },
   {
     name: "Quote sent",
     dot: "bg-violet-400",
     leads: [
-      { name: "Lakshmi Silks", deal: "Order automation", source: "Referral", value: 40000, next: "Quote viewed" },
-      { name: "Royal Tours", deal: "Booking app", source: "Website", value: 100000, next: "Follow up Mon" },
+      {
+        name: "Lakshmi Silks",
+        deal: "Order automation",
+        source: "Referral",
+        value: 40000,
+        next: "Quote viewed",
+      },
+      {
+        name: "Royal Tours",
+        deal: "Booking app",
+        source: "Website",
+        value: 100000,
+        next: "Follow up Mon",
+      },
     ],
   },
   {
     name: "Won",
     dot: "bg-emerald-400",
     leads: [
-      { name: "Greenleaf Foods", deal: "ERP rollout", source: "Referral", value: 75000, next: "Kick-off Mon" },
+      {
+        name: "Greenleaf Foods",
+        deal: "ERP rollout",
+        source: "Referral",
+        value: 75000,
+        next: "Kick-off Mon",
+      },
       { name: "Sunrise Dental", deal: "Website", source: "Website", value: 35000, next: "Live" },
     ],
   },
 ];
 
-const AVATAR = ["bg-rose-500", "bg-indigo-500", "bg-teal-500", "bg-amber-500", "bg-fuchsia-500"] as const;
+const AVATAR = [
+  "bg-rose-500",
+  "bg-indigo-500",
+  "bg-teal-500",
+  "bg-amber-500",
+  "bg-fuchsia-500",
+] as const;
 
 function initials(name: string) {
   return name
@@ -295,7 +407,10 @@ function initials(name: string) {
 }
 
 export function CrmMock() {
-  const open = PIPELINE.slice(0, 3).reduce((sum, stage) => sum + stage.leads.reduce((s, lead) => s + lead.value, 0), 0);
+  const open = PIPELINE.slice(0, 3).reduce(
+    (sum, stage) => sum + stage.leads.reduce((s, lead) => s + lead.value, 0),
+    0,
+  );
   return (
     <MockFrame title="Pipeline / December">
       <div className="flex items-baseline justify-between">
@@ -308,7 +423,10 @@ export function CrmMock() {
         {PIPELINE.map((stage, stageIndex) => {
           const total = stage.leads.reduce((sum, lead) => sum + lead.value, 0);
           return (
-            <div key={stage.name} className="flex w-44 shrink-0 flex-col rounded-xl bg-white/[0.04] p-2 @3xl:w-auto @3xl:min-w-0">
+            <div
+              key={stage.name}
+              className="flex w-44 shrink-0 flex-col rounded-xl bg-white/[0.04] p-2 @3xl:w-auto @3xl:min-w-0"
+            >
               <div className="flex items-center justify-between px-1.5 pt-1 pb-2">
                 <p className="flex items-center gap-1.5 text-xs font-medium">
                   <i className={cn("size-2 rounded-full", stage.dot)} aria-hidden />
@@ -319,7 +437,10 @@ export function CrmMock() {
               </div>
               <div className="grid grid-cols-[minmax(0,1fr)] gap-2">
                 {stage.leads.map((lead, leadIndex) => (
-                  <div key={lead.name} className="rounded-lg border border-white/10 bg-[#1a1a1d] p-2.5">
+                  <div
+                    key={lead.name}
+                    className="rounded-lg border border-white/10 bg-[#1a1a1d] p-2.5"
+                  >
                     <div className="flex items-center gap-2">
                       <span
                         className={cn(
@@ -330,12 +451,18 @@ export function CrmMock() {
                       >
                         {initials(lead.name)}
                       </span>
-                      <p className="min-w-0 truncate text-[13px] leading-tight font-medium">{lead.name}</p>
+                      <p className="min-w-0 truncate text-[13px] leading-tight font-medium">
+                        {lead.name}
+                      </p>
                     </div>
                     <p className="mt-1.5 truncate text-xs text-white/70">{lead.deal}</p>
                     <div className="mt-2 flex flex-wrap items-center justify-between gap-x-1 gap-y-1">
-                      <span className="rounded-full bg-white/10 px-1.5 py-0.5 text-[10px] whitespace-nowrap text-white/80">{lead.source}</span>
-                      <span className="text-xs font-medium whitespace-nowrap tabular-nums">{inr(lead.value)}</span>
+                      <span className="rounded-full bg-white/10 px-1.5 py-0.5 text-[10px] whitespace-nowrap text-white/80">
+                        {lead.source}
+                      </span>
+                      <span className="text-xs font-medium whitespace-nowrap tabular-nums">
+                        {inr(lead.value)}
+                      </span>
                     </div>
                     <p className="mt-2 flex items-center gap-1 text-[11px] text-white/65">
                       <Clock className="size-3" aria-hidden />
@@ -373,7 +500,9 @@ export function BillingMock() {
         <div className="relative flex flex-col justify-between rounded-xl bg-white p-3 text-[#0a0a0a] shadow-[0_18px_40px_rgba(0,0,0,0.35)] sm:p-5">
           <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between sm:gap-3">
             <div>
-              <p className="font-display text-base font-semibold tracking-tight">Sri Ganesh Traders</p>
+              <p className="font-display text-base font-semibold tracking-tight">
+                Sri Ganesh Traders
+              </p>
               <p className="text-xs text-black/65">Hebbal, Mysuru · GSTIN 29ABCDE1234F1Z5</p>
             </div>
             <div className="sm:text-right">
@@ -400,7 +529,9 @@ export function BillingMock() {
                   <td className="py-2 pr-2 sm:py-2.5">{line.item}</td>
                   <td className="px-1.5 py-2 text-right tabular-nums sm:py-2.5">{line.qty}</td>
                   <td className="py-2 text-right tabular-nums sm:py-2.5">{inr(line.rate)}</td>
-                  <td className="py-2 pl-2 text-right font-medium tabular-nums sm:py-2.5">{inr(line.qty * line.rate)}</td>
+                  <td className="py-2 pl-2 text-right font-medium tabular-nums sm:py-2.5">
+                    {inr(line.qty * line.rate)}
+                  </td>
                 </tr>
               ))}
               <tr>
@@ -419,7 +550,9 @@ export function BillingMock() {
                 <td colSpan={3} className="pt-2 pr-2 text-right text-sm font-semibold">
                   Total
                 </td>
-                <td className="pt-2 text-right font-display text-lg font-semibold tabular-nums">{inr(total)}</td>
+                <td className="pt-2 text-right font-display text-lg font-semibold tabular-nums">
+                  {inr(total)}
+                </td>
               </tr>
             </tbody>
           </table>
@@ -431,19 +564,41 @@ export function BillingMock() {
                 Paid by UPI on 03 Dec
               </p>
             </div>
-            <p className="border-t border-black/30 pt-1 text-xs text-black/65">Authorised signatory</p>
+            <p className="border-t border-black/30 pt-1 text-xs text-black/65">
+              Authorised signatory
+            </p>
           </div>
         </div>
 
         <div className="hidden gap-2.5 sm:grid sm:grid-cols-3 lg:grid-cols-1 lg:grid-rows-3">
           {[
-            { label: "Collected this month", value: inr(482000), note: "31 invoices", tone: "text-emerald-300" },
-            { label: "Due", value: inr(68250), note: "5 reminders sent on WhatsApp", tone: "text-rose-300" },
-            { label: "GST payable", value: inr(54200), note: "Ready for filing", tone: "text-white/65" },
+            {
+              label: "Collected this month",
+              value: inr(482000),
+              note: "31 invoices",
+              tone: "text-emerald-300",
+            },
+            {
+              label: "Due",
+              value: inr(68250),
+              note: "5 reminders sent on WhatsApp",
+              tone: "text-rose-300",
+            },
+            {
+              label: "GST payable",
+              value: inr(54200),
+              note: "Ready for filing",
+              tone: "text-white/65",
+            },
           ].map((tile) => (
-            <div key={tile.label} className="flex flex-col justify-center rounded-xl border border-white/10 bg-white/[0.05] p-3">
+            <div
+              key={tile.label}
+              className="flex flex-col justify-center rounded-xl border border-white/10 bg-white/[0.05] p-3"
+            >
               <p className="type-caption text-white/70">{tile.label}</p>
-              <p className="mt-1 font-display text-xl font-semibold tracking-tight tabular-nums">{tile.value}</p>
+              <p className="mt-1 font-display text-xl font-semibold tracking-tight tabular-nums">
+                {tile.value}
+              </p>
               <p className={cn("mt-0.5 text-xs", tile.tone)}>{tile.note}</p>
             </div>
           ))}
@@ -457,7 +612,13 @@ export function BillingMock() {
 /* WhatsApp: an order confirmation flow.                                                      */
 /* ----------------------------------------------------------------------------------------- */
 
-type ChatLine = { from: "customer" | "business"; text: string; time: string; buttons?: string[]; ticks?: boolean };
+type ChatLine = {
+  from: "customer" | "business";
+  text: string;
+  time: string;
+  buttons?: string[];
+  ticks?: boolean;
+};
 
 const CHAT_LINES: ChatLine[] = [
   { from: "customer", text: "Hi, I'd like 2 packs of basmati rice (5 kg).", time: "10:42" },
@@ -468,7 +629,12 @@ const CHAT_LINES: ChatLine[] = [
     buttons: ["Confirm order", "Change"],
   },
   { from: "customer", text: "Confirm order", time: "10:43", ticks: true },
-  { from: "business", text: "Order #1048 confirmed. Pay ₹1,280 by UPI to lock your slot.", time: "10:43", buttons: ["Pay ₹1,280"] },
+  {
+    from: "business",
+    text: "Order #1048 confirmed. Pay ₹1,280 by UPI to lock your slot.",
+    time: "10:43",
+    buttons: ["Pay ₹1,280"],
+  },
 ];
 
 const ORDER_STEPS = [
@@ -485,21 +651,34 @@ export function WhatsAppMock() {
       <div className="grid flex-1 gap-3 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,0.8fr)]">
         <div className="flex flex-col overflow-hidden rounded-xl border border-white/10 bg-[#0b141a]">
           <div className="flex items-center gap-2.5 bg-[#202c33] px-3 py-2.5">
-            <span className="grid size-8 place-items-center rounded-full bg-emerald-500 text-xs font-semibold text-[#0b141a]" aria-hidden>
+            <span
+              className="grid size-8 place-items-center rounded-full bg-emerald-500 text-xs font-semibold text-[#0b141a]"
+              aria-hidden
+            >
               SG
             </span>
             <div className="min-w-0">
               <p className="truncate text-sm leading-tight font-medium">Sri Ganesh Stores</p>
-              <p className="text-[11px] leading-tight text-emerald-300">Business account · online</p>
+              <p className="text-[11px] leading-tight text-emerald-300">
+                Business account · online
+              </p>
             </div>
           </div>
           <div className="flex flex-1 flex-col gap-2 p-3">
             {CHAT_LINES.map((line, index) => (
-              <div key={index} className={cn("flex max-w-[86%] flex-col gap-1", line.from === "customer" ? "ml-auto items-end" : "mr-auto items-start")}>
+              <div
+                key={index}
+                className={cn(
+                  "flex max-w-[86%] flex-col gap-1",
+                  line.from === "customer" ? "ml-auto items-end" : "mr-auto items-start",
+                )}
+              >
                 <p
                   className={cn(
                     "rounded-2xl px-3 py-2 text-[13px] leading-snug",
-                    line.from === "customer" ? "rounded-br-sm bg-[#005c4b]" : "rounded-bl-sm bg-[#202c33]",
+                    line.from === "customer"
+                      ? "rounded-br-sm bg-[#005c4b]"
+                      : "rounded-bl-sm bg-[#202c33]",
                   )}
                 >
                   {line.text}
@@ -511,7 +690,10 @@ export function WhatsAppMock() {
                 {line.buttons ? (
                   <span className="flex flex-wrap gap-1.5">
                     {line.buttons.map((label) => (
-                      <span key={label} className="rounded-full bg-[#202c33] px-3 py-1.5 text-xs font-medium text-emerald-300">
+                      <span
+                        key={label}
+                        className="rounded-full bg-[#202c33] px-3 py-1.5 text-xs font-medium text-emerald-300"
+                      >
                         {label}
                       </span>
                     ))}
@@ -521,7 +703,9 @@ export function WhatsAppMock() {
             ))}
           </div>
           <div className="flex items-center gap-2 bg-[#202c33] px-3 py-2.5" aria-hidden>
-            <span className="flex-1 rounded-full bg-[#2a3942] px-3 py-1.5 text-xs text-white/65">Type a message</span>
+            <span className="flex-1 rounded-full bg-[#2a3942] px-3 py-1.5 text-xs text-white/65">
+              Type a message
+            </span>
             <span className="grid size-7 place-items-center rounded-full bg-emerald-500 text-[#0b141a]">
               <ArrowUp className="size-4" />
             </span>
@@ -529,37 +713,47 @@ export function WhatsAppMock() {
         </div>
 
         <div className="hidden gap-3 lg:grid lg:grid-rows-[auto_1fr]">
-        <ol className="grid content-start gap-0 rounded-xl border border-white/10 bg-white/[0.04] p-3">
-          <li className="type-caption pb-2 text-white/70">Order #1048 · ₹1,280</li>
-          {ORDER_STEPS.map((step, index) => (
-            <li key={step.label} className="relative flex items-start gap-2.5 pb-4 last:pb-0">
-              {index < ORDER_STEPS.length - 1 ? (
+          <ol className="grid content-start gap-0 rounded-xl border border-white/10 bg-white/[0.04] p-3">
+            <li className="type-caption pb-2 text-white/70">Order #1048 · ₹1,280</li>
+            {ORDER_STEPS.map((step, index) => (
+              <li key={step.label} className="relative flex items-start gap-2.5 pb-4 last:pb-0">
+                {index < ORDER_STEPS.length - 1 ? (
+                  <span
+                    className={cn(
+                      "absolute top-5 left-[0.55rem] h-[calc(100%-1rem)] w-px",
+                      step.state === "done" ? "bg-emerald-400/60" : "bg-white/15",
+                    )}
+                    aria-hidden
+                  />
+                ) : null}
                 <span
-                  className={cn("absolute top-5 left-[0.55rem] h-[calc(100%-1rem)] w-px", step.state === "done" ? "bg-emerald-400/60" : "bg-white/15")}
+                  className={cn(
+                    "mt-0.5 grid size-[1.15rem] shrink-0 place-items-center rounded-full border text-[10px]",
+                    step.state === "done" && "border-emerald-400 bg-emerald-400 text-[#0b141a]",
+                    step.state === "now" && "border-white bg-white/15",
+                    step.state === "next" && "border-white/25",
+                  )}
                   aria-hidden
-                />
-              ) : null}
-              <span
-                className={cn(
-                  "mt-0.5 grid size-[1.15rem] shrink-0 place-items-center rounded-full border text-[10px]",
-                  step.state === "done" && "border-emerald-400 bg-emerald-400 text-[#0b141a]",
-                  step.state === "now" && "border-white bg-white/15",
-                  step.state === "next" && "border-white/25",
-                )}
-                aria-hidden
-              >
-                {step.state === "done" ? "✓" : null}
-              </span>
-              <span className={cn("text-xs leading-snug", step.state === "next" ? "text-white/60" : "text-white")}>{step.label}</span>
-            </li>
-          ))}
-        </ol>
-        <div className="rounded-xl border border-white/10 bg-white/[0.04] p-3">
-          <p className="type-caption text-white/70">Delivery slot</p>
-          <p className="mt-1 text-sm font-medium">Tomorrow, 10 to 12</p>
-          <p className="mt-2 type-caption text-white/70">Paid by UPI</p>
-          <p className="mt-1 text-sm font-medium tabular-nums">{inr(1280)}</p>
-        </div>
+                >
+                  {step.state === "done" ? "✓" : null}
+                </span>
+                <span
+                  className={cn(
+                    "text-xs leading-snug",
+                    step.state === "next" ? "text-white/60" : "text-white",
+                  )}
+                >
+                  {step.label}
+                </span>
+              </li>
+            ))}
+          </ol>
+          <div className="rounded-xl border border-white/10 bg-white/[0.04] p-3">
+            <p className="type-caption text-white/70">Delivery slot</p>
+            <p className="mt-1 text-sm font-medium">Tomorrow, 10 to 12</p>
+            <p className="mt-2 type-caption text-white/70">Paid by UPI</p>
+            <p className="mt-1 text-sm font-medium tabular-nums">{inr(1280)}</p>
+          </div>
         </div>
       </div>
     </MockFrame>
@@ -589,7 +783,9 @@ export function SitesMock() {
           </div>
           <div className="flex flex-1 flex-col px-4 pt-3 pb-24 sm:px-5 sm:pb-24 lg:pb-4">
             <div className="flex items-center justify-between text-[11px]">
-              <span className="font-display text-sm font-semibold tracking-tight whitespace-nowrap">Sri Ganesh Stores</span>
+              <span className="font-display text-sm font-semibold tracking-tight whitespace-nowrap">
+                Sri Ganesh Stores
+              </span>
               <span className="hidden gap-4 text-black/65 @2xl:flex">
                 <span>Shop</span>
                 <span>Offers</span>
@@ -606,8 +802,12 @@ export function SitesMock() {
                 <br />
                 delivered in Mysuru.
               </p>
-              <p className="mt-1.5 max-w-[17rem] text-xs text-white/85">Order before 6 pm for next-morning delivery.</p>
-              <span className="mt-3 inline-flex rounded-full bg-white px-3 py-1.5 text-xs font-medium text-[#0a0a0a]">Shop now</span>
+              <p className="mt-1.5 max-w-[17rem] text-xs text-white/85">
+                Order before 6 pm for next-morning delivery.
+              </p>
+              <span className="mt-3 inline-flex rounded-full bg-white px-3 py-1.5 text-xs font-medium text-[#0a0a0a]">
+                Shop now
+              </span>
             </div>
             <div className="mt-4 flex items-center justify-between text-xs">
               <span className="font-medium">Popular this week</span>
@@ -620,7 +820,10 @@ export function SitesMock() {
                 ["Filter coffee, 500 g", inr(320), "from-stone-300 to-stone-500"],
               ].map(([name, price, swatch]) => (
                 <div key={name} className="rounded-lg border border-black/10 p-1.5">
-                  <div className={cn("h-10 rounded-md bg-gradient-to-br sm:h-12", swatch)} aria-hidden />
+                  <div
+                    className={cn("h-10 rounded-md bg-gradient-to-br sm:h-12", swatch)}
+                    aria-hidden
+                  />
                   <p className="mt-1.5 truncate text-[11px] font-medium">{name}</p>
                   <p className="text-[11px] text-black/60 tabular-nums">{price}</p>
                 </div>

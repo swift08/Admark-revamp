@@ -1,13 +1,20 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowUpRight, MapPin } from "lucide-react";
+import { createFileRoute } from "@tanstack/react-router";
+import { MapPin } from "lucide-react";
+import { useState } from "react";
 import { PageShell } from "@/components/site/PageShell";
 import { Button, CONTACT_HREF, Eyebrow, Heading, Section } from "@/components/system";
-import { PREVIEW_AEO_LEAD, PREVIEW_KPIS } from "@/data/preview-landing";
-import { SCAN_PROFILES } from "@/data/scan-profiles";
+import { AEO_FACTS, PREVIEW_KPIS } from "@/data/preview-landing";
 
-const TITLE = "About | AdMark Digitals";
+const TITLE = "About Admark Digitals | Business Technology Consultancy in Mysuru";
 const DESCRIPTION =
-  "Meet the four founders of AdMark Digitals in Mysuru — building ERP, CRM, billing software, websites, apps, and automation for real businesses.";
+  "Admark Digitals is a business technology consultancy in Mysuru. We find the operational problem first, then build the software, automation or digital system that solves it.";
+
+/** Phone version of POSITIONING. */
+const POSITIONING_SHORT =
+  "A business technology consultancy in Mysuru. We find the operational problem first, then build the software or automation that solves it.";
+
+const POSITIONING =
+  "Admark Digitals is a business technology consultancy based in Mysuru, helping businesses identify operational problems and implement software, automation, and digital systems that improve efficiency and support sustainable growth.";
 
 export const Route = createFileRoute("/about")({
   head: () => ({
@@ -23,103 +30,145 @@ export const Route = createFileRoute("/about")({
   component: AboutPage,
 });
 
+/** Story paragraphs after the first two are tucked behind a "Read full story" button on phones. */
 function AboutPage() {
+  const [storyOpen, setStoryOpen] = useState(false);
+  const later = storyOpen ? undefined : "max-md:hidden";
   return (
     <PageShell>
-      <Section id="about-hero" label="About AdMark Digitals" tone="light" pad="roomy" cta={false}>
-        <Eyebrow>About</Eyebrow>
+      <Section id="about-hero" label="About Admark Digitals" tone="light" pad="roomy" cta={false}>
+        <Eyebrow className="max-sm:hidden">About</Eyebrow>
         <Heading
           size="display"
           as="h1"
-          text="We don’t build software for the sake of it."
-          accent="the sake of it."
-          className="mt-4 max-w-4xl"
+          text="We start with the business problem."
+          accent="the business problem."
+          className="max-w-4xl max-sm:text-[2rem] sm:mt-4"
         />
-        <p className="type-body-lg mt-5 max-w-2xl text-tone-muted">{PREVIEW_AEO_LEAD}</p>
-        <p className="type-caption mt-4 inline-flex items-center gap-2 text-tone-fg">
+        <p className="type-body-lg mt-3 max-w-2xl text-tone-muted sm:mt-5">
+          <span className="sm:hidden">{POSITIONING_SHORT}</span>
+          <span className="max-sm:hidden">{POSITIONING}</span>
+        </p>
+        <p className="type-caption mt-4 inline-flex items-center gap-2 text-tone-fg max-sm:hidden">
           <MapPin className="size-4 text-tone-accent" aria-hidden />
           Based in Mysuru · Working across India
         </p>
 
-        <dl className="mt-10 grid grid-cols-2 gap-6 border-t border-tone-line pt-8 sm:grid-cols-3 lg:grid-cols-5">
+        <dl className="mt-5 grid grid-cols-3 gap-x-4 gap-y-4 border-t border-tone-line pt-5 sm:mt-10 sm:gap-6 sm:pt-8 lg:grid-cols-5">
           {PREVIEW_KPIS.map((kpi) => (
             <div key={kpi.label}>
               <dt className="type-caption text-tone-muted">{kpi.label}</dt>
-              <dd className="font-display mt-1 text-3xl font-bold tracking-tight text-tone-fg tabular-nums sm:text-4xl">
+              <dd className="font-display mt-1 text-2xl font-bold tracking-tight text-tone-fg tabular-nums sm:text-4xl">
                 {kpi.value}
               </dd>
             </div>
           ))}
         </dl>
+
+        <dl className="mt-6 grid gap-x-6 gap-y-3 sm:mt-8 sm:grid-cols-2">
+          {[
+            ["Founded", AEO_FACTS.foundedYear],
+            ["Headquarters", AEO_FACTS.headquarters],
+            ["Founders", String(AEO_FACTS.founders)],
+            ["Team", `${AEO_FACTS.employees} (${AEO_FACTS.employeesNote})`],
+            ["Legal form", AEO_FACTS.legalForm],
+            ["Industries", AEO_FACTS.industries.join(", ")],
+          ].map(([label, value]) => (
+            <div key={label}>
+              <dt className="type-caption text-tone-muted">{label}</dt>
+              <dd className="type-body mt-1 text-tone-fg">{value}</dd>
+            </div>
+          ))}
+        </dl>
       </Section>
 
-      <Section id="founders" label="Meet the founders" tone="tint" pad="roomy" cta={false}>
-        <Eyebrow>Leadership</Eyebrow>
+      <Section id="our-story" label="Our story" tone="light" pad="regular" cta={false}>
+        <Eyebrow className="max-sm:hidden">Our story</Eyebrow>
+        <Heading
+          size="h2"
+          as="h2"
+          text="From Marketing to Technology. Built Around What We Do Best."
+          accent="What We Do Best."
+          className="max-w-3xl max-sm:text-[1.625rem] sm:mt-3"
+        />
+        <div className="type-body-lg mt-3 max-w-2xl space-y-3 text-tone-muted sm:mt-6 sm:space-y-5">
+          <p>
+            Admark Digitals began its journey in 2024 as a digital marketing agency. But as we
+            worked with businesses and understood their challenges, we realised that our strengths
+            went beyond marketing.
+          </p>
+          <p className={later}>
+            We were more interested in understanding how businesses operated, identifying
+            inefficiencies and building technology that could solve real problems.
+          </p>
+          <p className={later}>That realisation changed our direction.</p>
+          <p className={later}>
+            We evolved from a marketing-focused agency into a{" "}
+            <strong className="font-medium text-tone-fg">business technology consultancy</strong>,
+            bringing together software development, business automation and digital transformation
+            to help businesses work smarter.
+          </p>
+          <p className={later}>
+            Today, we help businesses turn operational challenges into practical technology
+            solutions, from custom software and web applications to AI-powered automation and
+            connected digital systems.
+          </p>
+          <p className={later}>
+            Based in Mysuru, Karnataka, we work with businesses across India and beyond.
+          </p>
+          <p
+            className={`font-display text-xl font-medium tracking-tight text-tone-fg ${later ?? ""}`}
+          >
+            We didn&apos;t just change what we offer. We found what we do best.
+          </p>
+        </div>
+        <button
+          type="button"
+          aria-expanded={storyOpen}
+          onClick={() => setStoryOpen((value) => !value)}
+          className="type-body mt-4 inline-flex min-h-11 cursor-pointer items-center font-medium text-tone-fg underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 md:hidden"
+        >
+          {storyOpen ? "Show less" : "Read full story"}
+        </button>
+        <div className="mt-4 max-md:hidden md:mt-8">
+          <Button href="#founders">Explore Our Journey</Button>
+        </div>
+      </Section>
+
+      <Section id="founders" label="Founders" tone="tint" pad="regular" cta={false}>
+        <Eyebrow className="max-sm:hidden">Founders</Eyebrow>
         <Heading
           size="h2"
           as="h2"
           text="Meet the founders."
           accent="founders."
-          className="mt-3"
+          className="sm:mt-3"
         />
-
-        <div className="mt-8 grid gap-6 sm:grid-cols-2">
-          {SCAN_PROFILES.map((person) => (
-            <article
-              key={person.slug}
-              className="flex flex-col overflow-hidden rounded-card border border-tone-line bg-white"
-            >
-              {person.image ? (
-                <img
-                  src={person.image}
-                  alt={person.name}
-                  width={800}
-                  height={640}
-                  loading="lazy"
-                  decoding="async"
-                  className="h-80 w-full object-cover object-top"
-                />
-              ) : null}
-              <div className="flex flex-1 flex-col justify-between p-6 sm:p-7">
-                <div>
-                  <h3 className="type-h3 text-tone-fg">{person.name}</h3>
-                  <p className="type-caption mt-1 text-tone-muted">{person.role}</p>
-                  <p className="type-body mt-3 max-w-md text-tone-muted">{person.description}</p>
-                </div>
-                <Link
-                  to="/scan/$slug"
-                  params={{ slug: person.slug }}
-                  className="type-caption mt-5 inline-flex min-h-11 items-center gap-1 font-medium text-tone-fg hover:underline"
-                >
-                  Connect
-                  <ArrowUpRight className="size-4" aria-hidden />
-                </Link>
-              </div>
-            </article>
-          ))}
-        </div>
-        <div className="mt-8">
+        <p className="type-body-lg mt-4 max-w-2xl text-tone-muted max-sm:hidden">
+          The four people who lead Admark Digitals, each with their own profile.
+        </p>
+        <div className="mt-4 sm:mt-8">
           <Button variant="secondary" to="/scan">
-            See the full team
+            Meet the Founders
           </Button>
         </div>
       </Section>
 
       <Section id="about-cta" label="Work with us" tone="red" pad="regular" cta={false}>
-        <div className="flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-end">
+        <div className="flex flex-col items-start justify-between gap-4 sm:gap-6 lg:flex-row lg:items-end">
           <div>
-            <Eyebrow>Start a conversation</Eyebrow>
+            <Eyebrow className="max-sm:hidden">Start a conversation</Eyebrow>
             <Heading
               size="h2"
               as="h2"
               text="Ready to replace manual work with clean software?"
               accent="clean software?"
-              className="mt-3 max-w-2xl"
+              className="max-w-2xl max-sm:text-[1.75rem] sm:mt-3"
             />
           </div>
           <div className="flex flex-wrap gap-3">
-            <Button href={CONTACT_HREF}>Get a Quote</Button>
-            <Button variant="secondary" to="/careers">
+            <Button href={CONTACT_HREF}>Book a Free Consultation</Button>
+            <Button variant="secondary" to="/careers" className="max-sm:hidden">
               View careers
             </Button>
           </div>

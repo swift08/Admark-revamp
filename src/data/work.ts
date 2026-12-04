@@ -45,10 +45,10 @@ export const FEATURED_PROJECT: FeaturedProject = {
   name: "REXU",
   url: "https://rexu.in/",
   domain: "rexu.in",
-  tag: "Safety · SaaS · B2B & B2C",
+  tag: "Fleet management SaaS · Beta",
   headline: "Technology that speaks when you can't.",
-  body: "REXU is a safety and trust platform for real-world emergencies — for individual riders and families, and for logistics companies, cab operators, and fleet owners. A QR on your vehicle or ID lets anyone reach your emergency contacts in seconds: no app required, privacy intact, active 24/7. Built for Indian roads, families, and workplaces.",
-  previewImage: "/work/rexu-site.png",
+  body: "REXU is a fleet management SaaS for logistics companies, cab operators and fleet owners. It covers vehicle tracking, driver management and operational oversight, with QR-based vehicle and driver profiles. Currently in beta testing.",
+  previewImage: "/work/rexu-site.webp",
 };
 
 /** Software / product builds — 6 total with REXU featured above */
@@ -69,36 +69,36 @@ export const CLIENT_WEBSITES: ClientProject[] = [
     url: "https://dronarkaerospace.com",
     quote:
       "Not just a client. A founder-led decision. Founded by Drone Prathap, Dronark represents ambition and aerospace innovation — we built a digital presence to match that scale.",
-    previewImage: "/work/dronark-site.png",
+    previewImage: "/work/dronark-site.webp",
   },
   {
     name: "Vivid Infrastructures",
-    location: "Mysore",
+    location: "Mysuru",
     url: "https://www.vividinfrastructures.com/",
     quote:
       "Everything was perfect from the first design. The website looks great and the team's follow-up was excellent. We couldn't be happier with the results.",
-    previewImage: "/work/vivid-preview.png",
+    previewImage: "/work/vivid-preview.webp",
   },
   {
     name: "Naidile",
     url: "https://www.naidile.com",
     quote:
       "Professional execution with a strong understanding of our brand vision. Clean, modern, and delivered on time.",
-    previewImage: "/work/naidile-preview.png",
+    previewImage: "/work/naidile-preview.webp",
   },
   {
     name: "Nandini Decor",
     url: "https://www.nandinidecor.com",
     quote:
       "The design reflects our creativity beautifully. Smooth communication and a very refined outcome.",
-    previewImage: "/work/nandini-site.png",
+    previewImage: "/work/nandini-site.webp",
   },
   {
     name: "DEE Events",
     url: "https://www.deeevents.in",
     quote:
       "A vibrant and well-structured website that showcases our events perfectly. The team understood our requirements clearly.",
-    previewImage: "/work/dee-events-site.png",
+    // TODO(asset): add a real screenshot of deeevents.in as previewImage. The old /work/dee-events-site.webp was another client's site (Makeup Republic) and must not be reused.
   },
 ];
 
@@ -168,13 +168,3 @@ export const WORK_SHOWCASE: WorkShowcase[] = [
     url: "https://dronarkaerospace.com",
   },
 ];
-
-/** Homepage case studies — the 5 client websites */
-export const CASE_STUDIES: CaseStudy[] = CLIENT_WEBSITES.map((p, i) => ({
-  ref: String(i + 1).padStart(2, "0"),
-  name: p.location ? `${p.name} — ${p.location}` : p.name,
-  tag: "Web · Live",
-  body: p.quote,
-  url: p.url,
-  previewImage: p.previewImage,
-}));

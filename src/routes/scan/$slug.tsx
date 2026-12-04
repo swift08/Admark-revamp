@@ -1,27 +1,13 @@
 import { Link, createFileRoute, notFound } from "@tanstack/react-router";
-import { useState, type ComponentType, type ReactNode } from "react";
-import {
-  ArrowLeft,
-  ArrowUpRight,
-  Brain,
-  Briefcase,
-  CheckCircle2,
-  Code,
-  Cpu,
-  Database,
-  MessageSquare,
-  RefreshCw,
-  Shield,
-  Smartphone,
-  Target,
-  Users,
-  Zap,
-} from "lucide-react";
+import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { FounderAvatar } from "@/components/site/FounderAvatar";
 import { PageShell } from "@/components/site/PageShell";
 import { Button, Eyebrow, Section } from "@/components/system";
-import { getScanProfileBySlug } from "@/data/scan-profiles";
-import { cn } from "@/lib/utils";
+import { SCAN_PROFILES, getScanProfileBySlug } from "@/data/scan-profiles";
+
+const SITE_URL = "https://www.admarkdigitals.com";
+const ORG_ID = `${SITE_URL}/#organization`;
 
 export const Route = createFileRoute("/scan/$slug")({
   loader: ({ params }) => {
@@ -29,171 +15,36 @@ export const Route = createFileRoute("/scan/$slug")({
     if (!profile) throw notFound();
     return profile;
   },
-  head: ({ loaderData }) => ({
-    meta: [
-      { name: "robots", content: "index, follow" },
-      {
-        title: `${loaderData?.name || "Team"} - ${loaderData?.role || "Leadership"} | AdMark Digitals & REXU`,
-      },
-      {
-        name: "description",
-        content:
-          loaderData?.description ||
-          "Connect with the AdMark Digitals and REXU leadership team.",
-      },
-    ],
-    links: loaderData
-      ? [{ rel: "canonical", href: `https://www.admarkdigitals.com/scan/${loaderData.slug}` }]
-      : undefined,
-  }),
+  head: ({ loaderData }) => {
+    if (!loaderData) return { meta: [{ name: "robots", content: "index, follow" }] };
+    const title = `${loaderData.name} | ${loaderData.shortTitle}, Admark Digitals`;
+    const url = `${SITE_URL}/scan/${loaderData.slug}`;
+    return {
+      meta: [
+        { name: "robots", content: "index, follow" },
+        { title },
+        { name: "description", content: loaderData.summary },
+        { property: "og:title", content: title },
+        { property: "og:description", content: loaderData.summary },
+        { property: "og:type", content: "profile" },
+        { property: "og:url", content: url },
+      ],
+      links: [{ rel: "canonical", href: url }],
+    };
+  },
   component: ScanProfilePage,
 });
 
-type Venture = "admark" | "rexu";
-type Icon = ComponentType<{ className?: string; strokeWidth?: number }>;
-
-const VENTURES: { id: Venture; label: string }[] = [
-  { id: "admark", label: "AdMark Digitals" },
-  { id: "rexu", label: "REXU" },
-];
-
-const ADMARK_SERVICES: { icon: Icon; title: string; desc: string }[] = [
-  {
-    icon: Briefcase,
-    title: "Business Consultancy",
-    desc: "We use data, analytics, and strategic insights to help businesses understand opportunities, improve performance, and accelerate growth.",
-  },
-  {
-    icon: Code,
-    title: "Web Development",
-    desc: "We build fast, responsive, scalable, and conversion-focused websites tailored to business goals and exceptional user experience.",
-  },
-  {
-    icon: Smartphone,
-    title: "App Development",
-    desc: "From idea to launch, we build powerful Android and iOS mobile applications that help businesses engage users and scale effectively.",
-  },
-  {
-    icon: Cpu,
-    title: "Custom Software Development",
-    desc: "Custom software solutions designed specifically for business operations, efficiency, scalability, and long-term growth.",
-  },
-  {
-    icon: RefreshCw,
-    title: "Automations",
-    desc: "We automate repetitive workflows and manual business operations to save time, reduce effort, and boost productivity significantly.",
-  },
-  {
-    icon: MessageSquare,
-    title: "WhatsApp Chat Agents",
-    desc: "Smart WhatsApp chat agents that engage customers, answer queries, generate leads, and automate conversations 24/7.",
-  },
-  {
-    icon: Database,
-    title: "SaaS Development",
-    desc: "Scalable SaaS platforms built according to your business requirements, workflows, and customer needs for sustainable growth.",
-  },
-  {
-    icon: Brain,
-    title: "AI & ML Solutions",
-    desc: "We design, train, and deploy intelligent AI/ML models to solve real-world business problems and unlock powerful automation.",
-  },
-  {
-    icon: Users,
-    title: "Tech Workforce",
-    desc: "Skilled and vetted tech professionals tailored to your requirements — developers, designers, QA engineers, DevOps, and project managers.",
-  },
-];
-
-const REXU_FEATURES: { icon: Icon; title: string; desc: string }[] = [
-  {
-    icon: Shield,
-    title: "Safety First",
-    desc: "Advanced emergency response systems for personal and public safety.",
-  },
-  {
-    icon: Zap,
-    title: "Smart Technology",
-    desc: "AI-powered intelligent safety solutions for rapid response.",
-  },
-  {
-    icon: Target,
-    title: "Digital Identity",
-    desc: "Secure digital identity and emergency access management.",
-  },
-];
-
-const REXU_B2B = [
-  "Central dashboard for fleet visibility",
-  "Bulk QR safety identities",
-  "Strengthen workplace accountability",
-  "Real-time driver assignment",
-  "Instant emergency tracking",
-  "Seamless organizational scaling",
-  "Cost-effective safety management",
-];
-
-const REXU_D2C = [
-  "Instant emergency alerts via QR",
-  "Share vital medical details securely",
-  "No tracking or surveillance",
-  "Protect children & elderly",
-  "Simple setup in seconds",
-  "Works with any smartphone camera",
-  "Peace of mind everywhere",
-];
-
-const REXU_KEY_FEATURES = [
-  "Emergency response system with instant alerts",
-  "Digital identity verification and management",
-  "Smart safety monitoring and tracking",
-  "AI-powered threat detection and prevention",
-  "Integrated emergency services coordination",
-];
-
-function ExternalLinkButton({
-  href,
-  variant = "primary",
-  children,
-}: {
-  href: string;
-  variant?: "primary" | "secondary";
-  children: ReactNode;
-}) {
-  return (
-    <a
-      href={href}
-      target="_blank"
-      rel="noreferrer"
-      className={cn("ds-btn", `ds-btn--${variant}`)}
-    >
-      {children}
-      <ArrowUpRight aria-hidden />
-    </a>
-  );
-}
-
-function FeatureList({ items }: { items: string[] }) {
-  return (
-    <ul className="mt-5 space-y-3">
-      {items.map((item) => (
-        <li key={item} className="flex items-start gap-3">
-          <CheckCircle2 className="mt-0.5 size-5 shrink-0 text-tone-accent" aria-hidden />
-          <span className="type-body text-tone-fg">{item}</span>
-        </li>
-      ))}
-    </ul>
-  );
+function absoluteUrl(path: string) {
+  return path.startsWith("/") ? `${SITE_URL}${path}` : path;
 }
 
 function ScanProfilePage() {
   const profile = Route.useLoaderData();
-  const [venture, setVenture] = useState<Venture>("admark");
-  const whatsappHref = profile.whatsapp ? `https://wa.me/${profile.whatsapp}` : undefined;
-  const phoneHref = profile.phone ? `tel:${profile.phone}` : undefined;
-  const emailHref = profile.email ? `mailto:${profile.email}` : undefined;
-  const personId = `https://admarkdigitals.com/#${profile.slug}`;
+  const profileUrl = `${SITE_URL}/scan/${profile.slug}`;
+  const personId = `${profileUrl}#person`;
 
+  // Person schema: only verified facts. No alumniOf (institutions not confirmed), no REXU authorship.
   const scanSchema = {
     "@context": "https://schema.org",
     "@graph": [
@@ -201,23 +52,22 @@ function ScanProfilePage() {
         "@type": "Person",
         "@id": personId,
         name: profile.name,
-        jobTitle: profile.role,
-        description: profile.description,
-        url: `https://admarkdigitals.com/scan/${profile.slug}`,
-        ...(profile.linkedin ? { sameAs: [profile.linkedin] } : {}),
-        ...(profile.email ? { email: profile.email } : {}),
-        ...(profile.phone ? { telephone: profile.phone } : {}),
+        jobTitle: profile.designation,
+        description: profile.summary,
+        url: profileUrl,
+        ...(profile.image ? { image: absoluteUrl(profile.image) } : {}),
+        sameAs: [profile.linkedin],
+        worksFor: { "@id": ORG_ID },
       },
-      {
-        "@type": "SoftwareApplication",
-        name: "REXU",
-        applicationCategory: "SafetyApplication",
-        operatingSystem: "All",
-        description:
-          "Emergency safety technology, QR emergency platform, and fleet safety software in India.",
-        url: "https://rexu.in",
+      ...profile.publications.map((publication) => ({
+        "@type": "ScholarlyArticle",
+        "@id": publication.url,
+        headline: publication.title,
+        url: publication.url,
+        datePublished: String(publication.year),
+        publisher: { "@type": "Organization", name: publication.publisher },
         author: { "@id": personId },
-      },
+      })),
     ],
   };
 
@@ -229,7 +79,7 @@ function ScanProfilePage() {
         <nav aria-label="Breadcrumb" className="type-caption flex items-center gap-2 text-tone-muted">
           <Link to="/scan" className="inline-flex items-center gap-1.5 hover:text-tone-fg">
             <ArrowLeft className="size-4" aria-hidden />
-            Team
+            Founders
           </Link>
           <span aria-hidden>/</span>
           <span className="text-tone-fg" aria-current="page">
@@ -237,9 +87,15 @@ function ScanProfilePage() {
           </span>
         </nav>
 
-        <div className="mt-8 grid items-start gap-10 lg:grid-cols-[minmax(0,360px)_minmax(0,1fr)] lg:gap-16">
-          <div className="overflow-hidden rounded-card border border-tone-line bg-white">
-            {profile.image ? (
+        <div
+          className={
+            profile.image
+              ? "mt-8 grid items-start gap-10 lg:grid-cols-[minmax(0,360px)_minmax(0,1fr)] lg:gap-16"
+              : "mt-8 grid items-start gap-6"
+          }
+        >
+          {profile.image ? (
+            <div className="overflow-hidden rounded-card border border-tone-line bg-white">
               <img
                 src={profile.image}
                 alt={profile.name}
@@ -248,175 +104,126 @@ function ScanProfilePage() {
                 decoding="async"
                 className="aspect-[4/5] w-full object-cover object-top"
               />
-            ) : (
-              <div
-                aria-hidden
-                className="font-display flex aspect-[4/5] items-center justify-center bg-black/5 text-6xl font-bold text-tone-muted"
-              >
-                {profile.initials}
-              </div>
-            )}
-          </div>
-
+            </div>
+          ) : (
+            <FounderAvatar
+              name={profile.name}
+              initials={profile.initials}
+              index={SCAN_PROFILES.findIndex((item) => item.slug === profile.slug)}
+              size="lg"
+            />
+          )}
           <div>
-            <Eyebrow>{profile.role}</Eyebrow>
+            <Eyebrow>{profile.designation}</Eyebrow>
             <h1 className="type-display mt-4 text-tone-fg">{profile.name}</h1>
-            <p className="type-body-lg mt-5 max-w-2xl text-tone-muted">{profile.description}</p>
+            <p className="type-body-lg mt-5 max-w-2xl text-tone-muted">{profile.summary}</p>
 
             <div className="mt-8 flex flex-wrap gap-3">
-              {whatsappHref ? (
-                <Button variant="whatsapp" href={whatsappHref}>
-                  WhatsApp
-                </Button>
-              ) : null}
-              {phoneHref ? (
-                <Button variant="secondary" href={phoneHref} arrow={false}>
-                  Call
-                </Button>
-              ) : null}
-              {emailHref ? (
-                <Button variant="secondary" href={emailHref} arrow={false}>
-                  Email
-                </Button>
-              ) : null}
-              {profile.linkedin ? (
-                <ExternalLinkButton href={profile.linkedin} variant="secondary">
-                  LinkedIn
-                </ExternalLinkButton>
+              <a
+                href={profile.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="ds-btn ds-btn--primary"
+              >
+                LinkedIn
+                <ArrowUpRight aria-hidden />
+                <span className="sr-only">(opens in a new tab)</span>
+              </a>
+              <Button variant="secondary" to="/contact" arrow={false}>
+                Contact Admark
+              </Button>
+            </div>
+          </div>
+        </div>
+      </Section>
+
+      <Section id="about" label="About" tone="tint" pad="roomy" cta={false}>
+        <div className="grid gap-12 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] lg:gap-16">
+          <div className="max-w-2xl">
+            <Eyebrow>At Admark Digitals</Eyebrow>
+            <div className="mt-5 space-y-5">
+              {profile.bio.map((paragraph) => (
+                <p key={paragraph} className="type-body-lg text-tone-muted">
+                  {paragraph}
+                </p>
+              ))}
+            </div>
+          </div>
+
+          <div className="space-y-10">
+            <div>
+              <h2 className="type-h3 text-tone-fg">Areas of responsibility</h2>
+              <ul className="mt-4 space-y-3">
+                {profile.areas.map((area) => (
+                  <li key={area} className="type-body flex items-start gap-3 text-tone-fg">
+                    <span aria-hidden className="mt-2.5 size-1.5 shrink-0 rounded-full bg-tone-accent" />
+                    {area}
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div>
+              <h2 className="type-h3 text-tone-fg">Background</h2>
+              <dl className="mt-4 space-y-4">
+                <div>
+                  <dt className="type-caption text-tone-muted">Education</dt>
+                  <dd className="type-body mt-1 text-tone-fg">{profile.education}</dd>
+                </div>
+                {profile.experience ? (
+                  <div>
+                    <dt className="type-caption text-tone-muted">Experience</dt>
+                    <dd className="type-body mt-1 text-tone-fg">{profile.experience}</dd>
+                  </div>
+                ) : null}
+              </dl>
+              {profile.experience ? (
+                <p className="type-caption mt-4 text-tone-muted">Experience figures are approximate.</p>
               ) : null}
             </div>
           </div>
         </div>
       </Section>
 
-      <Section id="ventures" label="Ventures" tone="tint" pad="roomy" cta={false}>
-        <div role="group" aria-label="Choose a venture" className="flex flex-wrap gap-3">
-          {VENTURES.map((item) => {
-            const active = venture === item.id;
-            return (
-              <button
-                key={item.id}
-                type="button"
-                aria-pressed={active}
-                onClick={() => setVenture(item.id)}
-                className={cn(
-                  "type-caption inline-flex min-h-11 items-center rounded-full border px-5 font-medium transition-colors",
-                  active
-                    ? "border-tone-fg bg-tone-fg text-tone-bg"
-                    : "border-tone-line bg-white text-tone-fg hover:border-tone-fg/40",
-                )}
+      {profile.publications.length > 0 ? (
+        <Section id="research" label="Research" tone="light" pad="regular" cta={false}>
+          <Eyebrow>Published research</Eyebrow>
+          <ul className="mt-6 grid gap-6">
+            {profile.publications.map((publication) => (
+              <li
+                key={publication.url}
+                className="rounded-card border border-tone-line bg-white p-6 sm:p-7"
               >
-                {item.label}
-              </button>
-            );
-          })}
-        </div>
-
-        {venture === "admark" ? (
-          <div className="mt-10">
-            <div className="max-w-3xl">
-              <h2 className="type-h2 text-tone-fg">AdMark Digitals</h2>
-              <p className="type-body-lg mt-4 text-tone-muted">
-                A research-first digital solutions company helping businesses establish, scale, and
-                modernize their digital presence through technology, branding, and innovation.
-              </p>
-            </div>
-
-            <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {ADMARK_SERVICES.map((service) => (
-                <li
-                  key={service.title}
-                  className="rounded-card border border-tone-line bg-white p-6 sm:p-7"
+                <p className="type-caption text-tone-muted">
+                  {publication.publisher} · {publication.date ?? publication.year}
+                </p>
+                <h2 className="type-h3 mt-2 text-tone-fg">{publication.title}</h2>
+                <p className="type-body mt-3 text-tone-muted">{publication.venue}</p>
+                <p className="type-caption mt-3 text-tone-muted">Listed author: {profile.name}</p>
+                <a
+                  href={publication.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="type-caption mt-5 inline-flex min-h-11 items-center gap-1 font-medium text-tone-fg hover:underline"
                 >
-                  <service.icon className="size-7 text-tone-accent" strokeWidth={1.5} aria-hidden />
-                  <h3 className="type-h3 mt-4 text-tone-fg">{service.title}</h3>
-                  <p className="type-body mt-2 text-tone-muted">{service.desc}</p>
-                </li>
-              ))}
-            </ul>
+                  Read the publication
+                  <ArrowUpRight className="size-4" aria-hidden />
+                  <span className="sr-only">(opens in a new tab)</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </Section>
+      ) : null}
 
-            <div className="mt-10">
-              <ExternalLinkButton href="https://admarkdigitals.com">Visit AdMark website</ExternalLinkButton>
-            </div>
-          </div>
-        ) : (
-          <div className="mt-10">
-            <div className="max-w-3xl">
-              <h2 className="type-h2 text-tone-fg">REXU</h2>
-              <p className="type-body-lg mt-4 text-tone-muted">
-                A technology-driven emergency safety and smart response platform designed to improve
-                personal and public safety through digital identity, emergency access systems, and
-                intelligent safety innovations.
-              </p>
-            </div>
-
-            <ul className="mt-10 grid gap-4 sm:grid-cols-3">
-              {REXU_FEATURES.map((feature) => (
-                <li key={feature.title} className="rounded-card border border-tone-line bg-white p-6">
-                  <feature.icon className="size-7 text-tone-accent" strokeWidth={1.5} aria-hidden />
-                  <h3 className="type-h3 mt-4 text-tone-fg">{feature.title}</h3>
-                  <p className="type-body mt-2 text-tone-muted">{feature.desc}</p>
-                </li>
-              ))}
-            </ul>
-
-            <div className="mt-6 grid gap-4 md:grid-cols-2">
-              <article className="rounded-card border border-tone-line bg-white p-6 sm:p-7">
-                <div className="flex items-center gap-3">
-                  <Briefcase className="size-6 text-tone-accent" aria-hidden />
-                  <h3 className="type-h3 text-tone-fg">Businesses &amp; Fleets (B2B)</h3>
-                </div>
-                <p className="type-body mt-4 text-tone-muted">
-                  Safety and accountability at scale. REXU helps transport operators manage driver
-                  profiles and improve emergency response from one centralized platform.
-                </p>
-                <FeatureList items={REXU_B2B} />
-              </article>
-
-              <article className="rounded-card border border-tone-line bg-white p-6 sm:p-7">
-                <div className="flex items-center gap-3">
-                  <Users className="size-6 text-tone-accent" aria-hidden />
-                  <h3 className="type-h3 text-tone-fg">Individuals &amp; Families (D2C)</h3>
-                </div>
-                <p className="type-body mt-4 text-tone-muted">
-                  Your personal digital safety shield. Turn a simple QR into an instant connection to
-                  trusted contacts during emergencies without compromising privacy.
-                </p>
-                <FeatureList items={REXU_D2C} />
-              </article>
-            </div>
-
-            <article className="mt-6 rounded-card border border-tone-line bg-white p-6 sm:p-7">
-              <div className="flex items-center gap-3">
-                <Zap className="size-6 text-tone-accent" aria-hidden />
-                <h3 className="type-h3 text-tone-fg">Key Features</h3>
-              </div>
-              <p className="type-body mt-3 text-tone-muted">
-                Smart safety monitoring, digital identity, and rapid response systems.
-              </p>
-              <ul className="mt-5 grid gap-3 sm:grid-cols-2">
-                {REXU_KEY_FEATURES.map((feature) => (
-                  <li key={feature} className="flex items-start gap-3">
-                    <CheckCircle2 className="mt-0.5 size-5 shrink-0 text-tone-accent" aria-hidden />
-                    <span className="type-body text-tone-fg">{feature}</span>
-                  </li>
-                ))}
-              </ul>
-            </article>
-
-            <div className="mt-10">
-              <ExternalLinkButton href="https://rexu.in">Discover REXU</ExternalLinkButton>
-            </div>
-          </div>
-        )}
-
-        <p className="type-body mt-14 max-w-2xl text-tone-muted">
-          For further inquiries or collaboration opportunities, please feel free to reach out via{" "}
-          <strong className="font-medium text-tone-fg">Phone</strong>,{" "}
-          <strong className="font-medium text-tone-fg">Email</strong>,{" "}
-          <strong className="font-medium text-tone-fg">WhatsApp</strong>, or connect on{" "}
-          <strong className="font-medium text-tone-fg">LinkedIn</strong>.
-        </p>
+      <Section id="back" label="Founders" tone="light" pad="compact" cta={false}>
+        <Link
+          to="/scan"
+          className="type-caption inline-flex min-h-11 items-center gap-1.5 font-medium text-tone-fg hover:underline"
+        >
+          <ArrowLeft className="size-4" aria-hidden />
+          Back to all founders
+        </Link>
       </Section>
     </PageShell>
   );

@@ -4,10 +4,11 @@ import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { PageShell } from "@/components/site/PageShell";
 import { Button, CONTACT_HREF, Eyebrow, Heading, Section } from "@/components/system";
 import type { ServicePillarId } from "@/data/service-pages";
+import { useAutoScroll } from "@/lib/auto-scroll";
 import { CONTACT_WHATSAPP_URL } from "@/lib/contact";
 import { cn } from "@/lib/utils";
 
-const TITLE = "Services | AdMark Digitals";
+const TITLE = "Services | Admark Digitals";
 const DESCRIPTION =
   "Business technology, automation, and intelligent systems — websites, mobile apps, ERP, CRM, WhatsApp automation, AI, and system integrations built around your business.";
 
@@ -204,19 +205,19 @@ const SELECTED_WORK = [
     client: "Trust & Hope Radiology",
     outcome: "₹2L+ monthly savings · 80% less manual work",
     summary: "Custom hospital management system replacing scattered reports.",
-    href: "/#case-studies",
+    href: "/work#case-studies",
   },
   {
     client: "Safe Wheels Group",
     outcome: "Paper dependency removed",
     summary: "Digital operations roadmap and custom systems for branch and driver workflows.",
-    href: "/work",
+    href: "/work#case-studies",
   },
   {
-    client: "Srivatsanika Events",
+    client: "Srivatsanka Events",
     outcome: "No more lost leads",
     summary: "WhatsApp lead bot connected directly into a custom CRM.",
-    href: "/#case-studies",
+    href: "/work#case-studies",
   },
 ] as const;
 
@@ -229,6 +230,10 @@ function parseCategoryHash(hash: string): ServicePillarId | null {
 function ServicesIndexPage() {
   const [activeId, setActiveId] = useState<ServicePillarId>("build");
   const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
+  const tabListRef = useRef<HTMLDivElement>(null);
+  const workRowRef = useRef<HTMLDivElement>(null);
+  useAutoScroll(tabListRef);
+  useAutoScroll(workRowRef);
 
   useEffect(() => {
     const syncFromHash = () => {
@@ -279,7 +284,7 @@ function ServicesIndexPage() {
          * line up with the heading block. Mobile: single column in reading order.
          */}
         <div className="grid lg:grid-cols-12 lg:gap-x-8">
-          <div className="mb-2.5 lg:col-span-8 lg:row-start-1">
+          <div className="mb-2.5 max-sm:hidden lg:col-span-8 lg:row-start-1">
             <Eyebrow>Services</Eyebrow>
           </div>
 
@@ -295,14 +300,14 @@ function ServicesIndexPage() {
             Practical software, automation, and AI built to solve real operational problems.
           </p>
 
-          <aside className="mt-6 flex flex-col justify-center rounded-card border border-tone-line bg-[#f5f5f6] px-5 py-4 sm:px-6 lg:col-span-4 lg:col-start-9 lg:row-start-2 lg:mt-0 lg:self-stretch">
+          <aside className="mt-4 flex flex-col justify-center rounded-card border border-tone-line bg-[#f5f5f6] px-4 py-3 sm:mt-6 sm:px-6 sm:py-4 lg:col-span-4 lg:col-start-9 lg:row-start-2 lg:mt-0 lg:self-stretch">
             <p className="font-display text-lg font-semibold tracking-tight text-tone-fg">
               Not sure where to start?
             </p>
-            <p className="type-caption mt-1.5 text-tone-muted">
+            <p className="type-caption mt-1.5 text-tone-muted max-sm:hidden">
               Tell us the problem, we&apos;ll point you to the right service.
             </p>
-            <div className="mt-4">
+            <div className="mt-2.5 sm:mt-4">
               <Button variant="whatsapp">Message on WhatsApp</Button>
             </div>
           </aside>
@@ -320,23 +325,26 @@ function ServicesIndexPage() {
       >
         <div className="flex flex-col gap-1.5 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <Eyebrow>Start here</Eyebrow>
+            <Eyebrow className="max-sm:hidden">Start here</Eyebrow>
             <Heading
               size="h2"
               as="h2"
               text="What are you trying to solve?"
               accent="trying to solve?"
-              className="mt-2"
+              className="sm:mt-2"
             />
           </div>
-          <p className="type-caption text-tone-muted">Pick a goal to explore matching services.</p>
+          <p className="type-caption text-tone-muted max-sm:hidden">
+            Pick a goal to explore matching services.
+          </p>
         </div>
 
         {/* Tab row: horizontal scroll under 1024px, 5-col grid at lg+ */}
         <div
+          ref={tabListRef}
           role="tablist"
           aria-label="Service categories"
-          className="-mx-1 mt-5 flex gap-2.5 overflow-x-auto px-1 pb-1 lg:mx-0 lg:grid lg:grid-cols-5 lg:overflow-visible lg:px-0 lg:pb-0"
+          className="-mx-[var(--ds-pad-x)] mt-3 flex scroll-px-[var(--ds-pad-x)] gap-2.5 sm:mt-5 overflow-x-auto px-[var(--ds-pad-x)] pb-1 [scrollbar-width:none] max-lg:[mask-image:linear-gradient(to_right,#000_calc(100%_-_2.5rem),transparent)] lg:mx-0 lg:grid lg:grid-cols-5 lg:overflow-visible lg:px-0 lg:pb-0 [&::-webkit-scrollbar]:hidden"
         >
           {SERVICE_CATEGORIES.map((category, index) => {
             const isActive = category.id === activeId;
@@ -352,10 +360,17 @@ function ServicesIndexPage() {
                 aria-selected={isActive}
                 aria-controls={`panel-${category.id}`}
                 tabIndex={isActive ? 0 : -1}
-                onClick={() => selectCategory(category.id)}
+                onClick={(event) => {
+                  selectCategory(category.id);
+                  event.currentTarget.scrollIntoView({
+                    inline: "nearest",
+                    block: "nearest",
+                    behavior: "smooth",
+                  });
+                }}
                 onKeyDown={(event) => handleTabKeyDown(event, index)}
                 className={cn(
-                  "flex min-h-11 min-w-[14rem] shrink-0 cursor-pointer flex-col items-start rounded-2xl border px-4 py-3 text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white lg:min-w-0",
+                  "flex min-h-11 w-auto shrink-0 cursor-pointer flex-col items-start rounded-2xl border px-4 py-2.5 text-left max-lg:whitespace-nowrap lg:py-3 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white lg:w-auto lg:min-w-0",
                   isActive
                     ? "border-white bg-white text-[#0a0a0a]"
                     : "border-white/20 bg-transparent text-tone-fg hover:border-white/45 hover:bg-white/[0.06]",
@@ -366,7 +381,7 @@ function ServicesIndexPage() {
                 </span>
                 <span
                   className={cn(
-                    "type-caption mt-1 font-medium",
+                    "type-caption mt-1 font-medium max-sm:hidden",
                     isActive ? "text-black/75" : "text-white/75",
                   )}
                 >
@@ -382,7 +397,7 @@ function ServicesIndexPage() {
          * 1. Every service <Link> remains in the DOM for search engines.
          * 2. The container height stays locked to the tallest category — zero page jump on tab switch.
          */}
-        <div className="mt-5 grid">
+        <div className="mt-3 grid sm:mt-5">
           {SERVICE_CATEGORIES.map((category) => {
             const isActive = category.id === activeId;
             return (
@@ -394,30 +409,32 @@ function ServicesIndexPage() {
                 aria-hidden={!isActive}
                 inert={!isActive}
                 className={cn(
-                  "col-start-1 row-start-1 grid gap-5 transition-opacity duration-200 motion-reduce:transition-none lg:grid-cols-12 lg:items-start",
+                  "col-start-1 row-start-1 grid gap-3 transition-opacity sm:gap-5 duration-200 motion-reduce:transition-none lg:grid-cols-12 lg:items-start",
                   isActive
                     ? "visible z-10 opacity-100"
                     : "pointer-events-none invisible z-0 opacity-0",
                 )}
               >
                 {/* Left 4 cols: category summary + CTA */}
-                <div className="flex flex-col justify-between gap-5 rounded-card border border-white/15 bg-white/[0.04] p-5 sm:p-6 lg:col-span-4 lg:h-full">
+                <div className="flex flex-col justify-between gap-3 rounded-card border border-white/15 bg-white/[0.04] p-4 sm:gap-5 sm:p-6 lg:col-span-4 lg:h-full">
                   <div>
                     <p className="type-caption font-medium text-tone-accent">{category.label}</p>
-                    <p className="type-body-lg mt-2 text-tone-fg">{category.summary}</p>
+                    <p className="type-body mt-1.5 text-tone-fg sm:type-body-lg sm:mt-2">
+                      {category.summary}
+                    </p>
                   </div>
-                  <div>
+                  <div className="max-sm:hidden">
                     <Button
                       href={CONTACT_HREF}
                       className={isActive ? undefined : "pointer-events-none"}
                     >
-                      Get a Quote
+                      Book a Free Consultation
                     </Button>
                   </div>
                 </div>
 
                 {/* Right 8 cols: bento service grid (no orphan slots for 1, 3, 4, or 5 items) */}
-                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:col-span-8">
+                <div className="grid grid-cols-2 gap-2.5 sm:gap-3 lg:col-span-8">
                   {category.services.map((service) => (
                     <Link
                       key={service.slug}
@@ -427,7 +444,7 @@ function ServicesIndexPage() {
                       className={cn(
                         "ds-lift group flex min-h-11 flex-col justify-between gap-2 rounded-card border transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white",
                         service.featured
-                          ? "border-white/25 bg-white/[0.08] p-5 hover:border-white/50 hover:bg-white/[0.12] sm:col-span-2 sm:p-6"
+                          ? "col-span-2 border-white/25 bg-white/[0.08] p-4 hover:border-white/50 hover:bg-white/[0.12] sm:p-6"
                           : "border-tone-line bg-white/[0.04] p-4 hover:border-white/35 hover:bg-white/[0.08] sm:p-5",
                       )}
                     >
@@ -445,7 +462,9 @@ function ServicesIndexPage() {
                           aria-hidden
                         />
                       </div>
-                      <p className="type-caption text-white/75">{service.description}</p>
+                      <p className="type-caption text-white/75 max-sm:hidden">
+                        {service.description}
+                      </p>
                     </Link>
                   ))}
                 </div>
@@ -454,7 +473,7 @@ function ServicesIndexPage() {
           })}
         </div>
 
-        <p className="type-caption mt-5 text-tone-muted">
+        <p className="type-caption mt-3 text-tone-muted sm:mt-5">
           Can&apos;t find it?{" "}
           <a
             href={CONTACT_WHATSAPP_URL}
@@ -471,13 +490,13 @@ function ServicesIndexPage() {
       <Section id="selected-work" label="Selected work" tone="tint" pad="compact" cta={false}>
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <Eyebrow>Selected work</Eyebrow>
+            <Eyebrow className="max-sm:hidden">Selected work</Eyebrow>
             <Heading
               size="h2"
               as="h2"
               text="Systems running in real businesses."
               accent="real businesses."
-              className="mt-2"
+              className="sm:mt-2"
             />
           </div>
           <Button variant="secondary" to="/work">
@@ -485,12 +504,16 @@ function ServicesIndexPage() {
           </Button>
         </div>
 
-        <div className="mt-5 grid gap-3 md:grid-cols-3">
+        {/* Phones: one slowly moving row. From 768px: three columns. */}
+        <div
+          ref={workRowRef}
+          className="mt-3 -mr-[var(--ds-pad-x)] flex gap-3 sm:mt-5 overflow-x-auto pr-[var(--ds-pad-x)] pb-1 [scrollbar-width:none] md:mr-0 md:grid md:grid-cols-3 md:overflow-visible md:pr-0 md:pb-0 [&::-webkit-scrollbar]:hidden"
+        >
           {SELECTED_WORK.map((item) => (
             <a
               key={item.client}
               href={item.href}
-              className="ds-lift group flex flex-col justify-between gap-3 rounded-card border border-tone-line bg-white p-4 transition-colors hover:border-black/40 sm:p-5"
+              className="ds-lift group flex w-[78%] shrink-0 flex-col justify-between gap-3 rounded-card border border-tone-line bg-white p-4 transition-colors hover:border-black/40 sm:p-5 md:w-auto"
             >
               <div>
                 <p className="type-caption font-medium text-tone-accent">{item.outcome}</p>
@@ -512,18 +535,24 @@ function ServicesIndexPage() {
       <Section id="services-cta" label="Get a quote" tone="red" pad="compact" cta={false}>
         <div className="flex flex-col items-start justify-between gap-5 lg:flex-row lg:items-center">
           <div>
-            <Eyebrow>Business first, technology second</Eyebrow>
+            <Eyebrow className="max-sm:hidden">Business first, technology second</Eyebrow>
             <Heading
               size="h2"
               as="h2"
               text="You bring the business problem. We build the technology around it."
               accent="technology around it."
-              className="mt-2 max-w-2xl"
+              className="max-w-2xl max-sm:text-[min(5.4vw,1.5rem)] sm:mt-2"
             />
           </div>
-          <div className="flex shrink-0 flex-wrap gap-3">
-            <Button href={CONTACT_HREF}>Get a Quote</Button>
-            <Button variant="whatsapp">Message on WhatsApp</Button>
+          <div className="grid w-full shrink-0 grid-cols-2 gap-2 sm:flex sm:w-auto sm:flex-wrap sm:gap-3">
+            <Button href={CONTACT_HREF} className="max-sm:min-w-0 max-sm:px-3 max-[340px]:gap-1 max-[340px]:px-1.5 max-[340px]:text-xs">
+              <span className="sm:hidden">Free consultation</span>
+              <span className="max-sm:hidden">Book a Free Consultation</span>
+            </Button>
+            <Button variant="whatsapp" className="max-sm:min-w-0 max-sm:px-3 max-[340px]:gap-1 max-[340px]:px-1.5 max-[340px]:text-xs">
+              <span className="sm:hidden">WhatsApp</span>
+              <span className="max-sm:hidden">Message on WhatsApp</span>
+            </Button>
           </div>
         </div>
       </Section>

@@ -15,9 +15,9 @@ type SectionProps = {
   /** Vertical density from the spacing scale. */
   pad?: SectionPad;
   /**
-   * End the section with the "Get a Quote" path to #contact. On by default, because every
+   * End the section with the "Start a Project" path to the project enquiry on /contact. On by default, because every
    * section must contain or end with one. Set false when the section already has its own
-   * Get a Quote button, and for the contact section itself (never added there).
+   * Start a Project button, and for the contact section itself (never added there).
    */
   cta?: boolean;
   className?: string;

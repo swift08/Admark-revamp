@@ -1,72 +1,159 @@
-import tejasviPhoto from "@/assets/team-tejasvi.webp";
-import harshithPhoto from "@/assets/team-harshith.jpeg";
-import revanthPhoto from "@/assets/team-revanth.png";
-import prajwalPhoto from "@/assets/team-prajwal.png";
+/**
+ * Founder profiles. Every public claim here comes from the approved Section 2 answers.
+ * Biographies are editorial drafts until each founder approves them.
+ * Do not add employers, awards, grants or credentials here unless they are verified.
+ */
+
+export type Publication = {
+  title: string;
+  venue: string;
+  year: number;
+  /** Date shown next to the venue, for example "May 2025". Optional. */
+  date?: string;
+  /** Schema.org publisher name. */
+  publisher: string;
+  url: string;
+};
 
 export type ScanProfile = {
   slug: string;
+  /** Public display name. Use exactly this everywhere. */
   name: string;
-  role: string;
+  /** Full official designation, used on the profile page. */
+  designation: string;
+  /** Short title for compact layouts (CEO, COO, CTO, CFO). */
+  shortTitle: string;
   initials: string;
-  description: string;
-  /** Optional photo URL — leave empty for initials placeholder */
+  /** One line for cards and meta descriptions. */
+  summary: string;
+  /** Biography paragraphs. Shown on the profile page only. */
+  bio: string[];
+  /** Areas of responsibility or focus. */
+  areas: string[];
+  education: string;
+  /** Approximate. Not an independently verified employment history. Omit when not given. */
+  experience?: string;
+  /** Only publications this person is listed on. */
+  publications: Publication[];
+  /** Optional photo. Leave empty to show initials. No photos until real headshots are supplied. */
   image?: string;
-  linkedin?: string;
-  email?: string;
-  phone?: string;
-  whatsapp?: string;
+  linkedin: string;
 };
 
 export const SCAN_PROFILES: ScanProfile[] = [
   {
     slug: "tejasvi-jois",
-    name: "Tejasvi Jois",
-    role: "Founder",
+    name: "Tejasvi Jois S",
+    designation: "Founder & Chief Executive Officer",
+    shortTitle: "CEO",
     initials: "TJ",
-    description:
-      "Tech entrepreneur and startup founder in Mysore. Leading AdMark Digitals and REXU safety technology.",
-    image: tejasviPhoto,
-    linkedin: "https://www.linkedin.com/in/tejasvijois",
-    email: "tejasvijois@gmail.com",
-    phone: "9686658055",
-    whatsapp: "919686658055",
+    summary:
+      "Leads business strategy, technology consulting and product direction at Admark Digitals.",
+    bio: [
+      "Tejasvi Jois S is the Founder and Chief Executive Officer of Admark Digitals, leading the company's business strategy, technology consulting approach, product direction, and overall growth. With a background in Artificial Intelligence and Machine Learning, he focuses on identifying business problems and translating them into practical technology solutions, software products, and scalable digital systems.",
+    ],
+    areas: [
+      "Business strategy and growth",
+      "Technology consulting",
+      "AI and machine learning",
+      "Product strategy and innovation",
+      "Client relationships and business development",
+    ],
+    education: "B.E. in Artificial Intelligence and Machine Learning",
+    publications: [
+      {
+        title: "Predicting Stock in News Headlines Using Deep Learning",
+        venue:
+          "2025 Annual International Conference on Data Science, Machine Learning and Blockchain Technology (AICDMB), 27–28 June 2025",
+        year: 2025,
+        date: "June 2025",
+        publisher: "IEEE",
+        url: "https://ieeexplore.ieee.org/document/11277907",
+      },
+    ],
+    linkedin: "https://www.linkedin.com/in/tejasvijois/",
   },
   {
     slug: "harshith-v-malipatil",
-    name: "Harshith V Malipatil",
-    role: "Co-founder & COO",
+    name: "Harshith V. Mali Patil",
+    designation: "Co-founder & Chief Operating Officer",
+    shortTitle: "COO",
     initials: "HM",
-    description:
-      "Co-founder and COO at AdMark Digitals, building operations and growth for digital products and safety technology.",
-    image: harshithPhoto,
+    summary:
+      "Runs business operations, project execution and team coordination at Admark Digitals.",
+    bio: [
+      "Harshith V. Mali Patil is the Co-founder and Chief Operating Officer of Admark Digitals, responsible for business operations, project execution, team coordination, and operational delivery. With an academic background in Computer Science Engineering and approximately two years of professional experience, he works at the intersection of technology, business operations, and execution.",
+      "He focuses on ensuring that projects move from business requirements to structured execution, with an emphasis on delivery, coordination, and operational efficiency.",
+    ],
+    areas: [
+      "Business operations",
+      "Project and delivery management",
+      "Team coordination",
+      "Process improvement",
+      "Client execution and operational planning",
+    ],
+    education: "B.E. in Computer Science Engineering",
+    experience: "Approximately 2 years of professional experience",
+    publications: [],
     linkedin: "https://www.linkedin.com/in/harshith-malipatil-6503a4264/",
-    email: "malipatilharshith@gmail.com",
-    phone: "9632092273",
-    whatsapp: "919632092273",
   },
   {
     slug: "revanth-kumar-s",
     name: "Revanth Kumar S",
-    role: "CTO",
+    designation: "Co-founder & Chief Technology Officer",
+    shortTitle: "CTO",
     initials: "RK",
-    description:
-      "Chief Technology Officer driving product engineering across AdMark Digitals and REXU.",
-    image: revanthPhoto,
+    summary:
+      "Leads technical architecture, engineering direction and development standards at Admark Digitals.",
+    bio: [
+      "Revanth Kumar S is the Co-founder and Chief Technology Officer of Admark Digitals, responsible for technical architecture, engineering direction, development standards, and technology implementation. With a background in Artificial Intelligence and Machine Learning and approximately three years of professional experience, he leads technical problem-solving and the development of software applications, digital platforms, and technology solutions.",
+      "His focus is on building reliable, maintainable, and scalable software systems that address practical business requirements.",
+    ],
+    areas: [
+      "Software architecture",
+      "Full-stack development",
+      "Technical strategy",
+      "AI and machine learning",
+      "Engineering and development execution",
+    ],
+    education: "B.E. in Artificial Intelligence and Machine Learning",
+    experience: "Approximately 3 years of professional experience",
+    publications: [
+      {
+        title: "Text Classification using RNN",
+        venue:
+          "International Journal of Engineering Research & Technology (IJERT), Volume 14, Issue 05, Paper ID IJERTV14IS050314",
+        year: 2025,
+        date: "May 2025",
+        publisher: "International Journal of Engineering Research & Technology (IJERT)",
+        url: "https://www.ijert.org/text-classification-using-rnn",
+      },
+    ],
     linkedin: "https://www.linkedin.com/in/revanth-kumar-s-a43672218/",
-    phone: "8413005243",
-    whatsapp: "918413005243",
   },
   {
     slug: "prajwal-bp",
-    name: "Prajwal BP",
-    role: "CFO",
+    name: "Prajwal B. P.",
+    designation: "Co-founder & Chief Financial Officer",
+    shortTitle: "CFO",
     initials: "PB",
-    description:
-      "Chief Financial Officer guiding finance and strategy for AdMark Digitals and REXU.",
-    image: prajwalPhoto,
+    summary:
+      "Oversees financial planning, operations and reporting at Admark Digitals.",
+    bio: [
+      "Prajwal B. P. is the Co-founder and Chief Financial Officer of Admark Digitals, overseeing financial planning, financial operations, budgeting, and business financial management. With an academic background in Commerce and approximately four years of professional experience, he focuses on financial discipline, resource allocation, and maintaining financial visibility across business operations.",
+      "He contributes to the company's financial planning and supports informed business decisions through financial oversight.",
+    ],
+    areas: [
+      "Financial planning and budgeting",
+      "Financial operations",
+      "Business finance",
+      "Resource allocation",
+      "Financial reporting and oversight",
+    ],
+    education: "B.Com",
+    experience: "Approximately 4 years of professional experience",
+    publications: [],
     linkedin: "https://www.linkedin.com/in/prajwal-prashanth-479348228/",
-    phone: "7259588826",
-    whatsapp: "917259588826",
   },
 ];
 

@@ -4,7 +4,7 @@ import type { MouseEventHandler, ReactNode } from "react";
 import { CTA } from "@/components/system/cta";
 import { WhatsAppIcon } from "@/components/system/WhatsAppIcon";
 import { CONTACT_WHATSAPP_URL } from "@/lib/contact";
-import { pushGenerateLead } from "@/lib/gtm";
+import { pushClickEmail, pushCtaClick, pushGenerateLead } from "@/lib/gtm";
 import { cn } from "@/lib/utils";
 
 export type ButtonVariant = "primary" | "secondary" | "whatsapp";
@@ -75,13 +75,19 @@ export function Button(props: ButtonProps) {
   if (variant === "whatsapp" || props.href !== undefined) {
     const href = props.href ?? CONTACT_WHATSAPP_URL;
     const external = /^https?:\/\//.test(href);
-    const handleClick: MouseEventHandler<HTMLAnchorElement> | undefined =
-      variant === "whatsapp"
-        ? (event) => {
-            pushGenerateLead("whatsapp");
-            (props as AnchorButtonProps).onClick?.(event);
-          }
-        : (props as AnchorButtonProps).onClick;
+    const labelText = typeof children === "string" ? children : undefined;
+    const handleClick: MouseEventHandler<HTMLAnchorElement> = (event) => {
+      if (variant === "whatsapp") {
+        pushGenerateLead("whatsapp");
+      } else if (href.startsWith("mailto:")) {
+        pushClickEmail(href.slice(7));
+      } else if (href.startsWith("tel:")) {
+        pushGenerateLead("phone");
+      } else if (variant === "primary" && labelText) {
+        pushCtaClick(labelText, href);
+      }
+      (props as AnchorButtonProps).onClick?.(event);
+    };
     return (
       <a
         href={href}
@@ -108,7 +114,7 @@ export function Button(props: ButtonProps) {
   );
 }
 
-/** Primary CTA. Fixed label "Get a Quote", goes to #contact. */
+/** Primary CTA. Fixed label "Book a Free Consultation", goes to the project enquiry on /contact. */
 export function GetQuoteButton({ className }: { className?: string }) {
   return (
     <Button href={CTA.primary.href} className={className}>

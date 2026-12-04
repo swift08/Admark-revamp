@@ -1,11 +1,12 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { Check } from "lucide-react";
 import { PageShell } from "@/components/site/PageShell";
+import { WaitlistDrawer } from "@/components/site/WaitlistDrawer";
 import { Button, CONTACT_HREF, Eyebrow, Heading, Section } from "@/components/system";
-import { PREVIEW_TOOLS, PREVIEW_TOOLS_URL } from "@/data/preview-landing";
 
-const TITLE = "Products & Tools | AdMark Digitals";
+const TITLE = "Products by Admark | REXU, Recon & Rasoi | Admark Digitals";
 const DESCRIPTION =
-  "Recon, an accounting and reconciliation SaaS platform, and Rasoi, a QR-based menu ordering platform for hotels. Plus free tools for small businesses.";
+  "Software products built by Admark Digitals: REXU fleet management SaaS, Recon by Admark bank reconciliation and Rasoi by Admark QR restaurant ordering.";
 
 export const Route = createFileRoute("/products")({
   head: () => ({
@@ -21,176 +22,232 @@ export const Route = createFileRoute("/products")({
   component: ProductsPage,
 });
 
+/** Extra detail for a product that is not public yet: status, verified benefits and a waitlist. */
+type EarlyAccess = {
+  /** The one-line description. */
+  description: string;
+  statusTitle: string;
+  statusBody: string;
+  statusInvite: string;
+  /** Optional small heading above the list, for example "Planned features" when nothing is live yet. */
+  benefitsHeading?: string;
+  /** Only features that exist today, or features clearly labelled as planned. */
+  benefits: readonly string[];
+  /** Optional plain statement shown under the list, for example about hardware. */
+  note?: { title: string; body: string };
+  /** A restrained hosting statement. No security or compliance claims until they are verified. */
+  infrastructure?: string;
+  waitlistProduct: string;
+  waitlistId: string;
+};
+
 type Product = {
   id: string;
   name: string;
   kind: string;
   line: string;
   ctaLabel: string;
-  /** Instagram carousel shown under the product. Each slide links to `INSTAGRAM_POST`. */
-  slides?: readonly { src: string; alt: string }[];
+  /** Where the button goes. Defaults to the project enquiry form. */
+  ctaHref?: string;
+  early?: EarlyAccess;
 };
-
-const RECON_INSTAGRAM_POST = "https://www.instagram.com/p/DgUpN4vkqNk/";
-
-const RECON_SLIDES = [
-  { src: "/products/recon-1.webp", alt: "You didn't start a business to live inside Excel." },
-  { src: "/products/recon-2.webp", alt: "But every month, the same cycle: download the bank statement, find invoices, match payments, check credits and debits, repeat." },
-  { src: "/products/recon-3.webp", alt: "Upload your bank statement. We do the reconciliation." },
-  { src: "/products/recon-4.webp", alt: "Upload. Match. Done. Every month for every payment." },
-  { src: "/products/recon-5.webp", alt: "Reconciliation, without the month-end chaos. Get early access." },
-] as const;
 
 // TODO: add a product URL, screenshots and a short feature list for each once they are confirmed.
 const PRODUCTS: readonly Product[] = [
   {
-    id: "recon",
-    name: "Recon",
-    kind: "SaaS platform",
-    line: "An accounting and reconciliation platform.",
-    ctaLabel: "Ask about Recon",
-    slides: RECON_SLIDES,
+    id: "rexu",
+    name: "REXU",
+    kind: "Fleet management SaaS · Beta",
+    line: "Fleet management software for vehicle tracking, driver management and operational oversight, with QR-based vehicle and driver profiles.",
+    ctaLabel: "Ask about REXU",
   },
   {
+    // Owner brief Q134 to Q146. No pricing, no screenshots, no customer names and no Instagram slides.
+    id: "recon",
+    name: "Recon by Admark",
+    kind: "Coming soon · Beta testing",
+    line: "Simplify bank reconciliation. Spend less time matching transactions.",
+    ctaLabel: "Join the Waitlist",
+    ctaHref: "#recon-waitlist",
+    early: {
+      description:
+        "Recon by Admark is bank reconciliation software that helps businesses simplify transaction matching, reconcile financial records and generate reconciliation reports.",
+      statusTitle: "Recon by Admark is coming soon.",
+      statusBody:
+        "Bank reconciliation doesn't have to be a repetitive monthly task. We're developing a simpler way for businesses and finance teams to reconcile transactions and generate reports.",
+      statusInvite: "Join the early access waitlist to be among the first to explore Recon.",
+      benefits: [
+        "Match bank transactions against your financial records.",
+        "Generate reconciliation reports.",
+        "Excel import and Tally integration.",
+      ],
+      infrastructure:
+        "Data infrastructure: Recon is hosted on privately managed server infrastructure operated by Admark.",
+      waitlistProduct: "Recon by Admark",
+      waitlistId: "recon-waitlist",
+    },
+  },
+  {
+    // Owner brief Q147 to Q156. No pricing, no screenshots, no pilot names and no performance claims.
     id: "rasoi",
-    name: "Rasoi",
-    kind: "For hotels",
-    line: "A QR-based menu ordering platform for hotels.",
-    ctaLabel: "Ask about Rasoi",
+    name: "Rasoi by Admark",
+    kind: "Coming soon · In development",
+    line: "Digital menus, QR-based ordering and smoother restaurant operations.",
+    ctaLabel: "Join the Waitlist",
+    ctaHref: "#rasoi-waitlist",
+    early: {
+      description:
+        "Rasoi by Admark is a QR-based restaurant ordering platform that lets guests browse menus, place orders and make payments while helping restaurant teams manage orders more efficiently.",
+      statusTitle: "Coming soon: currently in development.",
+      statusBody:
+        "Rasoi by Admark is being developed to simplify restaurant ordering through QR-based digital menus, table ordering and connected order management. We're working towards making the dining experience simpler for guests and restaurant operations easier for staff.",
+      statusInvite: "Join the waitlist to hear when Rasoi is ready for early access.",
+      benefitsHeading: "Planned features",
+      benefits: [
+        "QR-based digital menu and table-based ordering.",
+        "Kitchen display and staff alerts for incoming orders.",
+        "Billing, with UPI and card payments through Razorpay, and cash payments handled by staff.",
+        "Order analytics.",
+      ],
+      note: {
+        title: "No additional hardware required.",
+        body: "Generate and print your restaurant's QR codes, place them on your tables and let guests access your digital menu using their smartphones.",
+      },
+      waitlistProduct: "Rasoi by Admark",
+      waitlistId: "rasoi-waitlist",
+    },
   },
 ];
 
-const BADGE =
-  "type-caption inline-flex items-center rounded-full px-2.5 py-0.5 font-medium";
+const BADGE = "type-caption inline-flex items-center rounded-full px-2.5 py-0.5 font-medium";
 
 function ProductsPage() {
   return (
     <PageShell>
-      <Section id="products-hero" label="Products and tools" tone="light" pad="compact" cta={false}>
-        <Eyebrow>Products &amp; Tools</Eyebrow>
+      <Section id="products-hero" label="Products overview" tone="light" pad="compact" cta={false}>
+        <Eyebrow className="max-sm:hidden">Products</Eyebrow>
         <Heading
           size="h1"
           as="h1"
-          text="Our own products, and free tools for your business."
-          accent="free tools for your business."
-          className="mt-2.5 max-w-3xl"
+          text="Three software products, built by us."
+          accent="built by us."
+          className="max-w-3xl sm:mt-2.5"
         />
-        <p className="type-body-lg mt-3 max-w-xl text-tone-muted">
-          Software we build and run ourselves, separate from the custom work in Services.
+        <p className="type-body-lg mt-3 max-w-xl text-tone-muted max-sm:hidden">
+          Software we build and run ourselves, separate from our custom client work in Services.
         </p>
-        <div className="mt-5 flex flex-wrap gap-3">
-          <Button variant="secondary" href="#products" arrow={false}>
-            Products
-          </Button>
-          <Button variant="secondary" href="#tools" arrow={false}>
+        <div className="mt-4 flex flex-wrap gap-3 sm:mt-5">
+          <Button href="#products">Explore products</Button>
+          <Button variant="secondary" to="/tools" arrow={false}>
             Free tools
           </Button>
         </div>
       </Section>
 
       <Section id="products" label="Products" tone="tint" pad="compact" cta={false}>
-        <Eyebrow>Products</Eyebrow>
-        <Heading size="h2" as="h2" text="Two products, built by us." accent="built by us." className="mt-2" />
-
-        <div className="mt-5 grid gap-4">
+        <div className="grid gap-4">
           {PRODUCTS.map((product) => (
             <article
               key={product.id}
               id={product.id}
-              className="flex scroll-mt-6 flex-col gap-6 rounded-card border border-tone-line bg-white p-5 sm:p-7"
+              className="flex scroll-mt-6 flex-col gap-4 rounded-card border border-tone-line bg-white p-4 sm:gap-6 sm:p-7"
             >
               <div className="flex flex-col justify-between gap-5 md:flex-row md:items-end">
                 <div>
                   <span className={`${BADGE} bg-black text-white`}>{product.kind}</span>
-                  <h3 className="mt-4 font-display text-[clamp(1.75rem,2.6vw,2.5rem)] leading-[1.05] font-medium tracking-[-0.03em] text-tone-fg">
+                  <h3 className="mt-3 font-display sm:mt-4 text-[clamp(1.75rem,2.6vw,2.5rem)] leading-[1.05] font-medium tracking-[-0.03em] text-tone-fg">
                     {product.name}
                   </h3>
                   <p className="type-body-lg mt-2 max-w-md text-tone-muted">{product.line}</p>
                 </div>
                 <div className="shrink-0">
-                  <Button href={CONTACT_HREF}>{product.ctaLabel}</Button>
+                  <Button href={product.ctaHref ?? CONTACT_HREF}>{product.ctaLabel}</Button>
                 </div>
               </div>
 
-              {product.slides ? (
-                <div>
-                  <ul
-                    aria-label={`${product.name} on Instagram`}
-                    className="-mx-5 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pb-1 sm:-mx-7 sm:px-7 md:mx-0 md:grid md:grid-cols-5 md:overflow-visible md:px-0 [&::-webkit-scrollbar]:hidden [scrollbar-width:none]"
-                  >
-                    {product.slides.map((slide, slideIndex) => (
-                      <li key={slide.src} className="w-[62%] shrink-0 snap-start sm:w-[40%] md:w-auto">
-                        <a
-                          href={RECON_INSTAGRAM_POST}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="ds-lift block overflow-hidden rounded-card border border-tone-line focus-visible:outline-2 focus-visible:outline-offset-2"
-                        >
-                          <img
-                            src={slide.src}
-                            alt={`Slide ${slideIndex + 1} of ${product.slides?.length}: ${slide.alt} Opens the Instagram post in a new tab.`}
-                            width={819}
-                            height={1024}
-                            loading="lazy"
-                            decoding="async"
-                            className="aspect-[4/5] h-auto w-full object-cover"
-                          />
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
-                  <p className="type-caption mt-3 text-tone-muted">Tap a slide to see the post on Instagram.</p>
-                </div>
+              {product.early ? (
+                <>
+                  <div className="grid gap-6 border-t border-tone-line pt-4 sm:pt-6 lg:grid-cols-2">
+                    <div>
+                      <p className="type-body text-tone-muted max-sm:hidden">
+                        {product.early.description}
+                      </p>
+                      {product.early.benefitsHeading ? (
+                        <p className="type-caption mt-4 font-medium text-tone-fg">
+                          {product.early.benefitsHeading}
+                        </p>
+                      ) : null}
+                      <ul
+                        aria-label={product.early.benefitsHeading ?? `What ${product.name} does`}
+                        className={
+                          product.early.benefitsHeading ? "mt-2 grid gap-2" : "mt-4 grid gap-2"
+                        }
+                      >
+                        {product.early.benefits.map((benefit) => (
+                          <li
+                            key={benefit}
+                            className="type-body flex items-start gap-2 text-tone-fg"
+                          >
+                            {product.early?.benefitsHeading ? (
+                              <span
+                                className="mt-2.5 size-1.5 shrink-0 rounded-full bg-tone-fg"
+                                aria-hidden
+                              />
+                            ) : (
+                              <Check className="mt-1 size-4 shrink-0" aria-hidden />
+                            )}
+                            <span>{benefit}</span>
+                          </li>
+                        ))}
+                      </ul>
+                      {product.early.note ? (
+                        <div className="mt-4">
+                          <p className="type-body font-medium text-tone-fg">
+                            {product.early.note.title}
+                          </p>
+                          <p className="type-body mt-1 text-tone-muted max-sm:hidden">
+                            {product.early.note.body}
+                          </p>
+                        </div>
+                      ) : null}
+                      {product.early.infrastructure ? (
+                        <p className="type-caption mt-4 text-tone-muted max-sm:hidden">
+                          {product.early.infrastructure}
+                        </p>
+                      ) : null}
+                    </div>
+                    {/* Phones skip this grey status card: the badge and the Join the Waitlist button above already say it. */}
+                    <div className="self-start rounded-card bg-[#f5f5f6] p-5 max-md:hidden sm:p-6">
+                      <p className="font-display text-xl font-medium tracking-tight text-tone-fg">
+                        {product.early.statusTitle}
+                      </p>
+                      <p className="type-body mt-2 text-tone-muted">{product.early.statusBody}</p>
+                      <p className="type-body mt-3 font-medium text-tone-fg">
+                        {product.early.statusInvite}
+                      </p>
+                      {/* TODO(asset): replace with a real product screenshot once one can be shown publicly. */}
+                      <div className="mt-5 grid h-28 place-content-center rounded-xl border border-dashed border-black/25 bg-white text-center">
+                        <p className="type-caption font-medium text-tone-fg">Preview coming soon</p>
+                        <p className="type-caption text-tone-muted">{product.name}</p>
+                      </div>
+                    </div>
+                  </div>
+                  <WaitlistDrawer
+                    id={product.early.waitlistId}
+                    product={product.early.waitlistProduct}
+                    formId={product.early.waitlistId}
+                  />
+                </>
               ) : null}
             </article>
           ))}
         </div>
       </Section>
 
-      <Section id="tools" label="Free tools" tone="light" pad="compact" cta={false}>
-        <Eyebrow>Free tools</Eyebrow>
-        <Heading
-          size="h2"
-          as="h2"
-          text="Free tools for small businesses."
-          accent="small businesses."
-          className="mt-2"
-        />
-        <p className="type-body mt-2 max-w-xl text-tone-muted">
-          Simple tools to save time and run your business smoothly. More launching soon.
-        </p>
-
-        <ul className="mt-5 grid gap-4 md:grid-cols-3">
-          {PREVIEW_TOOLS.map((tool) => (
-            <li
-              key={tool.id}
-              className="flex flex-col justify-between gap-6 rounded-card border border-tone-line bg-[#f5f5f6] p-5 sm:p-6"
-            >
-              <div>
-                <span
-                  className={`${BADGE} ${tool.soon ? "border border-tone-line bg-white text-tone-muted" : "bg-[#e11d48] text-white"}`}
-                >
-                  {tool.soon ? "Coming soon" : "Available"}
-                </span>
-                <h3 className="mt-3 font-display text-xl font-medium tracking-tight text-tone-fg">{tool.name}</h3>
-                <p className="type-body mt-1 text-tone-muted">{tool.line}</p>
-              </div>
-              {tool.soon ? null : (
-                <div>
-                  <Button variant="secondary" href={PREVIEW_TOOLS_URL} arrow>
-                    Open the tool
-                  </Button>
-                </div>
-              )}
-            </li>
-          ))}
-        </ul>
-      </Section>
-
       <Section id="products-cta" label="Get a quote" tone="red" pad="compact" cta={false}>
         <div className="flex flex-col items-start justify-between gap-5 lg:flex-row lg:items-center">
           <div>
-            <Eyebrow>Need something built for you?</Eyebrow>
+            <Eyebrow className="max-sm:hidden">Need something built for you?</Eyebrow>
             <Heading
               size="h2"
               as="h2"
@@ -200,7 +257,7 @@ function ProductsPage() {
             />
           </div>
           <div className="flex shrink-0 flex-wrap gap-3">
-            <Button href={CONTACT_HREF}>Get a Quote</Button>
+            <Button href={CONTACT_HREF}>Book a Free Consultation</Button>
             <Button variant="secondary" to="/services">
               See all services
             </Button>

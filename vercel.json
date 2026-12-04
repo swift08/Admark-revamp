@@ -1,4 +1,81 @@
 {
+  "redirects": [
+    {
+      "source": "/services/business-consultancy",
+      "destination": "/services/consulting",
+      "statusCode": 301
+    },
+    {
+      "source": "/services/web-development",
+      "destination": "/services/websites",
+      "statusCode": 301
+    },
+    {
+      "source": "/services/app-development",
+      "destination": "/services/mobile-apps",
+      "statusCode": 301
+    },
+    {
+      "source": "/services/custom-software",
+      "destination": "/services/erp",
+      "statusCode": 301
+    },
+    {
+      "source": "/services/automations",
+      "destination": "/services/whatsapp-automation",
+      "statusCode": 301
+    },
+    {
+      "source": "/services/whatsapp-chat-agents",
+      "destination": "/services/whatsapp-automation",
+      "statusCode": 301
+    },
+    {
+      "source": "/services/saas-development",
+      "destination": "/services/erp",
+      "statusCode": 301
+    },
+    {
+      "source": "/services/ai-ml",
+      "destination": "/services/business-intelligence",
+      "statusCode": 301
+    },
+    {
+      "source": "/services/tech-workforce",
+      "destination": "/services/consulting",
+      "statusCode": 301
+    },
+    {
+      "source": "/services/digital-solutions",
+      "destination": "/services",
+      "statusCode": 301
+    },
+    {
+      "source": "/services/ai-intelligent-systems",
+      "destination": "/services",
+      "statusCode": 301
+    },
+    {
+      "source": "/services/data-analytics",
+      "destination": "/services",
+      "statusCode": 301
+    },
+    {
+      "source": "/services/business-growth",
+      "destination": "/services",
+      "statusCode": 301
+    },
+    {
+      "source": "/services/workforce-solutions",
+      "destination": "/services",
+      "statusCode": 301
+    },
+    {
+      "source": "/preview",
+      "destination": "/",
+      "statusCode": 301
+    }
+  ],
   "headers": [
     {
       "source": "/_build/(.*)",

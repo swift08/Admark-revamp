@@ -12,12 +12,16 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as CareersRouteImport } from './routes/careers'
-import { Route as PreviewRouteImport } from './routes/preview'
+import { Route as ContactRouteImport } from './routes/contact'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as ProductsRouteImport } from './routes/products'
 import { Route as ResearchRouteImport } from './routes/research'
 import { Route as ScanRouteImport } from './routes/scan'
+import { Route as SitemapRouteImport } from './routes/sitemap'
+import { Route as TermsRouteImport } from './routes/terms'
+import { Route as ToolsRouteImport } from './routes/tools'
 import { Route as WorkRouteImport } from './routes/work'
+import { Route as ResearchSlugRouteImport } from './routes/research_.$slug'
 import { Route as ScanIndexRouteImport } from './routes/scan/index'
 import { Route as ScanSlugRouteImport } from './routes/scan/$slug'
 import { Route as ServicesIndexRouteImport } from './routes/services/index'
@@ -38,9 +42,9 @@ const CareersRoute = CareersRouteImport.update({
   path: '/careers',
   getParentRoute: () => rootRouteImport,
 } as any)
-const PreviewRoute = PreviewRouteImport.update({
-  id: '/preview',
-  path: '/preview',
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PrivacyRoute = PrivacyRouteImport.update({
@@ -63,9 +67,29 @@ const ScanRoute = ScanRouteImport.update({
   path: '/scan',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SitemapRoute = SitemapRouteImport.update({
+  id: '/sitemap',
+  path: '/sitemap',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TermsRoute = TermsRouteImport.update({
+  id: '/terms',
+  path: '/terms',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ToolsRoute = ToolsRouteImport.update({
+  id: '/tools',
+  path: '/tools',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const WorkRoute = WorkRouteImport.update({
   id: '/work',
   path: '/work',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResearchSlugRoute = ResearchSlugRouteImport.update({
+  id: '/research_/$slug',
+  path: '/research/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ScanIndexRoute = ScanIndexRouteImport.update({
@@ -93,12 +117,16 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/careers': typeof CareersRoute
-  '/preview': typeof PreviewRoute
+  '/contact': typeof ContactRoute
   '/privacy': typeof PrivacyRoute
   '/products': typeof ProductsRoute
   '/research': typeof ResearchRoute
   '/scan': typeof ScanRouteWithChildren
+  '/sitemap': typeof SitemapRoute
+  '/terms': typeof TermsRoute
+  '/tools': typeof ToolsRoute
   '/work': typeof WorkRoute
+  '/research/$slug': typeof ResearchSlugRoute
   '/scan/$slug': typeof ScanSlugRoute
   '/services/$slug': typeof ServicesSlugRoute
   '/scan/': typeof ScanIndexRoute
@@ -108,11 +136,15 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/careers': typeof CareersRoute
-  '/preview': typeof PreviewRoute
+  '/contact': typeof ContactRoute
   '/privacy': typeof PrivacyRoute
   '/products': typeof ProductsRoute
   '/research': typeof ResearchRoute
+  '/sitemap': typeof SitemapRoute
+  '/terms': typeof TermsRoute
+  '/tools': typeof ToolsRoute
   '/work': typeof WorkRoute
+  '/research/$slug': typeof ResearchSlugRoute
   '/scan/$slug': typeof ScanSlugRoute
   '/services/$slug': typeof ServicesSlugRoute
   '/scan': typeof ScanIndexRoute
@@ -123,12 +155,16 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/careers': typeof CareersRoute
-  '/preview': typeof PreviewRoute
+  '/contact': typeof ContactRoute
   '/privacy': typeof PrivacyRoute
   '/products': typeof ProductsRoute
   '/research': typeof ResearchRoute
   '/scan': typeof ScanRouteWithChildren
+  '/sitemap': typeof SitemapRoute
+  '/terms': typeof TermsRoute
+  '/tools': typeof ToolsRoute
   '/work': typeof WorkRoute
+  '/research_/$slug': typeof ResearchSlugRoute
   '/scan/$slug': typeof ScanSlugRoute
   '/services/$slug': typeof ServicesSlugRoute
   '/scan/': typeof ScanIndexRoute
@@ -140,12 +176,16 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/careers'
-    | '/preview'
+    | '/contact'
     | '/privacy'
     | '/products'
     | '/research'
     | '/scan'
+    | '/sitemap'
+    | '/terms'
+    | '/tools'
     | '/work'
+    | '/research/$slug'
     | '/scan/$slug'
     | '/services/$slug'
     | '/scan/'
@@ -155,11 +195,15 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/careers'
-    | '/preview'
+    | '/contact'
     | '/privacy'
     | '/products'
     | '/research'
+    | '/sitemap'
+    | '/terms'
+    | '/tools'
     | '/work'
+    | '/research/$slug'
     | '/scan/$slug'
     | '/services/$slug'
     | '/scan'
@@ -169,12 +213,16 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/careers'
-    | '/preview'
+    | '/contact'
     | '/privacy'
     | '/products'
     | '/research'
     | '/scan'
+    | '/sitemap'
+    | '/terms'
+    | '/tools'
     | '/work'
+    | '/research_/$slug'
     | '/scan/$slug'
     | '/services/$slug'
     | '/scan/'
@@ -185,12 +233,16 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
   CareersRoute: typeof CareersRoute
-  PreviewRoute: typeof PreviewRoute
+  ContactRoute: typeof ContactRoute
   PrivacyRoute: typeof PrivacyRoute
   ProductsRoute: typeof ProductsRoute
   ResearchRoute: typeof ResearchRoute
   ScanRoute: typeof ScanRouteWithChildren
+  SitemapRoute: typeof SitemapRoute
+  TermsRoute: typeof TermsRoute
+  ToolsRoute: typeof ToolsRoute
   WorkRoute: typeof WorkRoute
+  ResearchSlugRoute: typeof ResearchSlugRoute
   ServicesSlugRoute: typeof ServicesSlugRoute
   ServicesIndexRoute: typeof ServicesIndexRoute
 }
@@ -218,11 +270,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CareersRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/preview': {
-      id: '/preview'
-      path: '/preview'
-      fullPath: '/preview'
-      preLoaderRoute: typeof PreviewRouteImport
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/privacy': {
@@ -253,11 +305,39 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ScanRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/sitemap': {
+      id: '/sitemap'
+      path: '/sitemap'
+      fullPath: '/sitemap'
+      preLoaderRoute: typeof SitemapRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/terms': {
+      id: '/terms'
+      path: '/terms'
+      fullPath: '/terms'
+      preLoaderRoute: typeof TermsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tools': {
+      id: '/tools'
+      path: '/tools'
+      fullPath: '/tools'
+      preLoaderRoute: typeof ToolsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/work': {
       id: '/work'
       path: '/work'
       fullPath: '/work'
       preLoaderRoute: typeof WorkRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/research_/$slug': {
+      id: '/research_/$slug'
+      path: '/research/$slug'
+      fullPath: '/research/$slug'
+      preLoaderRoute: typeof ResearchSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/scan/': {
@@ -307,12 +387,16 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
   CareersRoute: CareersRoute,
-  PreviewRoute: PreviewRoute,
+  ContactRoute: ContactRoute,
   PrivacyRoute: PrivacyRoute,
   ProductsRoute: ProductsRoute,
   ResearchRoute: ResearchRoute,
   ScanRoute: ScanRouteWithChildren,
+  SitemapRoute: SitemapRoute,
+  TermsRoute: TermsRoute,
+  ToolsRoute: ToolsRoute,
   WorkRoute: WorkRoute,
+  ResearchSlugRoute: ResearchSlugRoute,
   ServicesSlugRoute: ServicesSlugRoute,
   ServicesIndexRoute: ServicesIndexRoute,
 }

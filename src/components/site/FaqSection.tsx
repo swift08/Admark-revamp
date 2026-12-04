@@ -24,8 +24,8 @@ type Faq = {
  */
 const FAQS: readonly Faq[] = [
   {
-    q: "How long does a typical website project take?",
-    a: "A conversion-focused marketing site lands in 1 to 3 weeks. A custom SaaS or ERP build runs 8 to 16 weeks depending on scope, integrations, and the depth of research required.",
+    q: "How long does a typical project take?",
+    a: "Timelines depend on scope, features and integrations. Marketing websites and smaller builds move faster, while custom ERP, CRM and SaaS systems are scoped and delivered in milestones after discovery. We share a clear timeline once we review your requirements.",
   },
   {
     q: "Do you build custom ERP systems from scratch?",
@@ -54,22 +54,28 @@ const FAQ_SCHEMA = {
 };
 
 export function FaqSection() {
-  // One open at a time. The first starts open so the section never looks empty.
-  const [open, setOpen] = useState<number | null>(0);
+  // One open at a time. All start closed, which keeps the section short on phones.
+  const [open, setOpen] = useState<number | null>(null);
   const baseId = useId();
 
   if (FAQS.length === 0) return null;
 
   return (
-    // No Get a Quote here: the section ends with its own WhatsApp line.
+    // No Start a Project here: the section ends with its own WhatsApp line.
     <Section id="faq" label="Frequently asked questions" tone="light" pad="roomy" cta={false}>
       <JsonLd data={FAQ_SCHEMA} />
 
-      <div className="grid gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.4fr)] lg:gap-16">
+      <div className="grid gap-5 sm:gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.4fr)] lg:gap-16">
         <div className="flex flex-col items-start">
-          <Eyebrow>Questions</Eyebrow>
-          <Heading size="h1" as="h2" text="Questions, answered." accent="answered" className="mt-4" />
-          <div className="mt-6 flex flex-col items-start gap-3">
+          <Eyebrow className="max-sm:hidden">Questions</Eyebrow>
+          <Heading
+            size="h1"
+            as="h2"
+            text="Questions, answered."
+            accent="answered"
+            className="sm:mt-4"
+          />
+          <div className="mt-6 flex flex-col items-start gap-3 max-sm:hidden">
             <p className="type-body-lg text-tone-fg">Still have a question?</p>
             <Button variant="whatsapp">Message us on WhatsApp</Button>
           </div>
@@ -89,7 +95,7 @@ export function FaqSection() {
                     aria-expanded={isOpen}
                     aria-controls={panelId}
                     onClick={() => setOpen(isOpen ? null : index)}
-                    className="type-body-lg group flex min-h-16 w-full items-center justify-between gap-6 py-5 text-left font-medium text-tone-fg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ds-outline)]"
+                    className="type-body-lg group flex min-h-14 w-full items-center justify-between gap-4 py-3.5 text-left sm:min-h-16 sm:gap-6 sm:py-5 font-medium text-tone-fg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ds-outline)]"
                   >
                     <span className="min-w-0 group-hover:underline group-hover:decoration-black/40 group-hover:underline-offset-4">
                       {item.q}
@@ -116,7 +122,7 @@ export function FaqSection() {
                   )}
                 >
                   <div className="overflow-hidden">
-                    <p className="type-body max-w-2xl pb-6 text-tone-muted">{item.a}</p>
+                    <p className="type-body max-w-2xl pb-4 text-tone-muted sm:pb-6">{item.a}</p>
                   </div>
                 </div>
               </li>

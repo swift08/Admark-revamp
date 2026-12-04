@@ -2,18 +2,27 @@ import { createFileRoute } from "@tanstack/react-router";
 import { LandingPage } from "@/components/site/LandingPage";
 import { JsonLd } from "@/components/seo/JsonLd";
 import {
+  AEO_DESCRIPTION,
+  AEO_FACTS,
   PREVIEW_DESCRIPTION,
+  PREVIEW_INSTAGRAM,
   PREVIEW_NAV_LOGO,
   PREVIEW_TITLE,
   PREVIEW_WALLPAPER_LAYERS,
 } from "@/data/preview-landing";
 import {
+  CONTACT_CONNECT_EMAIL,
   CONTACT_EMAIL,
   CONTACT_PHONE_DISPLAY,
   CONTACT_SECONDARY_PHONE_DISPLAY,
+  GOOGLE_MAPS_GEO,
+  GOOGLE_MAPS_URL,
+  JUSTDIAL_URL,
+  OFFICE_ADDRESS,
 } from "@/lib/contact";
 
 const SITE_URL = "https://www.admarkdigitals.com/";
+const OG_IMAGE_URL = "https://www.admarkdigitals.com/og-image.png";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -24,6 +33,15 @@ export const Route = createFileRoute("/")({
       { property: "og:description", content: PREVIEW_DESCRIPTION },
       { property: "og:type", content: "website" },
       { property: "og:url", content: SITE_URL },
+      { property: "og:site_name", content: "Admark Digitals" },
+      { property: "og:image", content: OG_IMAGE_URL },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
+      { property: "og:image:alt", content: "Admark Digitals: Business Technology Consultancy" },
+      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: PREVIEW_TITLE },
+      { name: "twitter:description", content: PREVIEW_DESCRIPTION },
+      { name: "twitter:image", content: OG_IMAGE_URL },
     ],
     links: [
       { rel: "canonical", href: SITE_URL },
@@ -47,14 +65,27 @@ function Home() {
       {
         "@type": "WebSite",
         "@id": `${SITE_URL}#website`,
-        name: "AdMark Digitals",
+        name: "Admark Digitals",
         url: SITE_URL,
         publisher: { "@id": `${SITE_URL}#organization` },
       },
       {
-        "@type": "Organization",
+        "@type": ["Organization", "ProfessionalService"],
         "@id": `${SITE_URL}#organization`,
-        name: "AdMark Digitals",
+        name: "Admark Digitals",
+        description: AEO_DESCRIPTION,
+        foundingDate: AEO_FACTS.foundedYear,
+        numberOfEmployees: { "@type": "QuantitativeValue", value: AEO_FACTS.employees },
+        knowsAbout: [...AEO_FACTS.industries],
+        additionalProperty: [
+          { "@type": "PropertyValue", name: "Legal form", value: AEO_FACTS.legalForm },
+        ],
+        areaServed: { "@type": "Country", name: "India" },
+        geo: { "@type": "GeoCoordinates", ...GOOGLE_MAPS_GEO },
+        contactPoint: [
+          { "@type": "ContactPoint", contactType: "general enquiries", email: CONTACT_EMAIL },
+          { "@type": "ContactPoint", contactType: "business enquiries", email: CONTACT_CONNECT_EMAIL },
+        ],
         url: SITE_URL,
         logo: `${SITE_URL}favicon.webp`,
         image: `${SITE_URL}favicon.webp`,
@@ -62,16 +93,14 @@ function Home() {
         telephone: [CONTACT_PHONE_DISPLAY, CONTACT_SECONDARY_PHONE_DISPLAY],
         address: {
           "@type": "PostalAddress",
-          streetAddress: "Prashanth Plaza, 5th Cross, 4th Main, Saraswathipuram",
-          addressLocality: "Mysuru",
-          addressRegion: "Karnataka",
-          postalCode: "570009",
+          streetAddress: OFFICE_ADDRESS.streetAddress,
+          addressLocality: OFFICE_ADDRESS.locality,
+          addressRegion: OFFICE_ADDRESS.region,
+          postalCode: OFFICE_ADDRESS.postalCode,
           addressCountry: "IN",
         },
-        sameAs: [
-          "https://www.linkedin.com/company/admark-digitals",
-          "https://www.instagram.com/admarkdigitals/",
-        ],
+        hasMap: GOOGLE_MAPS_URL,
+        sameAs: [PREVIEW_INSTAGRAM, GOOGLE_MAPS_URL, JUSTDIAL_URL],
       },
     ],
   };

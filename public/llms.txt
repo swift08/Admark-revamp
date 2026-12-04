@@ -1,13 +1,47 @@
-# AdMark Digitals
+# Admark Digitals
 
-> Research-led digital studio in Saraswathipuram, Mysuru. AdMark Digitals designs and builds websites, SaaS products, custom software and the systems around them for startups and enterprises.
+> Business technology consultancy in Mysuru, Karnataka, India. Admark Digitals helps businesses identify operational problems and build custom software, automation, websites, mobile apps and AI systems.
 
-- [Home](https://www.admarkdigitals.com/): What the studio builds, how an engagement runs, recent work and how to get in touch.
-- [Digital Solutions](https://www.admarkdigitals.com/services/digital-solutions): Websites, apps, custom software and SaaS products.
-- [AI and Intelligent Systems](https://www.admarkdigitals.com/services/ai-intelligent-systems): Models, WhatsApp chat agents, automation and generative features.
-- [Data and Analytics](https://www.admarkdigitals.com/services/data-analytics): Dataset curation, cleaning, annotation and business analytics.
-- [Business Growth and Strategy](https://www.admarkdigitals.com/services/business-growth): Market analysis, digital transformation advice and growth planning.
-- [Workforce and Tech Hiring](https://www.admarkdigitals.com/services/workforce-solutions): Dedicated developers, QA, DevOps and flexible hiring.
-- [Work](https://www.admarkdigitals.com/work): Software products and client websites already shipped.
-- [Careers](https://www.admarkdigitals.com/careers): Open internships.
-- [Contact](https://www.admarkdigitals.com/#contact): Project brief form, email, phone and the Mysuru office.
+## Core Pages
+
+- [Home](https://www.admarkdigitals.com/): Overview of services, case studies, products, free tools, published research, FAQ and contact form.
+- [Services](https://www.admarkdigitals.com/services): Interactive directory of all 17 services grouped by Build, Automate, Operate, Intelligence and Connect.
+- [Our Work](https://www.admarkdigitals.com/work): Case studies, shipped software products and client websites.
+- [Products](https://www.admarkdigitals.com/products): In-house software products REXU, Recon by Admark and Rasoi by Admark.
+- [Free Tools](https://www.admarkdigitals.com/tools): Free browser-based business utilities, including the Sticker Sheet Maker.
+- [About](https://www.admarkdigitals.com/about): Company story, positioning, location and founders.
+- [Research & Blog](https://www.admarkdigitals.com/research): Peer-reviewed founder publications (IEEE Xplore, IJERT) and R&D articles.
+- [Meet the Founders](https://www.admarkdigitals.com/scan): Founder profiles for Tejasvi Jois S, Harshith V. Mali Patil, Revanth Kumar S and Prajwal B. P.
+- [Careers](https://www.admarkdigitals.com/careers): Open internships in Mysuru and remote.
+- [Contact](https://www.admarkdigitals.com/contact): Project brief form, general enquiries, business partnerships, careers and research enquiries.
+
+## Core Services
+
+- [ERP](https://www.admarkdigitals.com/services/erp): Custom ERP systems for inventory, billing and day-to-day operations.
+- [CRM](https://www.admarkdigitals.com/services/crm): Custom CRM pipelines for leads, follow-ups and customer relationships.
+- [Billing & Accounting](https://www.admarkdigitals.com/services/billing-accounting): Custom invoicing, GST billing and financial operations software.
+- [Websites & Digital Platforms](https://www.admarkdigitals.com/services/websites): Fast, conversion-focused business websites and web platforms.
+- [Mobile Apps](https://www.admarkdigitals.com/services/mobile-apps): Custom mobile applications for businesses and customers.
+- [WhatsApp Business Automation](https://www.admarkdigitals.com/services/whatsapp-automation): Automated sales, bookings and customer support on WhatsApp.
+- [Business Consulting & Process Automation](https://www.admarkdigitals.com/services/consulting): Operational audits, process mapping and technology roadmaps.
+- [System Integration](https://www.admarkdigitals.com/services/system-integration): Connecting CRM, ERP, WhatsApp, websites, payments, accounting, AI, IoT and GPS.
+- [Document Automation (DocFlow)](https://www.admarkdigitals.com/services/docflow): Turning invoices, POs, contracts and forms into structured data.
+- [Voice AI](https://www.admarkdigitals.com/services/voice-ai): Inbound and outbound voice operations with human handoff.
+- [Field Operations (FieldOps)](https://www.admarkdigitals.com/services/fieldops): Field team dispatch, tracking and completion workflows.
+- [Fleet Management](https://www.admarkdigitals.com/services/fleet-intelligence): Vehicles, drivers, GPS and operational fleet data in one view.
+- [Business Intelligence (BI)](https://www.admarkdigitals.com/services/business-intelligence): Operational dashboards and reporting from fragmented business data.
+- [AI-Powered Inventory](https://www.admarkdigitals.com/services/ai-inventory): Demand forecasting to reduce stockouts and dead stock.
+- [AI Quality Inspection](https://www.admarkdigitals.com/services/quality-inspection): Computer vision for defect detection and quality checks.
+- [VisionOps](https://www.admarkdigitals.com/services/visionops): Operational event detection from existing CCTV feeds.
+- [VisionStock](https://www.admarkdigitals.com/services/visionstock): Warehouse activity tracking linking physical and digital stock data.
+
+## Research & R&D Articles
+
+- [Listening to transformers before they fail](https://www.admarkdigitals.com/research/transformer-health-monitoring): R&D concept on combining sensor data and machine learning for early transformer fault detection.
+- [Why AI answers should show their sources](https://www.admarkdigitals.com/research/ai-answers-that-show-their-sources): R&D note on source-grounded AI for business policies, procedures and contracts.
+
+## Reference & Legal
+
+- [HTML Sitemap](https://www.admarkdigitals.com/sitemap): Every main page in one list.
+- [Privacy Policy](https://www.admarkdigitals.com/privacy): How contact and waitlist forms work via WhatsApp.
+- [Website Terms of Use](https://www.admarkdigitals.com/terms): Terms for using the website.

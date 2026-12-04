@@ -4,8 +4,8 @@ import tsConfigPaths from "vite-tsconfig-paths";
 import { tanstackStart } from "@tanstack/react-start/plugin/vite";
 import { nitro } from "nitro/vite";
 import viteReact from "@vitejs/plugin-react";
-import { SERVICE_GROUPS } from "./src/data/services";
 import { SERVICE_PAGES } from "./src/data/service-pages";
+import { RESEARCH_ARTICLES } from "./src/data/research-articles";
 
 /**
  * Marketing routes are static content, so they are prerendered at build time and
@@ -19,11 +19,15 @@ const PRERENDER_PATHS = [
   "/research",
   "/careers",
   "/privacy",
-  "/about",
+  "/terms",
+  "/sitemap",
+    "/about",
+    "/contact",
   "/products",
+  "/tools",
   "/scan",
   ...SERVICE_PAGES.map((item) => `/services/${item.slug}`),
-  ...SERVICE_GROUPS.map((group) => `/services/${group.slug}`),
+  ...RESEARCH_ARTICLES.map((article) => `/research/${article.slug}`),
 ];
 
 export default defineConfig({

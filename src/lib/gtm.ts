@@ -9,6 +9,12 @@ export function getGtmBootstrapScript(id: string): string {
   return `window.dataLayer=window.dataLayer||[];if(!window.__GTM_LOADED__){window.__GTM_LOADED__=true;(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${id}');}`;
 }
 
+function pushEvent(payload: Record<string, unknown>): void {
+  if (typeof window === "undefined") return;
+  window.dataLayer = window.dataLayer || [];
+  window.dataLayer.push(payload);
+}
+
 export type GtmPageViewPayload = {
   event: "page_view";
   page_path: string;
@@ -17,25 +23,46 @@ export type GtmPageViewPayload = {
 };
 
 export function pushGtmPageView(payload: GtmPageViewPayload): void {
-  if (typeof window === "undefined") return;
-  window.dataLayer = window.dataLayer || [];
-  window.dataLayer.push(payload);
+  pushEvent(payload);
 }
 
 export type LeadMethod = "form" | "phone" | "whatsapp";
 
-/** Fired from a user action. Never call this on page load. */
+/** Fired from a user action (never on page load). For forms, call only after validation passes. */
 export function pushGenerateLead(method: LeadMethod): void {
-  if (typeof window === "undefined") return;
-  window.dataLayer = window.dataLayer || [];
-  window.dataLayer.push({ event: "generate_lead", method });
+  pushEvent({ event: "generate_lead", method });
+  if (method === "phone") pushEvent({ event: "click_phone" });
+  if (method === "whatsapp") pushEvent({ event: "click_whatsapp" });
+}
+
+/** Fired once when a visitor begins interacting with an enquiry or waitlist form. */
+export function pushFormStart(formId: string): void {
+  pushEvent({ event: "form_start", form_id: formId });
 }
 
 /** Fired when a form is submitted (a user action, never on page load). `fields` carries extra context. */
 export function pushFormSubmit(formId: string, fields: Record<string, string | undefined> = {}): void {
-  if (typeof window === "undefined") return;
-  window.dataLayer = window.dataLayer || [];
-  window.dataLayer.push({ event: "form_submit", form_id: formId, ...fields });
+  pushEvent({ event: "form_submit", form_id: formId, ...fields });
+}
+
+/** Fired when a visitor clicks a mailto: email link. */
+export function pushClickEmail(email?: string): void {
+  pushEvent({ event: "click_email", ...(email ? { email } : {}) });
+}
+
+/** Fired when a visitor clicks a tel: phone link. */
+export function pushClickPhone(phone?: string): void {
+  pushEvent({ event: "click_phone", ...(phone ? { phone } : {}) });
+}
+
+/** Fired when a visitor clicks a WhatsApp CTA link. */
+export function pushClickWhatsapp(location?: string): void {
+  pushEvent({ event: "click_whatsapp", ...(location ? { location } : {}) });
+}
+
+/** Fired when a visitor clicks an important CTA button. */
+export function pushCtaClick(label: string, destination?: string): void {
+  pushEvent({ event: "cta_click", cta_label: label, ...(destination ? { cta_destination: destination } : {}) });
 }
 
 declare global {

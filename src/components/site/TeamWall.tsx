@@ -7,13 +7,22 @@ type Tone = "light" | "dark" | "red";
 
 type Face =
   | { kind: "list"; tone: Tone; kicker: string; title: string; rows: Array<[string, string]> }
-  | { kind: "stat"; tone: Tone; kicker: string; title: string; value: string; unit: string; note: string; fill: number }
+  | {
+      kind: "stat";
+      tone: Tone;
+      kicker: string;
+      title: string;
+      value: string;
+      unit: string;
+      note: string;
+      fill: number;
+    }
   | { kind: "bars"; tone: Tone; kicker: string; title: string; bars: number[] }
   | { kind: "chat"; tone: Tone; kicker: string; title: string; incoming: string; outgoing: string }
   | { kind: "steps"; tone: Tone; kicker: string; title: string; steps: string[]; current: number }
   | { kind: "toggles"; tone: Tone; kicker: string; title: string; items: Array<[string, boolean]> };
 
-/** Screens AdMark ships. The wall is ours; the roll matches the reference. */
+/** Screens Admark ships. The wall is ours; the roll matches the reference. */
 const FACES: Face[] = [
   {
     kind: "list",
@@ -149,19 +158,14 @@ export function TeamWall() {
   const motionAllowed = useMotionAllowed();
 
   return (
-    <Section
-      id="systems"
-      label="Systems for each team"
-      tone="light"
-      cta={false}
-    >
+    <Section id="systems" label="Systems for each team" tone="light" cta={false}>
       <div className="text-center">
         <Heading
           size="h1"
           as="h2"
           text="Software for every desk in your business"
           accent="your business"
-          className="mx-auto max-w-3xl"
+          className="mx-auto max-w-3xl max-sm:text-[1.875rem]"
         />
       </div>
 
@@ -173,9 +177,9 @@ export function TeamWall() {
 /** Reduced motion: every screen once, in a responsive grid. No transforms, no animation. */
 function StaticGrid() {
   return (
-    <ul className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+    <ul className="-mx-[var(--ds-pad-x)] mt-5 flex gap-3 overflow-x-auto px-[var(--ds-pad-x)] pb-1 [scrollbar-width:none] sm:mx-0 sm:mt-8 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-3 xl:grid-cols-4 [&::-webkit-scrollbar]:hidden">
       {FACES.map((face) => (
-        <li key={face.title}>
+        <li key={face.title} className="w-[75%] shrink-0 sm:w-auto">
           <FaceCard face={face} />
         </li>
       ))}
@@ -230,8 +234,12 @@ function Roll() {
         // letters ("esk", "aiting"), so its opacity follows that share and the sliver fades out.
         const visible = Math.max(
           0,
-          Math.min(1, (Math.min(x + colWidth / 2, width) - Math.max(x - colWidth / 2, 0)) / colWidth),
+          Math.min(
+            1,
+            (Math.min(x + colWidth / 2, width) - Math.max(x - colWidth / 2, 0)) / colWidth,
+          ),
         );
+        // Cards fade in and out at the edges, so on a phone two or three are always on screen.
         const opacity = smooth(0.3, 0.85, visible);
         col.style.opacity = opacity.toFixed(3);
         if (opacity === 0) return;
@@ -265,34 +273,34 @@ function Roll() {
   }, [running]);
 
   return (
-      <div
-        ref={viewportRef}
-        role="group"
-        aria-label="Example screens from the systems we build"
-        tabIndex={0}
-        className={cn(
-          "roll-viewport -mx-[var(--ds-pad-x)] focus-visible:outline-2 focus-visible:-outline-offset-2",
-          !running && "is-paused",
-        )}
-        onPointerEnter={(event) => {
-          if (event.pointerType === "mouse") setHovering(true);
-        }}
-        onPointerLeave={() => setHovering(false)}
-        onFocus={() => setFocused(true)}
-        onBlur={() => setFocused(false)}
-      >
-        <div className="roll-tilt">
-          <div className="roll-track">
-            {loop.map((column, index) => (
-              <div key={index} className="roll-col" aria-hidden={index >= columns.length}>
-                {column.map((face) => (
-                  <FaceCard key={face.title} face={face} />
-                ))}
-              </div>
-            ))}
-          </div>
+    <div
+      ref={viewportRef}
+      role="group"
+      aria-label="Example screens from the systems we build"
+      tabIndex={0}
+      className={cn(
+        "roll-viewport -mx-[var(--ds-pad-x)] focus-visible:outline-2 focus-visible:-outline-offset-2",
+        !running && "is-paused",
+      )}
+      onPointerEnter={(event) => {
+        if (event.pointerType === "mouse") setHovering(true);
+      }}
+      onPointerLeave={() => setHovering(false)}
+      onFocus={() => setFocused(true)}
+      onBlur={() => setFocused(false)}
+    >
+      <div className="roll-tilt">
+        <div className="roll-track">
+          {loop.map((column, index) => (
+            <div key={index} className="roll-col" aria-hidden={index >= columns.length}>
+              {column.map((face) => (
+                <FaceCard key={face.title} face={face} />
+              ))}
+            </div>
+          ))}
         </div>
       </div>
+    </div>
   );
 }
 
@@ -345,7 +353,10 @@ function Bars({ values }: { values: number[] }) {
       {values.map((value, index) => (
         <span
           key={index}
-          className={cn("roll-bar min-w-0 flex-1 rounded-sm", index === values.length - 1 && "is-hot")}
+          className={cn(
+            "roll-bar min-w-0 flex-1 rounded-sm",
+            index === values.length - 1 && "is-hot",
+          )}
           style={{ height: `${value}%` } as CSSProperties}
         />
       ))}
@@ -356,8 +367,12 @@ function Bars({ values }: { values: number[] }) {
 function ChatFace({ incoming, outgoing }: { incoming: string; outgoing: string }) {
   return (
     <div className="mt-2 space-y-1 text-sm leading-snug">
-      <p className="roll-bubble w-fit max-w-[92%] rounded-2xl rounded-bl-sm px-2 py-1">{incoming}</p>
-      <p className="roll-bubble is-out ml-auto w-fit max-w-[92%] rounded-2xl rounded-br-sm px-2 py-1">{outgoing}</p>
+      <p className="roll-bubble w-fit max-w-[92%] rounded-2xl rounded-bl-sm px-2 py-1">
+        {incoming}
+      </p>
+      <p className="roll-bubble is-out ml-auto w-fit max-w-[92%] rounded-2xl rounded-br-sm px-2 py-1">
+        {outgoing}
+      </p>
     </div>
   );
 }
@@ -367,7 +382,9 @@ function Steps({ steps, current }: { steps: string[]; current: number }) {
     <ol className="mt-3 flex items-center gap-1">
       {steps.map((step, index) => (
         <li key={step} className="min-w-0 flex-1">
-          <span className={cn("roll-step mb-1 block h-1 rounded-full", index <= current && "is-on")} />
+          <span
+            className={cn("roll-step mb-1 block h-1 rounded-full", index <= current && "is-on")}
+          />
           <span className="block truncate text-sm">{step}</span>
         </li>
       ))}

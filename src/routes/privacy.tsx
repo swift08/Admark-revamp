@@ -1,11 +1,11 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
-import { BackgroundGrid } from "@/components/site/BackgroundGrid";
-import { SiteHeader } from "@/components/site/SiteHeader";
+import { createFileRoute } from "@tanstack/react-router";
+import { PageShell } from "@/components/site/PageShell";
+import { Eyebrow, Heading, Section } from "@/components/system";
 import { CONTACT_EMAIL } from "@/lib/contact";
 
-const TITLE = "Privacy | AdMark Digitals";
+const TITLE = "Privacy | Admark Digitals";
 const DESCRIPTION =
-  "The homepage contact form collects your name, email, phone and project notes, then sends them through Web3Forms. Email info@admarkdigitals.com with questions.";
+  "The contact form opens WhatsApp with your name, phone number and project notes ready to send. This site does not store them. Email info@admarkdigitals.com with questions.";
 
 export const Route = createFileRoute("/privacy")({
   head: () => ({
@@ -23,44 +23,43 @@ export const Route = createFileRoute("/privacy")({
 
 function PrivacyPage() {
   return (
-    <div className="relative min-h-screen overflow-x-clip bg-background font-body text-foreground">
-      <BackgroundGrid />
-      <SiteHeader />
+    <PageShell>
+      <Section id="privacy" label="Privacy notice" tone="light" pad="roomy" cta={false}>
+        <Eyebrow>Privacy</Eyebrow>
+        <Heading size="display" as="h1" text="Privacy." accent="Privacy." className="mt-4" />
 
-      <main className="site-container max-w-3xl pb-20 pt-[calc(4.25rem+2.5rem)] sm:pb-24 sm:pt-[calc(4.25rem+3rem)] md:pb-32 md:pt-[calc(4.25rem+4rem)]">
-        <nav className="mb-10 text-sm text-muted-foreground sm:mb-12">
-          <Link to="/" className="transition-colors hover:text-foreground">
-            Home
-          </Link>
-          <span className="mx-2">/</span>
-          <span className="text-foreground">Privacy</span>
-        </nav>
-
-        <h1 className="type-section-title mb-8">Privacy</h1>
-
-        <div className="space-y-5 text-sm leading-relaxed text-muted-foreground sm:text-base">
+        <div className="type-body mt-8 max-w-3xl space-y-5 text-tone-muted">
           <p>
-            The contact form on the homepage collects your name, email address, phone number and
-            project notes. It also records the requirement you select, such as a website, a SaaS
-            build or an internship enquiry.
+            The contact form on the homepage and on the Contact page asks for your name, phone
+            number, what you need and, if you like, a short note. The waitlist forms for Recon by
+            Admark and Rasoi by Admark on the Products page ask for your name, phone number and,
+            optionally, your business name. If you arrived from an ad, both forms also add the
+            campaign tags from the link you clicked (such as utm_source or gclid) to the end of
+            the message.
           </p>
           <p>
-            When you press send, your browser posts those fields to Web3Forms, which delivers the
-            message to AdMark Digitals so we can reply. We use it for that reply and for nothing
-            else on this site.
+            When you press send, your browser opens WhatsApp with those details written into a
+            message to us. This site does not send them to a server and does not store them.
+            Nothing reaches us until you press send in WhatsApp, and WhatsApp&apos;s own privacy
+            policy applies from that point. We use your message to reply to you and for nothing
+            else.
+          </p>
+          <p>
+            This site uses Google Tag Manager to count visits and enquiries. Your name and phone
+            number are not passed to it.
           </p>
           <p>
             To ask about a message you sent, or about this notice, email{" "}
             <a
               href={`mailto:${CONTACT_EMAIL}`}
-              className="text-foreground underline decoration-border-bright underline-offset-4 transition-colors hover:decoration-brand-red"
+              className="text-tone-fg underline underline-offset-4 transition-colors hover:text-tone-accent"
             >
               {CONTACT_EMAIL}
             </a>
             .
           </p>
         </div>
-      </main>
-    </div>
+      </Section>
+    </PageShell>
   );
 }
