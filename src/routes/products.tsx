@@ -1,10 +1,14 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Check } from "lucide-react";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { PageShell } from "@/components/site/PageShell";
 import { WaitlistDrawer } from "@/components/site/WaitlistDrawer";
 import { Button, CONTACT_HREF, Eyebrow, Heading, Section } from "@/components/system";
+import { FEATURED_PROJECT } from "@/data/work";
+import { absoluteUrl, orgRef, webPageNode } from "@/lib/schema";
+import { OG_IMAGE, ogImageTags } from "@/lib/seo";
 
-const TITLE = "Products by Admark | REXU, Recon & Rasoi | Admark Digitals";
+const TITLE = "Products by Admark | REXU, Recon and Rasoi | Admark Digitals";
 const DESCRIPTION =
   "Software products built by Admark Digitals: REXU fleet management SaaS, Recon by Admark bank reconciliation and Rasoi by Admark QR restaurant ordering.";
 
@@ -16,6 +20,7 @@ export const Route = createFileRoute("/products")({
       { property: "og:title", content: TITLE },
       { property: "og:description", content: DESCRIPTION },
       { property: "og:url", content: "https://www.admarkdigitals.com/products" },
+      ...ogImageTags("Admark Digitals products: REXU, Recon and Rasoi", OG_IMAGE.products),
     ],
     links: [{ rel: "canonical", href: "https://www.admarkdigitals.com/products" }],
   }),
@@ -49,17 +54,27 @@ type Product = {
   ctaLabel: string;
   /** Where the button goes. Defaults to the project enquiry form. */
   ctaHref?: string;
+  /** Concrete feature bullets for live / beta products (shown under the one-liner). */
+  features?: readonly string[];
   early?: EarlyAccess;
 };
 
-// TODO: add a product URL, screenshots and a short feature list for each once they are confirmed.
+// TODO: add a product URL and screenshots for each once they are confirmed for public use.
 const PRODUCTS: readonly Product[] = [
   {
     id: "rexu",
     name: "REXU",
     kind: "Fleet management SaaS · Beta",
-    line: "Fleet management software for vehicle tracking, driver management and operational oversight, with QR-based vehicle and driver profiles.",
+    line: "Fleet management software for logistics companies, cab operators and fleet owners — currently in beta at rexu.in.",
     ctaLabel: "Ask about REXU",
+    ctaHref: FEATURED_PROJECT.url,
+    features: [
+      "Live vehicle tracking on a shared operations view",
+      "Driver management with role-based access for branches",
+      "QR-based vehicle and driver profiles for field access",
+      "Trip and operational oversight for day-to-day fleet control",
+      "Built for logistics fleets, cab operators and fleet owners",
+    ],
   },
   {
     // Owner brief Q134 to Q146. No pricing, no screenshots, no customer names and no Instagram slides.
@@ -121,9 +136,70 @@ const PRODUCTS: readonly Product[] = [
 
 const BADGE = "type-caption inline-flex items-center rounded-full px-2.5 py-0.5 font-medium";
 
+function buildProductsSchema() {
+  const products = PRODUCTS.map((product) => {
+    const isComingSoon = Boolean(product.early);
+    const description = product.early?.description ?? product.line;
+    const url =
+      product.id === "rexu" ? FEATURED_PROJECT.url : absoluteUrl(`/products#${product.id}`);
+    const featureList = product.features ?? product.early?.benefits;
+    return {
+      "@type": "Product" as const,
+      "@id": absoluteUrl(`/products#${product.id}`),
+      name: product.name,
+      description,
+      brand: { "@type": "Brand" as const, name: "Admark Digitals" },
+      manufacturer: orgRef(),
+      url,
+      category: product.kind,
+      ...(featureList && featureList.length > 0 ? { additionalProperty: featureList.map((name) => ({
+        "@type": "PropertyValue" as const,
+        name,
+      })) } : {}),
+      offers: {
+        "@type": "Offer" as const,
+        url: absoluteUrl(`/products#${product.id}`),
+        availability: isComingSoon
+          ? "https://schema.org/PreOrder"
+          : "https://schema.org/InStock",
+        seller: orgRef(),
+      },
+    };
+  });
+  const listId = `${absoluteUrl("/products")}#itemlist`;
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        ...webPageNode({
+          type: "CollectionPage",
+          path: "/products",
+          name: TITLE,
+          description: DESCRIPTION,
+        }),
+        mainEntity: { "@id": listId },
+      },
+      {
+        "@type": "ItemList",
+        "@id": listId,
+        name: "Admark Digitals products",
+        numberOfItems: products.length,
+        itemListElement: products.map((product, index) => ({
+          "@type": "ListItem",
+          position: index + 1,
+          item: { "@id": product["@id"] },
+        })),
+      },
+      ...products,
+    ],
+  };
+}
+
 function ProductsPage() {
   return (
-    <PageShell>
+    <>
+      <JsonLd data={buildProductsSchema()} />
+      <PageShell>
       <Section id="products-hero" label="Products overview" tone="light" pad="compact" cta={false}>
         <Eyebrow className="max-sm:hidden">Products</Eyebrow>
         <Heading
@@ -164,6 +240,20 @@ function ProductsPage() {
                   <Button href={product.ctaHref ?? CONTACT_HREF}>{product.ctaLabel}</Button>
                 </div>
               </div>
+
+              {product.features && product.features.length > 0 ? (
+                <ul
+                  aria-label={`What ${product.name} includes`}
+                  className="grid gap-2 border-t border-tone-line pt-4 sm:grid-cols-2 sm:gap-x-8 sm:pt-6"
+                >
+                  {product.features.map((feature) => (
+                    <li key={feature} className="type-body flex items-start gap-2 text-tone-fg">
+                      <Check className="mt-1 size-4 shrink-0" aria-hidden />
+                      <span>{feature}</span>
+                    </li>
+                  ))}
+                </ul>
+              ) : null}
 
               {product.early ? (
                 <>
@@ -265,5 +355,6 @@ function ProductsPage() {
         </div>
       </Section>
     </PageShell>
+    </>
   );
 }

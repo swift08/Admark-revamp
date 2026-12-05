@@ -64,10 +64,10 @@ export function HeroProductScene() {
       className="pointer-events-none absolute top-[52%] left-5 z-[2] hidden w-[300px] origin-left -translate-y-1/2 scale-[0.7] min-[1100px]:block min-[1180px]:scale-[0.8] min-[1280px]:left-[clamp(24px,4vw,72px)] min-[1280px]:scale-[0.88] min-[1400px]:top-[54%] min-[1400px]:scale-100"
     >
       {/* Faint ring that anchors the card. */}
-      <span className="absolute top-1/2 left-1/2 size-[350px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-dashed border-[#e11d48]/20" />
+      <span className="absolute top-1/2 left-1/2 size-[350px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-dashed border-brand-red/20" />
 
       {/* Red-tinted glow under the card. */}
-      <span className="absolute inset-x-8 -bottom-5 h-14 rounded-full bg-[#e11d48]/30 blur-2xl" />
+      <span className="absolute inset-x-8 -bottom-5 h-14 rounded-full bg-brand-red/30 blur-2xl" />
 
       {/* Second card, behind and offset, peeking out above the main card. */}
       <div className="hero-float-b absolute -top-9 -left-4 w-[236px]">
@@ -83,7 +83,7 @@ export function HeroProductScene() {
 
       {/* Main card, tilted in 3D. */}
       <div className="hero-float-a relative">
-        <HeroProductCard className="w-full [transform:perspective(900px)_rotateY(8deg)_rotate(-5deg)] shadow-[0_44px_80px_-24px_rgba(10,10,10,0.5),0_18px_36px_-14px_rgba(225,29,72,0.35),0_2px_6px_rgba(10,10,10,0.3)]!" />
+        <HeroProductCard className="w-full [transform:perspective(900px)_rotateY(8deg)_rotate(-5deg)] shadow-[0_44px_80px_-24px_rgba(10,10,10,0.5),0_18px_36px_-14px_rgba(var(--brand-red-rgb),0.35),0_2px_6px_rgba(10,10,10,0.3)]!" />
       </div>
 
       {/* Floating chips, partly over the card edge. */}

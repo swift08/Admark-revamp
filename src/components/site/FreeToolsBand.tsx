@@ -38,7 +38,7 @@ export function FreeToolsBand() {
             className="flex flex-col gap-3 rounded-2xl bg-white p-4 text-tone-fg sm:gap-4 sm:p-5 sm:flex-row sm:items-center sm:justify-between sm:gap-6"
           >
             <div className="min-w-0">
-              <span className="inline-flex items-center rounded-full bg-[#e11d48] px-2.5 py-0.5 text-sm font-medium text-white">
+              <span className="inline-flex items-center rounded-full bg-brand-red px-2.5 py-0.5 text-sm font-medium text-white">
                 Available
               </span>
               <p className="mt-2 font-display text-xl font-medium tracking-tight text-tone-fg">

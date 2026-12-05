@@ -13,8 +13,9 @@ import { useEffect } from "react";
 import { WhatsAppFloat } from "@/components/site/WhatsAppFloat";
 import { GtmNoscript } from "@/components/analytics/GoogleTagManager";
 import { GtmRouteTracker } from "@/components/analytics/GtmRouteTracker";
-import { GTM_ID, getGtmBootstrapScript, isGtmConfigured } from "@/lib/gtm";
 import { captureAttribution } from "@/lib/attribution";
+import { GTM_ID, getGtmBootstrapScript, isGtmConfigured } from "@/lib/gtm";
+import { ogImageTags } from "@/lib/seo";
 import appCss from "../styles.css?url";
 
 function NotFoundComponent() {
@@ -78,6 +79,7 @@ export const Route = createRootRoute({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
+      { name: "theme-color", content: "#E30102" },
       { title: "Admark Digitals | Business Technology Consultancy in Mysuru" },
       {
         name: "description",
@@ -88,6 +90,8 @@ export const Route = createRootRoute({
       { name: "msvalidate.01", content: "C77814824434DACBDFBF0C5DE99AC3B9" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+      // Site-wide default share image; money pages override via ogImageTags(...).
+      ...ogImageTags(),
     ],
     links: [
       { rel: "icon", type: "image/png", href: "/favicon.png?v=2" },

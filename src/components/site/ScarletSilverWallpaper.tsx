@@ -1,5 +1,6 @@
 const assetBase = "/figma/scarlet-silver";
 
+/** Decorative hero artwork only — empty alt + role=presentation; parent is aria-hidden. */
 export function ScarletSilverWallpaper({
   className = "",
   style,
@@ -15,6 +16,7 @@ export function ScarletSilverWallpaper({
     >
       <img
         alt=""
+        role="presentation"
         src={`${assetBase}/frame.svg`}
         width={1672}
         height={941}
@@ -26,6 +28,7 @@ export function ScarletSilverWallpaper({
         <div className="absolute inset-[-2.07%_-2.24%]">
           <img
             alt=""
+            role="presentation"
             src={`${assetBase}/deep-crease.svg`}
             width={887}
             height={958}
@@ -38,6 +41,7 @@ export function ScarletSilverWallpaper({
         <div className="absolute inset-[-0.87%_-0.92%]">
           <img
             alt=""
+            role="presentation"
             src={`${assetBase}/red-fold.svg`}
             width={888}
             height={936}
@@ -50,6 +54,7 @@ export function ScarletSilverWallpaper({
         <div className="absolute inset-[-3.03%_-1.99%]">
           <img
             alt=""
+            role="presentation"
             src={`${assetBase}/silver-surface.svg`}
             width={1463}
             height={980}
@@ -62,6 +67,7 @@ export function ScarletSilverWallpaper({
         <div className="absolute inset-[-0.35%_-0.23%_-0.37%_-0.18%]">
           <img
             alt=""
+            role="presentation"
             src={`${assetBase}/highlights.svg`}
             width={1679}
             height={931}

@@ -18,9 +18,8 @@ const SIZE = {
 } as const;
 
 /**
- * Founder portrait, or initials in a compact circle until real portraits are supplied.
- * TODO(assets): add `image` to each profile in src/data/scan-profiles.ts once headshots exist.
- * White on #e11d48 is 4.7:1 and white on ink is 19:1, both AA at this size.
+ * Founder portrait, or initials in a compact circle when `image` is missing.
+ * White on #e30102 is ~4.9:1 and white on ink is 19:1, both AA at this size.
  */
 export function FounderAvatar({
   name,
@@ -51,7 +50,7 @@ export function FounderAvatar({
       aria-hidden
       className={cn(
         "font-display grid shrink-0 place-items-center rounded-full font-bold tracking-tight text-white",
-        index % 2 === 0 ? "bg-[#e11d48]" : "bg-[#0a0a0a]",
+        index % 2 === 0 ? "bg-brand-red" : "bg-[#0a0a0a]",
         box,
         className,
       )}

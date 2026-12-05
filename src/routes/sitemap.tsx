@@ -65,6 +65,11 @@ function SitemapPage() {
                 </Link>
               </li>
               <li>
+                <Link to="/work/trust-and-hope" className={LIST_LINK}>
+                  Trust &amp; Hope Radiology case study
+                </Link>
+              </li>
+              <li>
                 <Link to="/products" className={LIST_LINK}>
                   Products & Tools
                 </Link>
@@ -88,7 +93,7 @@ function SitemapPage() {
               {SITE_SERVICE_LINKS.map((item) => (
                 <li key={item.label}>
                   {item.to ? (
-                    <Link to={item.to} className={LIST_LINK}>
+                    <Link to={item.to} hash={item.hash} className={LIST_LINK}>
                       {item.label}
                     </Link>
                   ) : (

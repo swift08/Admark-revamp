@@ -32,7 +32,7 @@ export const RESEARCH_ARTICLES: readonly ResearchArticle[] = [
     accent: "before they fail.",
     metaTitle: "Transformer Health Monitoring Research | Admark Digitals",
     metaDescription:
-      "How sensor data and machine learning could flag transformer faults early, from temperature and oil signals to a single health score. An R&D concept from Admark Digitals.",
+      "How sensors and machine learning could flag transformer faults early, from temperature and oil signals to a health score. An R&D concept from Admark Digitals.",
     category: "Energy and industrial AI",
     date: "2026-12",
     summary:
@@ -76,7 +76,7 @@ export const RESEARCH_ARTICLES: readonly ResearchArticle[] = [
     accent: "show their sources.",
     metaTitle: "Source-Grounded AI for Business Documents | Admark Digitals",
     metaDescription:
-      "How AI assistants can cite their sources and say when evidence is missing, and why that matters for policies, procedures and contracts. An R&D note from Admark Digitals.",
+      "How AI assistants can cite sources and flag missing evidence, and why that matters for policies, procedures and contracts. An R&D note from Admark Digitals.",
     category: "AI and automation",
     date: "2026-12",
     summary:

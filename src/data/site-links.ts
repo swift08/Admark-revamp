@@ -6,9 +6,12 @@
 import { SERVICE_PAGES } from "./service-pages";
 
 export type ServiceLink =
-  | { label: string; slug: string; to?: undefined }
-  /** A service area with no page of its own: it points at the Services overview. */
-  | { label: string; to: "/services"; slug?: undefined };
+  | { label: string; slug: string; to?: undefined; hash?: undefined }
+  /**
+   * Owner-worded service areas with no dedicated URL. They stay overview links into
+   * `/services` (with an optional pillar hash) instead of thin duplicate pages.
+   */
+  | { label: string; to: "/services"; hash?: string; slug?: undefined };
 
 /** The owner's footer wording (Q81, Q82) for pages that have it. Other pages use their own name. */
 const SERVICE_LABEL_OVERRIDES: Record<string, string> = {
@@ -21,10 +24,13 @@ const SERVICE_LABEL_OVERRIDES: Record<string, string> = {
   consulting: "Business Technology Consulting",
 };
 
-/** Owner-worded service areas that are covered on the Services page rather than a page each. */
+/**
+ * Keep as overview links (not separate thin pages): Custom Software → Build pillar,
+ * AI & Business Automation → Automate pillar on /services.
+ */
 const SERVICE_AREAS_WITHOUT_PAGE: readonly ServiceLink[] = [
-  { label: "Custom Software Development", to: "/services" },
-  { label: "AI & Business Automation", to: "/services" },
+  { label: "Custom Software Development", to: "/services", hash: "build" },
+  { label: "AI & Business Automation", to: "/services", hash: "automate" },
 ];
 
 /** Every service page that exists, plus the two owner-worded areas, in one list. */

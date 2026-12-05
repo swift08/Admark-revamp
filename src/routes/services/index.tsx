@@ -1,14 +1,17 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { PageShell } from "@/components/site/PageShell";
 import { Button, CONTACT_HREF, Eyebrow, Heading, Section } from "@/components/system";
 import type { ServicePillarId } from "@/data/service-pages";
 import { useAutoScroll } from "@/lib/auto-scroll";
 import { CONTACT_WHATSAPP_URL } from "@/lib/contact";
+import { absoluteUrl, orgRef, webPageNode } from "@/lib/schema";
+import { OG_IMAGE, ogImageTags } from "@/lib/seo";
 import { cn } from "@/lib/utils";
 
-const TITLE = "Services | Admark Digitals";
+const TITLE = "Business Technology in Mysuru | ERP, CRM, WhatsApp | Admark";
 const DESCRIPTION =
   "Business technology, automation, and intelligent systems — websites, mobile apps, ERP, CRM, WhatsApp automation, AI, and system integrations built around your business.";
 
@@ -20,6 +23,10 @@ export const Route = createFileRoute("/services/")({
       { property: "og:title", content: TITLE },
       { property: "og:description", content: DESCRIPTION },
       { property: "og:url", content: "https://www.admarkdigitals.com/services" },
+      ...ogImageTags(
+        "Admark Digitals services: ERP, CRM, WhatsApp automation and business technology",
+        OG_IMAGE.services,
+      ),
     ],
     links: [{ rel: "canonical", href: "https://www.admarkdigitals.com/services" }],
   }),
@@ -200,12 +207,58 @@ const SERVICE_CATEGORIES: readonly PickerCategory[] = [
   },
 ];
 
+function buildServicesSchema() {
+  const services = SERVICE_CATEGORIES.flatMap((category) =>
+    category.services.map((service) => ({
+      name: service.name,
+      url: absoluteUrl(service.href),
+      description: service.description,
+    })),
+  );
+  const listId = `${absoluteUrl("/services")}#itemlist`;
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        ...webPageNode({
+          type: "CollectionPage",
+          path: "/services",
+          name: TITLE,
+          description: DESCRIPTION,
+        }),
+        mainEntity: { "@id": listId },
+      },
+      {
+        "@type": "ItemList",
+        "@id": listId,
+        name: "Admark Digitals services",
+        numberOfItems: services.length,
+        itemListElement: services.map((service, index) => ({
+          "@type": "ListItem",
+          position: index + 1,
+          item: {
+            "@type": "Service",
+            name: service.name,
+            description: service.description,
+            url: service.url,
+            provider: orgRef(),
+            areaServed: [
+              { "@type": "City", name: "Mysuru" },
+              { "@type": "Country", name: "India" },
+            ],
+          },
+        })),
+      },
+    ],
+  };
+}
+
 const SELECTED_WORK = [
   {
     client: "Trust & Hope Radiology",
     outcome: "₹2L+ monthly savings · 80% less manual work",
     summary: "Custom hospital management system replacing scattered reports.",
-    href: "/work#case-studies",
+    href: "/work/trust-and-hope",
   },
   {
     client: "Safe Wheels Group",
@@ -269,7 +322,9 @@ function ServicesIndexPage() {
   };
 
   return (
-    <PageShell>
+    <>
+      <JsonLd data={buildServicesSchema()} />
+      <PageShell>
       {/* 01. COMPACT HERO (~40svh at desktop) */}
       <Section
         id="services-hero"
@@ -557,5 +612,6 @@ function ServicesIndexPage() {
         </div>
       </Section>
     </PageShell>
+    </>
   );
 }

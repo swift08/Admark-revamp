@@ -126,7 +126,7 @@
   --color-white: #ffffff;
   --color-ink: #0a0a0a;
   --color-paper: #ffffff;
-  --color-signal: #e11d48;
+  --color-signal: var(--brand-red);
   --font-display: "Bricolage Grotesque", "Bricolage Fallback", system-ui, sans-serif;
   --font-body: "DM Sans", "DM Sans Fallback", system-ui, sans-serif;
   --font-mono: "DM Sans", "DM Sans Fallback", system-ui, sans-serif;
@@ -136,12 +136,12 @@
   /* Palette. These three numbers are the only colours used for type.
      Primary   black  #0A0A0A  titles and body on light
      Secondary white  #FFFFFF  titles and body on dark
-     Tertiary  red    #E11D48  accent, links, focus
+     Tertiary  red    #E30102  logo scarlet — accent, links, focus
      Title font  Bricolage Grotesque
      Sub font    DM Sans */
   --ink: #0a0a0a;
   --paper: #ffffff;
-  --signal: #e11d48;
+  --signal: var(--brand-red);
   --background: #0a0a0a;
   --foreground: #ffffff;
   --surface: color-mix(in srgb, #ffffff 6%, #0a0a0a);
@@ -157,12 +157,12 @@
   --secondary-foreground: #ffffff;
   --accent: color-mix(in srgb, #ffffff 10%, #0a0a0a);
   --accent-foreground: #ffffff;
-  --destructive: #e11d48;
+  --destructive: var(--brand-red);
   --destructive-foreground: #ffffff;
   --border: color-mix(in srgb, #ffffff 12%, #0a0a0a);
   --input: color-mix(in srgb, #ffffff 12%, #0a0a0a);
-  --ring: #e11d48;
-  --brand-red: #e11d48;
+  --ring: var(--brand-red);
+  /* --brand-red is defined once in design-system.css for all viewports */
   --brand-silver: color-mix(in srgb, #ffffff 72%, transparent);
   --border-dim: color-mix(in srgb, #ffffff 12%, #0a0a0a);
   --border-bright: color-mix(in srgb, #ffffff 22%, #0a0a0a);
@@ -664,7 +664,7 @@
   color: var(--paper);
 }
 .roll-card.is-red {
-  background: #e11d48;
+  background: var(--brand-red);
   color: #ffffff;
 }
 .roll-kicker {
@@ -697,7 +697,7 @@
   display: block;
   height: 100%;
   border-radius: inherit;
-  background: #e11d48;
+  background: var(--brand-red);
 }
 .roll-card.is-red .roll-trackbar span,
 .roll-card.is-dark .roll-trackbar span {
@@ -707,7 +707,7 @@
   background: color-mix(in srgb, currentColor 28%, transparent);
 }
 .roll-bar.is-hot {
-  background: #e11d48;
+  background: var(--brand-red);
 }
 .roll-card.is-red .roll-bar.is-hot {
   background: var(--paper);
@@ -728,7 +728,7 @@
   background: color-mix(in srgb, currentColor 18%, transparent);
 }
 .roll-step.is-on {
-  background: #e11d48;
+  background: var(--brand-red);
 }
 .roll-card.is-red .roll-step.is-on {
   background: var(--paper);
@@ -752,7 +752,7 @@
   opacity: 0.45;
 }
 .roll-switch.is-on {
-  background: #e11d48;
+  background: var(--brand-red);
 }
 .roll-switch.is-on::after {
   left: auto;
@@ -764,7 +764,7 @@
   background: var(--paper);
 }
 .roll-card.is-red .roll-switch.is-on::after {
-  background: #e11d48;
+  background: var(--brand-red);
 }
 @keyframes roll-left {
   from {

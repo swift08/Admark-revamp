@@ -46,17 +46,17 @@
 <stop offset="1" stop-color="#F3F3FA" stop-opacity="0"/>
 </radialGradient>
 <radialGradient id="paint2_radial_0_4" cx="0" cy="0" r="1" gradientTransform="matrix(510.84 267.3 -314.82 599.94 1214.39 193.871)" gradientUnits="userSpaceOnUse">
-<stop stop-color="#D70019"/>
-<stop offset="0.2" stop-color="#EB1434"/>
-<stop offset="0.4" stop-color="#F94E6C" stop-opacity="0.92"/>
-<stop offset="0.61" stop-color="#FF8CA5" stop-opacity="0.69"/>
-<stop offset="0.82" stop-color="#FFC8D8" stop-opacity="0.3"/>
-<stop offset="1" stop-color="#FFE7EE" stop-opacity="0"/>
+<stop stop-color="#C70000"/>
+<stop offset="0.2" stop-color="#E30102"/>
+<stop offset="0.4" stop-color="#FF4444" stop-opacity="0.92"/>
+<stop offset="0.61" stop-color="#FF8C8C" stop-opacity="0.69"/>
+<stop offset="0.82" stop-color="#FFC8C8" stop-opacity="0.3"/>
+<stop offset="1" stop-color="#FFE7E7" stop-opacity="0"/>
 </radialGradient>
 <radialGradient id="paint3_radial_0_4" cx="0" cy="0" r="1" gradientTransform="matrix(207.4 268.6 -115.6 88.4 1287.52 275.521)" gradientUnits="userSpaceOnUse">
-<stop stop-color="#9F0013" stop-opacity="0.85"/>
-<stop offset="0.5" stop-color="#B80020" stop-opacity="0.4"/>
-<stop offset="1" stop-color="#C70023" stop-opacity="0"/>
+<stop stop-color="#9F0000" stop-opacity="0.85"/>
+<stop offset="0.5" stop-color="#E30102" stop-opacity="0.4"/>
+<stop offset="1" stop-color="#E30102" stop-opacity="0"/>
 </radialGradient>
 </defs>
 </svg>

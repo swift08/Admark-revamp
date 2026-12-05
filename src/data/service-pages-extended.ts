@@ -20,7 +20,7 @@ export const EXTENDED_SERVICE_PAGES: readonly ServicePageItem[] = [
     shortLine: "Map your workflows, identify bottlenecks, and turn repetitive manual handoffs into governed automation.",
     promise:
       "We analyse your business first, identify operational inefficiencies and recommend the right processes, systems and technology to improve how your business works.",
-    metaTitle: "Business Process Automation & Consulting India | Admark",
+    metaTitle: "Business Process Automation and Consulting India | Admark",
     metaDescription:
       "Business technology consulting, digital transformation and process automation from Mysuru for businesses across India. Free initial consultation.",
     whatItIs: [
@@ -249,6 +249,10 @@ export const EXTENDED_SERVICE_PAGES: readonly ServicePageItem[] = [
     pillar: "automate",
     category: "Automate",
     name: "Voice AI",
+    h1: {
+      text: "Voice AI for Business Calls and Lead Qualification",
+      accent: "Voice AI",
+    },
     shortLine: "Always-on inbound and outbound voice operations with intelligent human handoff.",
     promise: "Answer enquiries, book appointments and qualify leads with Voice AI agents that connect to your business systems.",
     metaTitle: "Voice AI for Business Calls | Admark Digitals",
@@ -339,44 +343,229 @@ export const EXTENDED_SERVICE_PAGES: readonly ServicePageItem[] = [
     pillar: "operate",
     category: "Operate",
     name: "Fleet Management",
+    h1: {
+      text: "Fleet Management Software for Indian Fleets",
+      accent: "Fleet Management Software",
+    },
     shortLine: "Connect vehicles, drivers, GPS, and QR telemetry into one live operations view.",
-    promise: "Track live locations, geofences, fuel, trips, driver profiles, and predictive maintenance in one platform.",
-    metaTitle: "Fleet Management & Logistics Software India | Admark",
+    promise:
+      "Track vehicles, drivers and trips in one live view, set up around how your fleet operates — the same capability we productised in REXU.",
+    metaTitle: "Fleet Management and Logistics Software India | Admark",
     metaDescription:
       "Custom fleet management, vehicle tracking dashboards, GPS telemetry, QR driver profiles and logistics automation built in Mysuru for fleets across India.",
     whatItIs: [
-      "Running a fleet on paper trip sheets and scattered GPS apps hides fuel leaks, unscheduled stops, and overdue maintenance. Our Fleet Management platform connects Vehicle + Driver + GPS + QR telemetry into one live command view.",
-      "From QR-based vehicle and driver profiles (as built in REXU) to geofencing, fuel analytics, and predictive maintenance reminders, management sees every vehicle in real time.",
+      "Running a fleet on paper trip sheets and scattered GPS apps hides fuel leaks, unscheduled stops and overdue maintenance. We connect Vehicle + Driver + GPS + QR telemetry into one live command view.",
+      "REXU, our fleet management SaaS (beta at rexu.in), is the clearest proof of this work: vehicle tracking, driver management, operational oversight and QR-based vehicle and driver profiles for logistics companies, cab operators and fleet owners.",
+      "Custom fleet projects for clients use the same building blocks — live maps, trip logs, fuel checks, geofences and maintenance alerts — scoped to your branches and workflows rather than a one-size product.",
     ],
+    problems: {
+      title: "Problems fleets bring to us.",
+      accent: "bring to us.",
+      items: [
+        "We run trips on paper sheets and cannot see unscheduled stops.",
+        "Fuel costs don't match the kilometres driven.",
+        "Maintenance is overdue, and we only find out after a breakdown.",
+        "Our GPS data is spread across several apps.",
+        "Drivers and vehicles do not have a single digital profile our team can trust.",
+      ],
+    },
     whoNeedsIt: [
-      { title: "Logistics & Transport", line: "Live trip logs, branch reconciliation, fuel checks, and geofences." },
-      { title: "Passenger & Fleet Operators", line: "Driver profiles, QR driver access, route compliance, and alerts." },
-      { title: "Distribution Fleets", line: "Vehicle utilization, delivery routes, and preventive servicing." },
-      { title: "Equipment & Rental Fleets", line: "Asset tracking, usage logs, and scheduled maintenance reminders." },
+      {
+        title: "Logistics & Transport",
+        line: "Live trip logs, branch reconciliation, fuel checks and geofences.",
+      },
+      {
+        title: "Passenger & Fleet Operators",
+        line: "Driver profiles, QR driver access, route compliance and alerts.",
+      },
+      {
+        title: "Distribution Fleets",
+        line: "Vehicle utilisation, delivery routes and preventive servicing.",
+      },
+      {
+        title: "Equipment & Rental Fleets",
+        line: "Asset tracking, usage logs and scheduled maintenance reminders.",
+      },
     ],
+    decisionMakers: "Fleet owners, operations heads, branch managers and logistics supervisors.",
     howItWorks: [
-      { title: "Profile Vehicles & Drivers", line: "Set up digital QR vehicle cards, driver logs, and compliance docs." },
-      { title: "Connect GPS & Telemetry", line: "Stream live locations, geofences, and trip events into one map." },
-      { title: "Track Fuel & Trips", line: "Monitor trip sheets, mileage anomalies, and branch expenses." },
-      { title: "Automate Maintenance", line: "Trigger service alerts before breakdowns take vehicles off the road." },
+      {
+        title: "Profile vehicles and drivers",
+        line: "Set up QR vehicle and driver profiles (as in REXU) plus compliance docs.",
+      },
+      {
+        title: "Connect GPS and telemetry",
+        line: "Stream live locations, geofences and trip events — with mobile check-ins if needed.",
+      },
+      {
+        title: "Track fuel and trips",
+        line: "Replace paper trip sheets with digital fuel, mileage and branch expense logs.",
+      },
+      {
+        title: "Set maintenance rules",
+        line: "Trigger service alerts before breakdowns take vehicles offline.",
+      },
+      {
+        title: "Go live and train",
+        line: "Handover and training for branch and operations teams.",
+      },
+    ],
+    processHeading: {
+      text: "From fleet audit to live ops, in five steps.",
+      accent: "five steps.",
+    },
+    scope: {
+      intro:
+        "Fleet work is scoped around how you run vehicles today. Depending on the project, an implementation can include:",
+      included: [
+        {
+          title: "Profiles and access",
+          items: [
+            "Vehicle and driver profiles, including QR-based profiles.",
+            "Compliance documents and role-based access for branches.",
+          ],
+        },
+        {
+          title: "Live operations",
+          items: [
+            "Live locations, geofences and trip events on one map.",
+            "Trip logs, fuel and mileage tracking, and branch expenses.",
+            "Maintenance reminders and alerts.",
+          ],
+        },
+        {
+          title: "Delivery",
+          items: [
+            "A management dashboard.",
+            "Training and handover for operations teams.",
+          ],
+        },
+      ],
+      excluded: [
+        "GPS hardware, SIM and data plans.",
+        "Installation of devices in vehicles.",
+        "Subscriptions to third-party fleet platforms.",
+        "Features outside the agreed scope.",
+      ],
+      excludedNote:
+        "Hardware and carrier costs stay with the fleet. We design around the GPS and mobile stack you already use where possible.",
+    },
+    modules: {
+      intro:
+        "Capabilities we can include in a fleet project. REXU already ships several of these in product form for fleets that prefer SaaS.",
+      items: [
+        { name: "QR vehicle and driver profiles", availability: "Available · also in REXU" },
+        { name: "Live GPS map and geofences", availability: "Available · also in REXU" },
+        { name: "Trip and fuel logging", availability: "Available" },
+        { name: "Branch expense reconciliation", availability: "Available" },
+        { name: "Maintenance reminders", availability: "Available" },
+        { name: "Driver compliance documents", availability: "Available" },
+      ],
+      note: "REXU is Admark's fleet SaaS product (beta). Custom fleet projects reuse the same patterns when a client needs workflows beyond the product.",
+    },
+    technology: {
+      tools: [
+        "Web dashboards for operations and branch managers",
+        "Mobile-friendly check-ins for drivers where needed",
+        "QR profile generation for vehicles and drivers",
+      ],
+      toolsNote: "Stack choices follow the project. REXU demonstrates the productised version of this stack.",
+      integrations: [
+        "GPS device feeds and APIs",
+        "Mobile check-ins",
+        "QR-based vehicle and driver profiles",
+      ],
+      integrationsNote: "Each GPS vendor and API is assessed individually before it is promised in scope.",
+    },
+    support: {
+      title: "Support after launch.",
+      accent: "after launch.",
+      options: [
+        {
+          title: "Project handover support",
+          body: "Training and bug fixes for the agreed period after go-live.",
+        },
+        {
+          title: "Ongoing maintenance",
+          body: "A separate arrangement for monitoring, alerts and feature updates.",
+        },
+      ],
+      note: "REXU product support follows the product plan. Custom fleet projects follow the project agreement.",
+    },
+    ctaSupport:
+      "Tell us how many vehicles you run, what GPS you use today, and whether you want REXU SaaS or a custom fleet build.",
+    related: [
+      { name: "Field Operations (FieldOps)", slug: "fieldops" },
+      { name: "Business Intelligence (BI)", slug: "business-intelligence" },
+      { name: "System Integration Layer", slug: "system-integration" },
+      { name: "Mobile App Development", slug: "mobile-apps" },
     ],
     builtFor: [
-      { name: "REXU", logoSrc: "/clients/rexu.webp", logoW: 389, logoH: 80, caseHref: "/work", note: "QR vehicle and driver profiles" },
-      { name: "Safe Wheels Group", logoSrc: "/clients/safe-wheels.webp", logoW: 125, logoH: 80, caseHref: "/#case-studies", note: "Paperless fleet ops" },
-      { name: "Reliable Logistics Solutions", logoSrc: "/clients/reliable.webp", logoW: 262, logoH: 80, caseHref: "/work" },
+      {
+        name: "REXU",
+        logoSrc: "/clients/rexu.webp",
+        logoW: 389,
+        logoH: 80,
+        caseHref: "/products#rexu",
+        note: "Admark fleet SaaS · QR vehicle and driver profiles · beta at rexu.in",
+      },
+      {
+        name: "Safe Wheels Group",
+        logoSrc: "/clients/safe-wheels.webp",
+        logoW: 125,
+        logoH: 80,
+        caseHref: "/#case-studies",
+        note: "Paperless fleet and branch operations",
+      },
+      {
+        name: "Reliable Logistics Solutions",
+        logoSrc: "/clients/reliable.webp",
+        logoW: 262,
+        logoH: 80,
+        caseHref: "/work",
+        note: "Logistics operations",
+      },
     ],
-    results: [],
+    resultsTitle: {
+      text: "Proof you can open today.",
+      accent: "open today.",
+    },
+    results: [
+      {
+        number: "REXU",
+        label: "Fleet SaaS in beta with QR vehicle and driver profiles",
+        client: "rexu.in",
+      },
+      {
+        number: "QR",
+        label: "Vehicle and driver profiles scanned in the field",
+        client: "REXU",
+      },
+      {
+        number: "Live",
+        label: "GPS, trips and ops oversight in one product surface",
+        client: "REXU",
+      },
+    ],
     testimonials: [],
-    // TODO(fleet screens): add real fleet dashboard screenshots when available.
+    // TODO(fleet screens): add approved REXU / fleet dashboard screenshots when available.
     screens: [],
     faqs: [
+      {
+        q: "How is this different from REXU?",
+        a: "REXU is Admark's fleet management SaaS product (currently in beta at rexu.in) for logistics companies, cab operators and fleet owners. This service page covers custom fleet projects when you need workflows beyond the product — and it is also how we describe the capability REXU proves.",
+      },
       {
         q: "Can this work with our existing GPS hardware or trackers?",
         a: "Yes. We integrate with standard GPS device feeds and APIs alongside mobile and QR check-ins.",
       },
       {
         q: "Does it replace paper trip sheets and manual fuel registers?",
-        a: "Yes. Drivers and branch supervisors log trips, fuel, and expenses digitally with instant reconciliation for management.",
+        a: "Yes. Drivers and branch supervisors log trips, fuel and expenses digitally, with reconciliation for management.",
+      },
+      {
+        q: "Is GPS hardware included?",
+        a: "No. GPS hardware, SIM and data plans, and device installation stay with the fleet unless a separate hardware arrangement is agreed.",
       },
     ],
   },
@@ -391,7 +580,7 @@ export const EXTENDED_SERVICE_PAGES: readonly ServicePageItem[] = [
     name: "Business Intelligence (BI)",
     shortLine: "From fragmented reports to one trusted executive command centre.",
     promise: "Unify CRM, ERP, website, marketing, WhatsApp, finance, accounting, and operations into live leadership dashboards.",
-    metaTitle: "Business Intelligence & Executive Dashboards | Admark Digitals",
+    metaTitle: "Business Intelligence and Executive Dashboards | Admark Digitals",
     metaDescription:
       "Executive command centre dashboards unifying CRM, ERP, marketing, WhatsApp, finance, and operations for real-time revenue, margin, and KPI tracking.",
     whatItIs: [
@@ -473,7 +662,7 @@ export const EXTENDED_SERVICE_PAGES: readonly ServicePageItem[] = [
     name: "AI Quality Inspection",
     shortLine: "Computer vision at the point of production for defect detection and verification.",
     promise: "Automated visual defect detection, assembly verification, packaging checks, and pass/fail quality logs.",
-    metaTitle: "AI Quality Inspection & Production Vision | Admark Digitals",
+    metaTitle: "AI Quality Inspection and Production Vision | Admark Digitals",
     metaDescription:
       "Production-line computer vision for visual defect detection, product classification, assembly verification, packaging inspection, and edge inference.",
     whatItIs: [
@@ -598,26 +787,141 @@ export const EXTENDED_SERVICE_PAGES: readonly ServicePageItem[] = [
     pillar: "connect",
     category: "Connect",
     name: "System Integration Layer",
+    h1: {
+      text: "API and System Integration for Growing Businesses",
+      accent: "System Integration",
+    },
     shortLine: "Make disconnected systems work together as one connected business.",
-    promise: "Connect Meta, Website, WhatsApp, CRM, ERP, Payments, Accounting, AI, IoT, GPS, and external APIs cleanly.",
-    metaTitle: "System Integration & API Layer | Admark Digitals",
+    promise:
+      "Connect your website, WhatsApp, CRM, ERP, payments, accounting and other tools so data moves without re-entry.",
+    metaTitle: "System Integration and API Layer | Admark Digitals",
     metaDescription:
       "Connect CRM, ERP, WhatsApp, websites, payments, accounting, AI, IoT and GPS into one reliable integration layer for businesses across India.",
     whatItIs: [
-      "Value comes from how systems work together. Most growing businesses already use multiple tools — a website, Meta ads, WhatsApp, CRM, accounting software, payment gateways, or GPS trackers — that don't talk to each other.",
-      "We engineer a reliable Admark Integration Layer that connects your channels, core business systems, external APIs, and intelligence layers with proper retries, logging, and data hygiene.",
+      "Value comes from how systems work together. Most growing businesses already use multiple tools — a website, Meta ads, WhatsApp, CRM, accounting software, payment gateways or GPS trackers — that do not talk to each other.",
+      "We engineer a reliable Admark Integration Layer that connects your channels, core business systems, external APIs and intelligence layers with retries, logging and data hygiene.",
+      "Typical patterns we wire include WhatsApp leads into CRM, website forms into sales pipelines, payment statuses into billing, and GPS or IoT feeds into operations dashboards — each assessed against real APIs before it is promised.",
     ],
+    problems: {
+      title: "Problems businesses bring to us.",
+      accent: "bring to us.",
+      items: [
+        "We type the same information into three systems.",
+        "Leads and orders get lost between tools.",
+        "Payment status in one system doesn't match another.",
+        "We don't have one view of our data.",
+        "Every new tool means another spreadsheet export at month-end.",
+      ],
+    },
     whoNeedsIt: [
-      { title: "Teams Copying Data Manually", line: "Eliminating re-entry between website forms, CRM, ERP, and accounting." },
-      { title: "E-commerce & Payments", line: "Syncing online orders, Razorpay/payment statuses, and GST invoices." },
-      { title: "Multi-tool Operations", line: "Connecting WhatsApp, Meta ads, GPS, IoT sensors, and third-party APIs." },
-      { title: "Scaling Businesses", line: "Building a clean API backbone before adding AI or BI dashboards." },
+      {
+        title: "Teams Copying Data Manually",
+        line: "Eliminating re-entry between website forms, CRM, ERP and accounting.",
+      },
+      {
+        title: "E-commerce & Payments",
+        line: "Syncing online orders, payment statuses and invoices across systems.",
+      },
+      {
+        title: "Multi-tool Operations",
+        line: "Connecting WhatsApp, Meta ads, GPS, IoT sensors and third-party APIs.",
+      },
+      {
+        title: "Scaling Businesses",
+        line: "Building a clean API backbone before adding AI or BI dashboards.",
+      },
     ],
+    decisionMakers: "Founders, operations heads, IT leads and finance managers who own the system stack.",
     howItWorks: [
-      { title: "Audit Systems & Data", line: "Map every tool, API, webhook, and data flow across your stack." },
-      { title: "Design Integration Layer", line: "Define clean schemas, sync rules, error handling, and security." },
-      { title: "Build & Test Connectors", line: "Implement reliable two-way syncs between your platforms and APIs." },
-      { title: "Monitor & Maintain", line: "Log sync health and alert automatically if an external API changes." },
+      {
+        title: "Audit systems and data",
+        line: "Map tools, APIs, webhooks and where CSV bridges are still required.",
+      },
+      {
+        title: "Design the integration layer",
+        line: "Define schemas, retry rules, security and sync contracts.",
+      },
+      {
+        title: "Build and test connectors",
+        line: "Implement two-way syncs and test real payloads before go-live.",
+      },
+      {
+        title: "Monitor and maintain",
+        line: "Log sync health and alert when an external API changes.",
+      },
+    ],
+    processHeading: {
+      text: "From systems audit to monitored syncs.",
+      accent: "monitored syncs.",
+    },
+    scope: {
+      intro:
+        "Integration work is scoped after we see your stack. Depending on the audit, a project can include:",
+      included: [
+        {
+          title: "Discovery and design",
+          items: [
+            "An audit of your systems, APIs, webhooks and data flows.",
+            "Integration design: data structures, sync rules, error handling and security.",
+          ],
+        },
+        {
+          title: "Build and operations",
+          items: [
+            "Two-way connectors between your platforms and APIs.",
+            "Retries, logging, alerts and monitoring.",
+            "Documentation and handover.",
+          ],
+        },
+      ],
+      excluded: [
+        "Systems with no API or export, unless a bridge is agreed.",
+        "Changes made by third-party providers to their APIs — we alert you, but cannot prevent them.",
+        "Third-party subscriptions and API fees.",
+        "Data clean-up of the source records, unless agreed.",
+      ],
+      excludedNote:
+        "Timeline and team size are set after the systems audit. Each connection is confirmed before development.",
+    },
+    technology: {
+      tools: [
+        "REST and webhook connectors",
+        "Queued retries and sync logging",
+        "Scheduled bridges for CSV or export-only tools where needed",
+      ],
+      toolsNote: "The exact stack follows the systems we connect. We do not invent connectors for tools we cannot access.",
+      integrations: [
+        "Meta and website lead sources",
+        "WhatsApp Business workflows",
+        "CRM and ERP systems",
+        "Payment gateways and accounting software",
+        "AI services, IoT devices, GPS and other external APIs",
+      ],
+      integrationsNote:
+        "Each connection is assessed individually. An integration is not listed as verified until it has been implemented and tested for that client.",
+    },
+    support: {
+      title: "Support after launch.",
+      accent: "after launch.",
+      options: [
+        {
+          title: "Go-live monitoring",
+          body: "Watch sync health during the agreed launch window and fix connector issues that appear under real traffic.",
+        },
+        {
+          title: "Ongoing maintenance",
+          body: "A separate arrangement for API changes, new connectors and alert response.",
+        },
+      ],
+      note: "Third-party API fees and provider outages remain outside Admark's control.",
+    },
+    ctaSupport:
+      "Share the tools you use today — website, WhatsApp, CRM, ERP, payments, GPS — and we will map what can connect cleanly.",
+    related: [
+      { name: "ERP Development", slug: "erp" },
+      { name: "CRM Development", slug: "crm" },
+      { name: "WhatsApp Business Automation", slug: "whatsapp-automation" },
+      { name: "Business Intelligence (BI)", slug: "business-intelligence" },
     ],
     builtFor: [],
     results: [],
@@ -626,11 +930,23 @@ export const EXTENDED_SERVICE_PAGES: readonly ServicePageItem[] = [
     faqs: [
       {
         q: "Can you integrate legacy software or tools that only export CSV/Excel?",
-        a: "Yes. Where APIs exist we use direct webhooks/REST integrations; for legacy tools we build automated bridges and scheduled syncs.",
+        a: "Yes. Where APIs exist we use direct webhooks or REST integrations; for legacy tools we build automated bridges and scheduled syncs when a bridge is agreed.",
       },
       {
         q: "What happens if one connected service goes down temporarily?",
-        a: "We build queued retries, idempotency checks, and failure alerts so no order, lead, or payment record gets lost.",
+        a: "We build queued retries, idempotency checks and failure alerts so no order, lead or payment record gets silently dropped.",
+      },
+      {
+        q: "Can you connect WhatsApp leads into our CRM?",
+        a: "Yes, when both sides expose a usable API or webhook path. WhatsApp → CRM is one of the patterns we design most often.",
+      },
+      {
+        q: "Do you sync billing with payment gateways?",
+        a: "Payment status sync into billing or ERP is common when the gateway and accounting or ERP APIs allow it. Each gateway is assessed in discovery.",
+      },
+      {
+        q: "Is the '11+ API integrations' claim on this page?",
+        a: "No. We do not publish an integrations count until it is verified. We describe patterns and scope each connection per client.",
       },
     ],
   },

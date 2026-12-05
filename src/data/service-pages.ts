@@ -251,8 +251,20 @@ export type ServicePageItem = {
    * Never imply a ready-made product or a live deployment in the page copy when this is set.
    */
   buildStatus?: { label: string; note: string };
-  /** Pages this one links to, instead of the automatic list. Only pages that exist. */
-  related?: readonly { name: string; slug: string }[];
+  /**
+   * When false, the route emits robots noindex and should stay out of sitemap.xml.
+   * Default is indexable — every public service URL is meant to be crawled.
+   */
+  indexable?: boolean;
+  /**
+   * Pages this one links to, instead of the automatic list.
+   * Use `slug` for a real service page, or `to: "/services"` for overview-only areas
+   * (Custom Software Development, AI & Business Automation) that have no page of their own.
+   */
+  related?: readonly (
+    | { name: string; slug: string; to?: undefined }
+    | { name: string; to: "/services"; slug?: undefined }
+  )[];
 };
 
 const CORE_SERVICE_PAGES: readonly ServicePageItem[] = [
@@ -261,10 +273,14 @@ const CORE_SERVICE_PAGES: readonly ServicePageItem[] = [
     pillar: "operate",
     category: "Operate",
     name: "ERP",
+    h1: {
+      text: "Custom ERP Software for Growing Businesses",
+      accent: "Custom ERP Software",
+    },
     shortLine: "One system for stock, billing and the work your team does every day.",
     promise:
       "Connect your business operations through a custom ERP system designed around the way your business actually works.",
-    metaTitle: "Custom ERP Software Mysuru & India | Admark Digitals",
+    metaTitle: "Custom ERP Software Mysuru and India | Admark Digitals",
     metaDescription:
       "Custom ERP software for inventory, sales, purchasing, billing, production and dispatch, built in Mysuru for growing businesses across India.",
     whatItIs: [
@@ -310,64 +326,31 @@ const CORE_SERVICE_PAGES: readonly ServicePageItem[] = [
     howItWorks: [
       {
         title: "Initial consultation",
-        line: "Understand the business and its operational challenges.",
-        points: [
-          "Understand the business, objectives and current operational challenges.",
-          "Identify whether an ERP is the appropriate solution.",
-        ],
-        responsible: "Admark consulting team and client stakeholders.",
+        line: "Confirm whether a custom ERP is the right answer for the business.",
       },
       {
         title: "Business analysis and discovery",
-        line: "Study how the work really gets done today.",
-        points: [
-          "Study existing workflows, departments, processes and systems.",
-          "Identify operational bottlenecks and requirements.",
-        ],
-        responsible: "Admark and relevant client department representatives.",
+        line: "Map departments, inventory, orders, approvals and reporting bottlenecks.",
       },
       {
         title: "Solution planning and proposal",
-        line: "Agree the modules, scope and plan in writing.",
-        points: [
-          "Define modules, features, integrations, deliverables and project scope.",
-          "Prepare the technical approach, quotation and implementation plan.",
-        ],
-        responsible: "Admark.",
+        line: "Agree ERP modules, integrations, quotation and implementation plan in writing.",
       },
       {
         title: "Design and development",
-        line: "Build the system around the approved workflows.",
-        points: [
-          "Design the system around approved workflows.",
-          "Develop modules, dashboards, permissions and integrations.",
-        ],
-        responsible: "Admark engineering team.",
+        line: "Build modules, dashboards, permissions and workflows around how the team works.",
       },
       {
         title: "Testing and client review",
-        line: "Check that it works the way your team works.",
-        points: [
-          "Test workflows and validate system functionality.",
-          "Review the implementation with the client's designated users.",
-          "Resolve identified issues before deployment.",
-        ],
-        responsible: "Admark and client representatives.",
+        line: "Validate real workflows with designated users before go-live.",
       },
       {
         title: "Deployment and handover",
-        line: "Go live, with access, training and documentation.",
-        points: [
-          "Deploy the approved system to the agreed cloud or on-premise environment.",
-          "Configure access and provide agreed training and documentation.",
-        ],
-        responsible: "Admark.",
+        line: "Deploy to the agreed cloud or on-premise setup, with training and documentation.",
       },
       {
         title: "Post-launch support",
-        line: "Support as agreed in the project.",
-        points: ["Provide the agreed support and maintenance arrangement."],
-        responsible: "Admark support and engineering team.",
+        line: "Support and maintenance under the agreed arrangement.",
       },
     ],
     processHeading: {
@@ -498,7 +481,7 @@ const CORE_SERVICE_PAGES: readonly ServicePageItem[] = [
       "Tell us how your business operates, what challenges you're facing and what you want to improve. We'll help you explore whether a custom ERP system is the right solution.",
     related: [
       { name: "Business Technology Consulting", slug: "consulting" },
-      { name: "Custom Software Development", slug: "digital-solutions" },
+      { name: "Custom Software Development", to: "/services" },
       { name: "CRM Development", slug: "crm" },
       { name: "Inventory Management Software", slug: "ai-inventory" },
       { name: "API and System Integrations", slug: "system-integration" },
@@ -530,7 +513,7 @@ const CORE_SERVICE_PAGES: readonly ServicePageItem[] = [
     promise:
       "Organise your leads, manage customer relationships and bring your sales process into one connected system.",
     h1: { text: "Custom CRM Systems That Keep Your Business Connected.", accent: "Connected." },
-    metaTitle: "Custom CRM Software Development Mysuru & India | Admark",
+    metaTitle: "Custom CRM Software Development Mysuru and India | Admark",
     metaDescription:
       "Custom CRM software for leads, sales pipelines, real estate, hospitality and WhatsApp follow-ups. Built in Mysuru for growing businesses across India.",
     whatItIs: [
@@ -580,49 +563,31 @@ const CORE_SERVICE_PAGES: readonly ServicePageItem[] = [
     howItWorks: [
       {
         title: "Initial consultation",
-        line: "Understand how the business receives, manages and converts enquiries.",
-        points: ["Identify the current sales and customer-management challenges."],
-        responsible: "Admark consulting team and client stakeholders.",
+        line: "Understand how enquiries arrive and where follow-ups break today.",
       },
       {
         title: "Business analysis and discovery",
-        line: "Map lead sources, sales stages, customer journeys and follow-up processes.",
-        points: ["Identify user roles, reporting requirements and integrations."],
-        responsible: "Admark and relevant client representatives.",
+        line: "Map lead sources, sales stages, ownership rules and reporting needs.",
       },
       {
         title: "Solution planning and proposal",
-        line: "Define CRM modules, workflows, features and integrations.",
-        points: ["Prepare the technical approach, quotation and implementation plan."],
-        responsible: "Admark.",
+        line: "Define CRM modules, pipelines, integrations, quotation and plan.",
       },
       {
         title: "Design and development",
-        line: "Design the CRM around the approved business workflows.",
-        points: [
-          "Develop lead management, customer records, sales pipelines, dashboards and integrations.",
-        ],
-        responsible: "Admark engineering team.",
+        line: "Build lead management, customer records, pipelines and dashboards.",
       },
       {
         title: "Testing and client review",
-        line: "Test lead flows, permissions, reports and integrations.",
-        points: [
-          "Review the system with the client's team.",
-          "Resolve identified issues before deployment.",
-        ],
-        responsible: "Admark and client representatives.",
+        line: "Test lead flows, permissions, reports and integrations with your team.",
       },
       {
         title: "Deployment and handover",
-        line: "Deploy the CRM to the agreed hosting environment.",
-        points: ["Configure users and permissions.", "Provide agreed training and documentation."],
-        responsible: "Admark.",
+        line: "Go live with users configured, plus training and documentation.",
       },
       {
         title: "Post-launch support",
-        line: "Provide support and maintenance according to the agreed arrangement.",
-        responsible: "Admark support and engineering team.",
+        line: "Support and maintenance under the agreed arrangement.",
       },
     ],
     scope: {
@@ -741,7 +706,7 @@ const CORE_SERVICE_PAGES: readonly ServicePageItem[] = [
       "Tell us how you currently manage enquiries, customers and sales follow-ups. We'll help you understand how a custom CRM can improve your business process.",
     related: [
       { name: "Business Technology Consulting", slug: "consulting" },
-      { name: "Custom Software Development", slug: "digital-solutions" },
+      { name: "Custom Software Development", to: "/services" },
       { name: "ERP Development", slug: "erp" },
       { name: "WhatsApp Automation", slug: "whatsapp-automation" },
       { name: "API and System Integrations", slug: "system-integration" },
@@ -789,7 +754,7 @@ const CORE_SERVICE_PAGES: readonly ServicePageItem[] = [
     promise:
       "Simplify billing, track business finances and connect your financial workflows through software built around your operations.",
     h1: { text: "Billing Software Built Around Your Business.", accent: "Your Business." },
-    metaTitle: "Custom Billing Software Mysuru & India | Admark Digitals",
+    metaTitle: "Custom Billing Software Mysuru and India | Admark Digitals",
     metaDescription:
       "Custom billing, invoicing and accounting software for GST, payments, expenses and property or business workflows. Built in Mysuru for teams in India.",
     whatItIs: [
@@ -839,53 +804,31 @@ const CORE_SERVICE_PAGES: readonly ServicePageItem[] = [
     howItWorks: [
       {
         title: "Initial consultation",
-        line: "Understand the client's billing, accounting and financial workflows.",
-        points: ["Identify existing systems and operational challenges."],
-        responsible: "Admark consulting team and client stakeholders.",
+        line: "Review current billing, books and where finance work still lives in spreadsheets.",
       },
       {
         title: "Business analysis and discovery",
-        line: "Map invoicing, payments, expenses, purchases, inventory and reporting requirements.",
-        points: [
-          "Understand tax requirements and existing accounting processes.",
-          "Identify integrations and data migration needs.",
-        ],
-        responsible: "Admark and client finance and operations representatives.",
+        line: "Map invoicing, payments, expenses, tax needs and migration constraints.",
       },
       {
         title: "Solution planning and proposal",
-        line: "Define modules, workflows, reports, integrations and project scope.",
-        points: ["Prepare the technical approach, quotation and implementation plan."],
-        responsible: "Admark.",
+        line: "Define billing modules, reports, integrations, quotation and plan.",
       },
       {
         title: "Design and development",
-        line: "Design the system around approved financial workflows.",
-        points: [
-          "Develop billing, payment tracking, expense, purchase, inventory and reporting modules as scoped.",
-          "Implement agreed integrations.",
-        ],
-        responsible: "Admark engineering team.",
+        line: "Build invoicing, payments, expenses and reporting around approved finance workflows.",
       },
       {
         title: "Testing and client review",
-        line: "Validate calculations, invoice formats, workflows, permissions and reports.",
-        points: [
-          "Test agreed integrations and compliance-related functionality.",
-          "Review the system with the client's finance and operations teams.",
-        ],
-        responsible: "Admark and client representatives.",
+        line: "Validate calculations, invoice formats, permissions and reports with finance users.",
       },
       {
         title: "Deployment and handover",
-        line: "Deploy to the agreed cloud or on-premise environment.",
-        points: ["Configure users and permissions.", "Provide agreed training and documentation."],
-        responsible: "Admark.",
+        line: "Go live with users configured, plus training and documentation.",
       },
       {
         title: "Post-launch support",
-        line: "Provide project-based support or ongoing maintenance according to the agreed arrangement.",
-        responsible: "Admark support and engineering team.",
+        line: "Support and maintenance under the agreed arrangement.",
       },
     ],
     scope: {
@@ -983,7 +926,7 @@ const CORE_SERVICE_PAGES: readonly ServicePageItem[] = [
     related: [
       { name: "ERP Development", slug: "erp" },
       { name: "CRM Development", slug: "crm" },
-      { name: "Custom Software Development", slug: "digital-solutions" },
+      { name: "Custom Software Development", to: "/services" },
       { name: "Inventory Management Software", slug: "ai-inventory" },
       { name: "API and System Integrations", slug: "system-integration" },
       { name: "Business Technology Consulting", slug: "consulting" },
@@ -1010,16 +953,32 @@ const CORE_SERVICE_PAGES: readonly ServicePageItem[] = [
     pillar: "build",
     category: "Build",
     name: "Websites & Digital Platforms",
+    h1: {
+      text: "Website Development Company in Mysuru",
+      accent: "Website Development Company",
+    },
     shortLine: "Modern, fast and conversion-focused websites for growing businesses.",
     promise:
-      "Fast, conversion-focused websites engineered to turn ad clicks and searches into real enquiries.",
+      "Build fast, conversion-focused websites that turn ad clicks and searches into real enquiries.",
     metaTitle: "Website Development Company in Mysuru | Admark Digitals",
     metaDescription:
       "Fast, SEO-ready business websites and custom web platforms built in Mysuru for founders, MSMEs and growing companies across Karnataka and India.",
     whatItIs: [
       "We design and engineer custom business websites from scratch — focused on speed, mobile readability, search visibility, and clear paths to enquiry.",
-      "No bloated page builders or slow templates: clean code that loads fast on Indian mobile networks and converts paid and organic traffic.",
+      "No bloated page builders or slow templates: clean code that loads fast on Indian mobile networks and converts paid and organic traffic into WhatsApp messages and form leads.",
+      "We also build landing pages, e-commerce fronts and web portals when the business needs more than a brochure site. The stack is chosen per project; content is structured so text and pages stay easy to update.",
     ],
+    problems: {
+      title: "Problems businesses bring to us.",
+      accent: "bring to us.",
+      items: [
+        "Our website doesn't bring us enquiries.",
+        "Our site is slow on mobile, and the traffic from our ads doesn't convert.",
+        "We don't show up in search.",
+        "We can't update our own pages without a developer.",
+        "Our current site looks outdated next to competitors who win the same RFQs.",
+      ],
+    },
     whoNeedsIt: [
       {
         title: "Founders & Startups",
@@ -1038,23 +997,106 @@ const CORE_SERVICE_PAGES: readonly ServicePageItem[] = [
         line: "Clear capability pages that rank in search and win RFQs.",
       },
     ],
+    decisionMakers: "Founders, business owners and marketing leads.",
     howItWorks: [
       {
-        title: "Structure & messaging",
-        line: "Define what visitors need to see and the exact enquiry path.",
+        title: "Structure and messaging",
+        line: "Map buyer questions and agree the primary CTA: WhatsApp, form, call or booking.",
       },
       {
-        title: "Design & prototype",
-        line: "Build a crisp visual direction tailored to your brand.",
+        title: "Design and prototype",
+        line: "Brand-led desktop and mobile layouts, reviewed before engineering.",
       },
       {
-        title: "Engineer for speed & SEO",
-        line: "Clean semantic HTML, metadata, schema, and mobile polish.",
+        title: "Engineer for speed and SEO",
+        line: "Fast mobile loads with metadata, structured data, sitemap and analytics wiring.",
       },
       {
-        title: "Launch & measure",
-        line: "Connect analytics, UTM tracking, and WhatsApp/form lead capture.",
+        title: "Launch and measure",
+        line: "Connect UTM tracking and lead capture, then hand over with update guidance.",
       },
+    ],
+    processHeading: {
+      text: "From brief to launch, in four steps.",
+      accent: "four steps.",
+    },
+    scope: {
+      intro:
+        "Every website project is scoped to the business. Depending on the approved brief, a build can include:",
+      included: [
+        {
+          title: "Site design and engineering",
+          items: [
+            "Custom website designed and built from scratch — not a page-builder template.",
+            "Fast, mobile-first pages.",
+            "Business websites, landing pages and e-commerce platforms as agreed.",
+            "Web portals and admin dashboards on request.",
+          ],
+        },
+        {
+          title: "SEO and measurement foundations",
+          items: [
+            "Clean metadata, structured data, sitemaps and semantic markup.",
+            "Analytics and UTM tracking for ad campaigns.",
+            "WhatsApp and form lead capture.",
+          ],
+        },
+        {
+          title: "Handover and upkeep",
+          items: [
+            "Content structured so text and media are quick to update.",
+            "Launch and handover.",
+            "Maintenance and updates under an agreed arrangement.",
+          ],
+        },
+      ],
+      excluded: [
+        "Content writing and ongoing SEO operations (scoped separately).",
+        "Ad campaign management.",
+        "Hosting, domain and SSL unless agreed in the project.",
+        "A template with your logo swapped in — we do not build that.",
+        "Features outside the approved scope.",
+      ],
+      excludedNote:
+        "Hosting, domain, SSL and content writing are agreed per project. Extra sections and campaigns can be quoted separately.",
+    },
+    technology: {
+      tools: [
+        "Modern web stacks chosen per project (React and related frameworks where they fit)",
+        "Semantic HTML and CSS engineered for mobile performance",
+        "Analytics, Tag Manager and conversion tracking wiring",
+      ],
+      toolsNote: "The final stack is chosen for each project. We do not force a single CMS on every client.",
+      integrations: [
+        "WhatsApp and enquiry forms",
+        "Analytics and ad tracking",
+        "CRM and payment gateways where connected",
+      ],
+      integrationsNote:
+        "Each connection is confirmed during discovery. An integration is not assumed until it is in the scope.",
+    },
+    support: {
+      title: "Support after launch.",
+      accent: "after launch.",
+      options: [
+        {
+          title: "Launch support",
+          body: "Bug fixes and launch assistance for the agreed period after go-live.",
+        },
+        {
+          title: "Ongoing maintenance",
+          body: "A separate arrangement for content updates, new sections and technical upkeep, with terms confirmed in writing.",
+        },
+      ],
+      note: "Coverage and commercial terms are project-specific.",
+    },
+    ctaSupport:
+      "Tell us who you need to convert — founders, site visitors or RFQ buyers — and we will propose a site structure that matches.",
+    related: [
+      { name: "Custom Software Development", to: "/services" },
+      { name: "Mobile App Development", slug: "mobile-apps" },
+      { name: "WhatsApp Business Automation", slug: "whatsapp-automation" },
+      { name: "CRM Development", slug: "crm" },
     ],
     builtFor: [
       { name: "Dronark Aerospace", caseHref: "/work", note: "Aerospace brand website" },
@@ -1097,6 +1139,18 @@ const CORE_SERVICE_PAGES: readonly ServicePageItem[] = [
         q: "Will we be able to update text and pages later?",
         a: "Yes. We structure copy and media cleanly so updates are quick, and we offer ongoing support whenever you want new sections.",
       },
+      {
+        q: "Do you use WordPress or a page builder?",
+        a: "We build from scratch for speed and control. The stack is chosen per project. We do not ship a template with your logo swapped in.",
+      },
+      {
+        q: "Is hosting, domain and SSL included?",
+        a: "SEO foundations and analytics wiring are included in every build. Hosting, domain, SSL and content writing are agreed per project.",
+      },
+      {
+        q: "Can the site connect to WhatsApp, CRM or payments?",
+        a: "Yes. WhatsApp and enquiry forms are common. CRM and payment gateways are connected when confirmed in discovery.",
+      },
     ],
   },
   {
@@ -1104,10 +1158,14 @@ const CORE_SERVICE_PAGES: readonly ServicePageItem[] = [
     pillar: "build",
     category: "Build",
     name: "Mobile Apps",
+    h1: {
+      text: "Mobile App Development for Android and iOS",
+      accent: "Mobile App Development",
+    },
     shortLine: "Custom mobile apps for your business and customers.",
     promise:
       "Build custom Android and iOS applications that help your business deliver better digital experiences, streamline operations and connect with customers, employees and business systems.",
-    metaTitle: "Mobile App Development Mysuru & India | Admark Digitals",
+    metaTitle: "Mobile App Development Mysuru and India | Admark Digitals",
     metaDescription:
       "Custom Android and iOS app development in Mysuru and across India using Flutter or React Native, for customers, field teams and fleet operations.",
     whatItIs: [
@@ -1148,48 +1206,39 @@ const CORE_SERVICE_PAGES: readonly ServicePageItem[] = [
     howItWorks: [
       {
         title: "Initial consultation",
-        line: "Understand the business idea, target users, objectives and application requirements.",
-        responsible: "Client and Admark.",
+        line: "Clarify the product idea, users and what the app must do.",
       },
       {
         title: "Requirement discovery",
-        line: "Define application functionality, user roles, workflows, backend requirements and integrations.",
-        responsible: "Admark.",
+        line: "Define roles, workflows, backend needs and integrations.",
       },
       {
         title: "Proposal and scope",
-        line: "Share the technical approach, deliverables, estimated timeline and quotation.",
-        responsible: "Admark.",
+        line: "Share approach, deliverables, timeline estimate and quotation.",
       },
       {
         title: "UI/UX design",
-        line: "Develop application screens, navigation and user journeys for client review.",
-        responsible: "Admark.",
+        line: "Screens, navigation and journeys for client review.",
       },
       {
         title: "Development",
-        line: "Build the mobile application, backend, APIs and administration dashboard.",
-        responsible: "Admark.",
+        line: "Build the app, backend, APIs and admin dashboard.",
       },
       {
         title: "Testing and review",
-        line: "Test application functionality, collect feedback and complete agreed revisions.",
-        responsible: "Admark and client.",
+        line: "Test flows, gather feedback and complete agreed revisions.",
       },
       {
         title: "Deployment and publishing",
-        line: "Prepare production infrastructure and publish the application to the relevant app stores.",
-        responsible: "Admark and client.",
+        line: "Ship production infrastructure and publish to the relevant stores.",
       },
       {
         title: "Handover",
-        line: "Provide agreed access, source code, documentation and basic training.",
-        responsible: "Admark.",
+        line: "Hand over access, source code, documentation and basic training.",
       },
       {
         title: "Post-launch support",
-        line: "Provide maintenance and technical support under the agreed arrangement.",
-        responsible: "Admark.",
+        line: "Maintenance under the agreed arrangement.",
       },
     ],
     processHeading: {
@@ -1301,11 +1350,11 @@ const CORE_SERVICE_PAGES: readonly ServicePageItem[] = [
       note: "Coverage and commercial terms are confirmed in the project proposal.",
     },
     related: [
-      { name: "Custom Software Development", slug: "digital-solutions" },
+      { name: "Custom Software Development", to: "/services" },
       { name: "Websites & Digital Platforms", slug: "websites" },
       { name: "ERP Development", slug: "erp" },
       { name: "CRM Development", slug: "crm" },
-      { name: "AI & Business Automation", slug: "ai-intelligent-systems" },
+      { name: "AI & Business Automation", to: "/services" },
       { name: "API and System Integrations", slug: "system-integration" },
       { name: "Business Technology Consulting", slug: "consulting" },
     ],
@@ -1325,7 +1374,7 @@ const CORE_SERVICE_PAGES: readonly ServicePageItem[] = [
     shortLine: "Automate sales, bookings and customer support on WhatsApp.",
     promise:
       "Automate customer conversations, lead management and business workflows through WhatsApp to reduce manual work and help your team respond and operate more efficiently.",
-    metaTitle: "WhatsApp Business Automation Mysuru & India | Admark",
+    metaTitle: "WhatsApp Business Automation Mysuru and India | Admark",
     metaDescription:
       "WhatsApp automation and AI chat agents for enquiries, bookings, hotels, real estate and CRM integration. Built in Mysuru for businesses across India.",
     whatItIs: [
@@ -1366,48 +1415,39 @@ const CORE_SERVICE_PAGES: readonly ServicePageItem[] = [
     howItWorks: [
       {
         title: "Initial consultation",
-        line: "Understand the business, communication volume, customer journey and automation requirements.",
-        responsible: "Client and Admark.",
+        line: "Review message volume, customer journeys and what should be automated.",
       },
       {
         title: "Workflow discovery",
-        line: "Identify repetitive tasks, lead-handling processes, booking flows, support requirements and integration needs.",
-        responsible: "Admark.",
+        line: "Map lead handling, bookings, support paths and CRM handoffs.",
       },
       {
         title: "API and platform selection",
-        line: "Evaluate the direct Meta WhatsApp Cloud API or a suitable third-party provider.",
-        responsible: "Admark.",
+        line: "Choose Meta WhatsApp Cloud API or a suitable provider for the project.",
       },
       {
         title: "Proposal and scope",
-        line: "Share the proposed workflows, integrations, deliverables, estimated timeline and quotation.",
-        responsible: "Admark.",
+        line: "Lock workflows, integrations, deliverables, timeline estimate and quotation.",
       },
       {
         title: "Configuration and development",
-        line: "Set up WhatsApp connectivity, automation workflows, AI capabilities, backend and dashboards as required.",
-        responsible: "Admark.",
+        line: "Build connectivity, automations, AI replies, backend and dashboards as scoped.",
       },
       {
         title: "Integration and testing",
-        line: "Test message flows, integrations, customer journeys and human-agent handover.",
-        responsible: "Admark and client.",
+        line: "Test message flows, integrations and human-agent handover.",
       },
       {
         title: "Deployment",
-        line: "Configure the production environment and activate the automation.",
-        responsible: "Admark and client.",
+        line: "Activate production WhatsApp automation.",
       },
       {
         title: "Team handover",
-        line: "Explain how to manage conversations, assignments, workflows and dashboards.",
-        responsible: "Admark.",
+        line: "Train the team on conversations, assignments and dashboards.",
       },
       {
         title: "Post-launch support",
-        line: "Provide technical assistance and maintenance according to the agreed arrangement.",
-        responsible: "Admark.",
+        line: "Maintenance under the agreed arrangement.",
       },
     ],
     processHeading: {
@@ -1527,8 +1567,8 @@ const CORE_SERVICE_PAGES: readonly ServicePageItem[] = [
       note: "WhatsApp messaging charges are paid directly to Meta by the client, through the client's Meta business account. Third-party provider charges are separate from Admark's development charges and depend on the provider's billing terms. Hosting may be included in the agreed package or quoted separately. Payment responsibilities are clarified in the proposal before implementation.",
     },
     related: [
-      { name: "AI & Business Automation", slug: "ai-intelligent-systems" },
-      { name: "Custom Software Development", slug: "digital-solutions" },
+      { name: "AI & Business Automation", to: "/services" },
+      { name: "Custom Software Development", to: "/services" },
       { name: "CRM Development", slug: "crm" },
       { name: "ERP Development", slug: "erp" },
       { name: "Websites & Digital Platforms", slug: "websites" },

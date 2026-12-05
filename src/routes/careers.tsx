@@ -1,15 +1,23 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { PageShell } from "@/components/site/PageShell";
 import { Button, Eyebrow, Heading, Section } from "@/components/system";
-import { CAREER_OPENINGS } from "@/data/careers";
+import { CAREER_OPENINGS, type CareerOpening } from "@/data/careers";
+import {
+  absoluteUrl,
+  orgRef,
+  postalAddress,
+  webPageNode,
+} from "@/lib/schema";
 
-const TITLE = "Careers & Internships | Admark Digitals";
+const TITLE = "Careers and Internships | Admark Digitals";
 const DESCRIPTION =
   "Join Admark Digitals. Open internships in web development, UI/UX, business development, and digital marketing in Mysuru and remote.";
 
 /** The Careers block on the Contact page: where to send a CV or portfolio. */
 const APPLY_HREF = "/contact#careers";
+const APPLY_URL = absoluteUrl(APPLY_HREF);
 
 export const Route = createFileRoute("/careers")({
   head: () => ({
@@ -25,16 +33,86 @@ export const Route = createFileRoute("/careers")({
   component: CareersPage,
 });
 
+function jobLocationFields(opening: CareerOpening) {
+  const remote = opening.type.toLowerCase().includes("remote");
+  if (remote) {
+    return {
+      jobLocationType: "TELECOMMUTE",
+      applicantLocationRequirements: { "@type": "Country", name: "India" },
+    };
+  }
+  return {
+    jobLocation: {
+      "@type": "Place",
+      address: postalAddress(),
+    },
+  };
+}
+
+function buildCareersSchema() {
+  const postings = CAREER_OPENINGS.map((opening) => ({
+    "@type": "JobPosting" as const,
+    "@id": absoluteUrl(`/careers#${opening.id}`),
+    title: opening.role,
+    description: opening.description,
+    datePosted: opening.datePosted,
+    employmentType: "INTERN",
+    hiringOrganization: {
+      "@type": "Organization",
+      "@id": orgRef()["@id"],
+      name: "Admark Digitals",
+      sameAs: absoluteUrl("/"),
+    },
+    identifier: {
+      "@type": "PropertyValue",
+      name: "Admark Digitals",
+      value: opening.id,
+    },
+    directApply: true,
+    url: APPLY_URL,
+    ...jobLocationFields(opening),
+  }));
+  const listId = `${absoluteUrl("/careers")}#itemlist`;
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        ...webPageNode({
+          type: "CollectionPage",
+          path: "/careers",
+          name: TITLE,
+          description: DESCRIPTION,
+        }),
+        mainEntity: { "@id": listId },
+      },
+      {
+        "@type": "ItemList",
+        "@id": listId,
+        name: "Open roles at Admark Digitals",
+        numberOfItems: postings.length,
+        itemListElement: postings.map((posting, index) => ({
+          "@type": "ListItem",
+          position: index + 1,
+          item: { "@id": posting["@id"] },
+        })),
+      },
+      ...postings,
+    ],
+  };
+}
+
 function CareersPage() {
   return (
-    <PageShell>
+    <>
+      <JsonLd data={buildCareersSchema()} />
+      <PageShell>
       <Section id="careers-hero" label="Careers overview" tone="light" pad="roomy" cta={false}>
         <Eyebrow>Open positions</Eyebrow>
         <Heading
           size="display"
           as="h1"
-          text="Build alongside us."
-          accent="alongside us."
+          text="Careers & Internships at Admark Digitals"
+          accent="Careers & Internships"
           className="mt-4 max-w-4xl"
         />
         <p className="type-body-lg mt-5 max-w-2xl text-tone-muted">
@@ -97,5 +175,6 @@ function CareersPage() {
         </div>
       </Section>
     </PageShell>
+    </>
   );
 }

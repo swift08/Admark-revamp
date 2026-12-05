@@ -26,6 +26,7 @@ import { Route as ScanIndexRouteImport } from './routes/scan/index'
 import { Route as ScanSlugRouteImport } from './routes/scan/$slug'
 import { Route as ServicesIndexRouteImport } from './routes/services/index'
 import { Route as ServicesSlugRouteImport } from './routes/services/$slug'
+import { Route as WorkTrustAndHopeRouteImport } from './routes/work_.trust-and-hope'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -112,6 +113,11 @@ const ServicesSlugRoute = ServicesSlugRouteImport.update({
   path: '/services/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const WorkTrustAndHopeRoute = WorkTrustAndHopeRouteImport.update({
+  id: '/work_/trust-and-hope',
+  path: '/work/trust-and-hope',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -129,6 +135,7 @@ export interface FileRoutesByFullPath {
   '/research/$slug': typeof ResearchSlugRoute
   '/scan/$slug': typeof ScanSlugRoute
   '/services/$slug': typeof ServicesSlugRoute
+  '/work/trust-and-hope': typeof WorkTrustAndHopeRoute
   '/scan/': typeof ScanIndexRoute
   '/services/': typeof ServicesIndexRoute
 }
@@ -147,6 +154,7 @@ export interface FileRoutesByTo {
   '/research/$slug': typeof ResearchSlugRoute
   '/scan/$slug': typeof ScanSlugRoute
   '/services/$slug': typeof ServicesSlugRoute
+  '/work/trust-and-hope': typeof WorkTrustAndHopeRoute
   '/scan': typeof ScanIndexRoute
   '/services': typeof ServicesIndexRoute
 }
@@ -167,6 +175,7 @@ export interface FileRoutesById {
   '/research_/$slug': typeof ResearchSlugRoute
   '/scan/$slug': typeof ScanSlugRoute
   '/services/$slug': typeof ServicesSlugRoute
+  '/work_/trust-and-hope': typeof WorkTrustAndHopeRoute
   '/scan/': typeof ScanIndexRoute
   '/services/': typeof ServicesIndexRoute
 }
@@ -188,6 +197,7 @@ export interface FileRouteTypes {
     | '/research/$slug'
     | '/scan/$slug'
     | '/services/$slug'
+    | '/work/trust-and-hope'
     | '/scan/'
     | '/services/'
   fileRoutesByTo: FileRoutesByTo
@@ -206,6 +216,7 @@ export interface FileRouteTypes {
     | '/research/$slug'
     | '/scan/$slug'
     | '/services/$slug'
+    | '/work/trust-and-hope'
     | '/scan'
     | '/services'
   id:
@@ -225,6 +236,7 @@ export interface FileRouteTypes {
     | '/research_/$slug'
     | '/scan/$slug'
     | '/services/$slug'
+    | '/work_/trust-and-hope'
     | '/scan/'
     | '/services/'
   fileRoutesById: FileRoutesById
@@ -244,6 +256,7 @@ export interface RootRouteChildren {
   WorkRoute: typeof WorkRoute
   ResearchSlugRoute: typeof ResearchSlugRoute
   ServicesSlugRoute: typeof ServicesSlugRoute
+  WorkTrustAndHopeRoute: typeof WorkTrustAndHopeRoute
   ServicesIndexRoute: typeof ServicesIndexRoute
 }
 
@@ -368,6 +381,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ServicesSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/work_/trust-and-hope': {
+      id: '/work_/trust-and-hope'
+      path: '/work/trust-and-hope'
+      fullPath: '/work/trust-and-hope'
+      preLoaderRoute: typeof WorkTrustAndHopeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -398,6 +418,7 @@ const rootRouteChildren: RootRouteChildren = {
   WorkRoute: WorkRoute,
   ResearchSlugRoute: ResearchSlugRoute,
   ServicesSlugRoute: ServicesSlugRoute,
+  WorkTrustAndHopeRoute: WorkTrustAndHopeRoute,
   ServicesIndexRoute: ServicesIndexRoute,
 }
 export const routeTree = rootRouteImport

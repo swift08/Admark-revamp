@@ -34,7 +34,6 @@ import { WhatWeBuild } from "@/components/site/WhatWeBuild";
 import { HowItWorks } from "@/components/site/HowItWorks";
 import { FreeToolsBand } from "@/components/site/FreeToolsBand";
 import { ResearchList } from "@/components/site/ResearchList";
-import { FaqSection } from "@/components/site/FaqSection";
 import { ContactSection } from "@/components/site/ContactSection";
 import { CaseProof } from "@/components/site/CaseProof";
 import { Studio } from "@/components/site/Studio";
@@ -65,7 +64,6 @@ export function LandingPage() {
         <HowItWorks />
         <FoundersStrip />
         <ResearchList />
-        <FaqSection />
         <ContactSection />
       </main>
       <LandingFooter />
@@ -76,7 +74,30 @@ export function LandingPage() {
 /** Logos loaded straight away: about what fits across a phone, plus a few more on desktop. */
 const EAGER_LOGOS = 6;
 
+/** Plain card: 1024–1099px. Full scene with float chips: 1100px+. Neither mounts on phones. */
+const HERO_CARD_QUERY = "(min-width: 1024px) and (max-width: 1099px)";
+const HERO_SCENE_QUERY = "(min-width: 1100px)";
+
 function Hero() {
+  const [showHeroCard, setShowHeroCard] = useState(false);
+  const [showHeroScene, setShowHeroScene] = useState(false);
+
+  useEffect(() => {
+    const cardQuery = window.matchMedia(HERO_CARD_QUERY);
+    const sceneQuery = window.matchMedia(HERO_SCENE_QUERY);
+    const sync = () => {
+      setShowHeroCard(cardQuery.matches);
+      setShowHeroScene(sceneQuery.matches);
+    };
+    sync();
+    cardQuery.addEventListener("change", sync);
+    sceneQuery.addEventListener("change", sync);
+    return () => {
+      cardQuery.removeEventListener("change", sync);
+      sceneQuery.removeEventListener("change", sync);
+    };
+  }, []);
+
   return (
     <section id="top" className="px-[var(--ds-gutter)] pt-[var(--ds-gutter)]">
       {/* Inset rounded card: matches the shared outer frame cap and radius used by every section. */}
@@ -97,43 +118,61 @@ function Hero() {
 
         <MainNav priorityLogo />
 
-        <div className="relative z-10 mx-auto flex w-full max-w-5xl flex-1 flex-col items-center justify-center px-5 py-16 text-center sm:px-8">
+        {/* Mobile uses --ds-pad-x so the frosted subtext and stats share the nav pill's side gutter. */}
+        <div className="relative z-10 mx-auto flex w-full max-w-5xl flex-1 flex-col items-center justify-end px-[var(--ds-pad-x)] pt-10 pb-6 text-center sm:px-8 md:justify-center md:py-16">
           {/* Soft light wash behind the text, so the red and black swirl in the artwork never runs through a letter. */}
           <span
             aria-hidden
             className="pointer-events-none absolute inset-x-3 inset-y-8 -z-10 rounded-[3rem] bg-white/60 blur-2xl sm:inset-x-8 lg:inset-x-[16%] lg:bg-white/45"
           />
           <div className="relative mx-auto w-fit">
-            <h1 className="font-display text-[clamp(2.5rem,5vw,4.15rem)] leading-[1.05] font-bold tracking-[-0.035em] text-balance text-black">
+            <h1 className="font-display text-[clamp(2.5rem,5vw,4.15rem)] leading-[1.05] font-bold tracking-[-0.035em] text-balance text-black max-md:tracking-[-0.025em]">
               Cut manual work.
               <br />
               Run your business
               <br />
-              <span className="text-[#c0123b]">on one system.</span>
+              <span className="text-[#8f0d2c] [text-shadow:0_0_20px_rgba(255,255,255,0.9),0_0_8px_rgba(255,255,255,1),0_1px_0_rgba(255,255,255,0.85)] md:text-[#c0123b] md:[text-shadow:none]">
+                on one system.
+              </span>
             </h1>
           </div>
-          <p className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-pretty text-black/85 [text-shadow:0_0_14px_rgba(255,255,255,0.7)] max-sm:w-fit max-sm:rounded-2xl max-sm:bg-white/80 max-sm:px-3 max-sm:py-1.5 max-sm:backdrop-blur-sm">
-            <span className="sm:hidden">
-              Custom software, apps and automation that make business operations simpler.
-            </span>
-            <span className="hidden sm:inline">
-              We design and build custom software, websites, apps and automations that simplify
-              operations, reduce manual work and help businesses grow.
-            </span>
+          <p className="mx-auto mt-5 hidden max-w-xl text-base leading-relaxed text-pretty text-black/85 [text-shadow:0_0_14px_rgba(255,255,255,0.7)] sm:block">
+            We design and build custom software, websites, apps and automations that simplify
+            operations, reduce manual work and help businesses grow.
           </p>
-          <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
+          <div className="mt-7 flex flex-wrap items-center justify-center gap-x-3 gap-y-4 max-md:flex-col">
             <Button href={CONTACT_HREF}>Book a Free Consultation</Button>
             <Link
               to="/work"
-              className="inline-flex min-h-11 items-center gap-1.5 border-b border-black/70 px-1 text-base font-medium text-black underline-offset-4 transition-colors hover:text-tone-accent focus-visible:outline-2 focus-visible:outline-offset-2"
+              className="inline-flex min-h-11 items-center gap-1.5 border-b border-black/70 px-1 text-base font-medium text-black underline-offset-4 transition-colors hover:text-tone-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black"
             >
               See Our Work
               <ArrowRight aria-hidden="true" className="size-4" />
             </Link>
           </div>
+          {/* Mobile stats: stacked number/label columns. Desktop keeps the baseline row below. */}
           <ul
             aria-label="Track record"
-            className="mt-6 hidden items-center sm:flex [&>li+li]:ml-5 [&>li+li]:border-l [&>li+li]:border-black/15 [&>li+li]:pl-5"
+            data-fab-avoid
+            className="mt-7 flex w-[90%] max-w-[calc(var(--ds-w-content)*0.9)] items-stretch md:hidden [&>li+li]:border-l [&>li+li]:border-black/15"
+          >
+            {PREVIEW_KPIS.slice(0, 3).map((kpi) => (
+              <li
+                key={kpi.label}
+                className="flex min-w-0 flex-1 flex-col items-center justify-center px-1 py-1 text-center"
+              >
+                <span className="font-display text-[1.625rem] leading-none font-bold tracking-tight text-black">
+                  {kpi.value}
+                </span>
+                <span className="mt-1 text-[0.6875rem] leading-tight whitespace-nowrap text-black/75">
+                  {kpi.label}
+                </span>
+              </li>
+            ))}
+          </ul>
+          <ul
+            aria-label="Track record"
+            className="mt-6 hidden items-center md:flex [&>li+li]:ml-5 [&>li+li]:border-l [&>li+li]:border-black/15 [&>li+li]:pl-5"
           >
             {PREVIEW_KPIS.slice(0, 3).map((kpi) => (
               <li key={kpi.label} className="flex items-baseline gap-2">
@@ -146,12 +185,16 @@ function Hero() {
           </ul>
         </div>
 
-        {/* Illustrative dashboard card in the open white area on the left; the scarlet ring stays on the right. */}
-        <HeroProductScene />
-        {/* 1024-1099px: the plain card, as before. */}
-        <HeroProductCard className="absolute bottom-28 left-6 z-10 hidden w-56 lg:max-[1099px]:block" />
+        {/* Dashboard only mounts on wide screens, so phones never load its markup or float animations. */}
+        {showHeroScene ? <HeroProductScene /> : null}
+        {showHeroCard ? (
+          <HeroProductCard className="absolute bottom-28 left-6 z-10 w-56" />
+        ) : null}
 
-        <div className="relative z-10 mt-auto rounded-b-sheet border-t border-black/5 bg-white px-[var(--ds-pad-x)] py-5">
+        <div
+          data-fab-avoid
+          className="relative z-10 mt-auto rounded-b-sheet border-t border-black/5 bg-white px-[var(--ds-pad-x)] py-5"
+        >
           <div className="ds-inner flex flex-col gap-4 sm:flex-row sm:items-center">
             <p className="shrink-0 font-display text-lg font-bold tracking-tight text-black sm:border-r sm:border-black/10 sm:pr-5">
               Trusted by
@@ -163,7 +206,9 @@ function Hero() {
                     <li key={`${copy}-${logo.name}`} aria-hidden={copy === 1 ? true : undefined}>
                       <img
                         src={logo.src}
+                        // First track: real client names. Duplicate track is decorative for the loop.
                         alt={copy === 0 ? logo.name : ""}
+                        role={copy === 1 ? "presentation" : undefined}
                         width={logo.w}
                         height={logo.h}
                         // Only the first few are on screen at load; the rest load as the strip scrolls.
@@ -349,7 +394,7 @@ export function LandingFooter() {
               {SITE_SERVICE_LINKS.map((item) => (
                 <li key={item.label}>
                   {item.to ? (
-                    <Link to={item.to} className={FOOTER_LINK}>
+                    <Link to={item.to} hash={item.hash} className={FOOTER_LINK}>
                       {item.label}
                     </Link>
                   ) : (

@@ -190,7 +190,7 @@ export function WhatWeBuild() {
                       className={cn(
                         "inline-flex w-[15.5rem] shrink-0 items-center justify-between rounded-full px-5 py-2 font-display text-[clamp(1.25rem,1.45vw,1.6rem)] leading-[1.15] tracking-[-0.03em] transition-colors duration-200 motion-reduce:transition-none",
                         on
-                          ? "bg-[#e11d48] text-white shadow-sm"
+                          ? "bg-brand-red text-white shadow-sm"
                           : "border border-black/15 bg-white text-tone-fg group-hover:border-black/35",
                       )}
                     >
@@ -200,7 +200,7 @@ export function WhatWeBuild() {
                           "ml-2 size-2 shrink-0 rounded-full transition-opacity duration-200 motion-reduce:transition-none",
                           on
                             ? "bg-white opacity-100"
-                            : "bg-[#e11d48] opacity-0 group-hover:opacity-60",
+                            : "bg-brand-red opacity-0 group-hover:opacity-60",
                         )}
                         aria-hidden
                       />
@@ -279,7 +279,7 @@ export function WhatWeBuild() {
                     className={cn(
                       "type-body inline-flex min-h-11 shrink-0 cursor-pointer items-center rounded-full border px-5 whitespace-nowrap transition-colors duration-200 motion-reduce:transition-none",
                       on
-                        ? "border-[#e11d48] bg-[#e11d48] text-white"
+                        ? "border-brand-red bg-brand-red text-white"
                         : "border-black/15 bg-white text-tone-fg hover:border-black/40",
                     )}
                   >
@@ -382,7 +382,7 @@ export function WhatWeBuild() {
           className="@container relative isolate flex min-w-0 flex-col overflow-hidden rounded-[1.75rem] bg-[#0a0a0a] p-3 max-md:hidden sm:p-4 lg:col-span-7 lg:h-full"
         >
           <div
-            className="pointer-events-none absolute -top-24 -right-16 size-72 rounded-full bg-[#e11d48]/25 blur-3xl"
+            className="pointer-events-none absolute -top-24 -right-16 size-72 rounded-full bg-brand-red/25 blur-3xl"
             aria-hidden
           />
           <div className="relative grid flex-1 grid-cols-[minmax(0,1fr)]" aria-hidden>

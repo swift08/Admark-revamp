@@ -4,11 +4,12 @@
    landing page and preview-* components). Nothing here is a new palette.
 
    Contrast notes (WCAG 2.2, measured on the real backgrounds):
+   Brand red is logo scarlet #E30102 (sampled from the AD mark).
    - ink 64% on white 6.1:1, on tint 5.6:1, on ground 5.4:1   -> body-safe
    - white 72% on ink  > 11:1                                   -> body-safe
-   - white on red      4.7:1                                    -> body-safe
+   - white on red      4.9:1                                    -> body-safe
    - white at <100% on red is below 4.5:1, so red tone never uses muted text
-   - red on white 4.7:1, on tint 4.1:1, on ink 4.2:1            -> LARGE TEXT ONLY
+   - red on white 4.9:1, on tint 4.5:1, on ink 4.0:1            -> LARGE TEXT ONLY on dark
      (the accent rule is therefore limited to headings, 24px and up)
    - ink on #25D366 10:1; white on #25D366 only 2:1             -> WhatsApp label is ink
    ========================================================================== */
@@ -18,6 +19,10 @@
    ------------------------------------------------------------------------- */
 
 :root {
+  /* One brand scarlet for every viewport (phone + laptop). Sampled from the AD logo. */
+  --brand-red: #e30102;
+  --brand-red-rgb: 227, 1, 2;
+
   /* Surfaces not covered by the base palette */
   --ds-ground: #f4f4f4; /* neutral page ground behind the section sheets */
   --ds-tint: #f5f5f6; /* tinted sheet */
@@ -54,14 +59,14 @@
   --ds-fg: #0a0a0a;
   --ds-fg-muted: color-mix(in srgb, #0a0a0a 64%, transparent);
   --ds-line: color-mix(in srgb, #0a0a0a 10%, transparent);
-  --ds-accent: #e11d48;
-  /* Brand red lifted for dark grounds: 6.2:1 on #0a0a0a (brand red is only 4.2:1 there). */
-  --ds-accent-on-dark: #ff4d6d;
-  --ds-dot: #e11d48;
+  --ds-accent: var(--brand-red);
+  /* Same logo scarlet on dark grounds (accents are large text, so 3:1 is enough). */
+  --ds-accent-on-dark: var(--brand-red);
+  --ds-dot: var(--brand-red);
   --ds-eyebrow-fg: var(--ds-fg-muted);
   --ds-outline: color-mix(in srgb, #0a0a0a 50%, transparent);
   --ds-outline-hover: color-mix(in srgb, #0a0a0a 8%, transparent);
-  --ds-focus: #e11d48;
+  --ds-focus: var(--brand-red);
   --ds-btn-bg: linear-gradient(180deg, #3d3d40 0%, #1f1f21 52%, #121213 100%);
   --ds-btn-fg: #ffffff;
   --ds-btn-rim: rgba(255, 255, 255, 0.07);
@@ -84,6 +89,7 @@
   --color-ground: var(--ds-ground);
   --color-tint: var(--ds-tint);
   --color-whatsapp: var(--ds-whatsapp);
+  --color-brand-red: var(--brand-red);
   --color-tone-bg: var(--ds-bg);
   --color-tone-fg: var(--ds-fg);
   --color-tone-muted: var(--ds-fg-muted);
@@ -106,12 +112,12 @@
   --ds-fg: #0a0a0a;
   --ds-fg-muted: color-mix(in srgb, #0a0a0a 64%, transparent);
   --ds-line: color-mix(in srgb, #0a0a0a 10%, transparent);
-  --ds-accent: #e11d48;
-  --ds-dot: #e11d48;
+  --ds-accent: var(--brand-red);
+  --ds-dot: var(--brand-red);
   --ds-eyebrow-fg: var(--ds-fg-muted);
   --ds-outline: color-mix(in srgb, #0a0a0a 50%, transparent);
   --ds-outline-hover: color-mix(in srgb, #0a0a0a 8%, transparent);
-  --ds-focus: #e11d48;
+  --ds-focus: var(--brand-red);
   --ds-btn-bg: linear-gradient(180deg, #3d3d40 0%, #1f1f21 52%, #121213 100%);
   --ds-btn-fg: #ffffff;
   --ds-btn-rim: rgba(255, 255, 255, 0.07);
@@ -122,7 +128,9 @@
 
 [data-tone="tint"] {
   --ds-bg: var(--ds-tint);
-  --ds-accent: #d41a42; /* brand red is 4.3:1 on the grey tint; this is 4.8:1 so small red numerals pass AA */
+  --ds-accent: var(--brand-red);
+  --ds-dot: var(--brand-red);
+  --ds-focus: var(--brand-red);
 }
 
 [data-tone="dark"] {
@@ -143,7 +151,7 @@
 }
 
 [data-tone="red"] {
-  --ds-bg: #e11d48;
+  --ds-bg: var(--brand-red);
   --ds-fg: #ffffff;
   --ds-fg-muted: #ffffff; /* muted white fails 4.5:1 on red */
   --ds-line: color-mix(in srgb, #ffffff 35%, transparent);

@@ -1,13 +1,15 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { PageShell } from "@/components/site/PageShell";
 import { Button, CONTACT_HREF, Eyebrow, Heading, Section } from "@/components/system";
 import { PREVIEW_PAPERS } from "@/data/preview-landing";
 import { RESEARCH_ARTICLES } from "@/data/research-articles";
+import { absoluteUrl, orgRef, webPageNode } from "@/lib/schema";
 
-const TITLE = "Research & Blog | Admark Digitals";
+const TITLE = "Research and Innovation | Admark Digitals";
 const DESCRIPTION =
-  "Published IEEE Xplore and IJERT research papers by the Admark Digitals founders, plus R&D articles on transformer monitoring and source-grounded AI.";
+  "Published IEEE Xplore and IJERT research papers by the Admark Digitals founders, plus R&D notes on transformer monitoring and source-grounded AI.";
 
 export type ResearchBlogPost = {
   slug: string;
@@ -46,11 +48,71 @@ export const Route = createFileRoute("/research")({
   component: ResearchPage,
 });
 
+function buildResearchSchema() {
+  const articles = RESEARCH_ARTICLES.map((article) => ({
+    name: article.title.replace(/\.$/, ""),
+    url: absoluteUrl(`/research/${article.slug}`),
+    description: article.summary,
+  }));
+  const papers = PREVIEW_PAPERS.map((paper) => ({
+    name: paper.title,
+    url: paper.href,
+    description: `${paper.authors} · ${paper.source}`,
+  }));
+  const listId = `${absoluteUrl("/research")}#itemlist`;
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        ...webPageNode({
+          type: "CollectionPage",
+          path: "/research",
+          name: TITLE,
+          description: DESCRIPTION,
+        }),
+        mainEntity: { "@id": listId },
+      },
+      {
+        "@type": "ItemList",
+        "@id": listId,
+        name: "Admark Digitals research",
+        numberOfItems: articles.length + papers.length,
+        itemListElement: [
+          ...papers.map((paper, index) => ({
+            "@type": "ListItem",
+            position: index + 1,
+            item: {
+              "@type": "ScholarlyArticle",
+              name: paper.name,
+              url: paper.url,
+              description: paper.description,
+              publisher: orgRef(),
+            },
+          })),
+          ...articles.map((article, index) => ({
+            "@type": "ListItem",
+            position: papers.length + index + 1,
+            item: {
+              "@type": "Article",
+              name: article.name,
+              url: article.url,
+              description: article.description,
+              publisher: orgRef(),
+            },
+          })),
+        ],
+      },
+    ],
+  };
+}
+
 function ResearchPage() {
   return (
-    <PageShell>
+    <>
+      <JsonLd data={buildResearchSchema()} />
+      <PageShell>
       <Section id="research-hero" label="Research overview" tone="light" pad="roomy" cta={false}>
-        <Eyebrow>Research & writing</Eyebrow>
+        <Eyebrow>Research and innovation</Eyebrow>
         <Heading
           size="display"
           as="h1"
@@ -102,12 +164,12 @@ function ResearchPage() {
         </ol>
       </Section>
 
-      <Section id="blog" label="Blog articles" tone="light" pad="regular" cta={false}>
-        <Eyebrow>Blog</Eyebrow>
+      <Section id="notes" label="R&D notes" tone="light" pad="regular" cta={false}>
+        <Eyebrow>R&D notes</Eyebrow>
         <Heading
           size="h2"
           as="h2"
-          text="Articles & field notes."
+          text="Articles and field notes."
           accent="field notes."
           className="mt-3"
         />
@@ -141,7 +203,7 @@ function ResearchPage() {
         ) : (
           <div className="mt-6 rounded-card border border-tone-line bg-[#f5f5f6] p-6 sm:p-8">
             <p className="type-body-lg font-medium text-tone-fg">
-              Blog articles are being published here next.
+              More R&D notes will appear here as projects mature.
             </p>
             <p className="type-body mt-2 max-w-xl text-tone-muted">
               Deep dives on ERP builds, WhatsApp automation, and replacing spreadsheets with
@@ -167,5 +229,6 @@ function ResearchPage() {
         </div>
       </Section>
     </PageShell>
+    </>
   );
 }

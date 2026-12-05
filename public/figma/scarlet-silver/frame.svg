@@ -17,10 +17,10 @@
 <stop offset="1" stop-color="#FFDCE7" stop-opacity="0"/>
 </radialGradient>
 <radialGradient id="paint2_radial_0_21" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(1632 423.45) scale(647 348.519)">
-<stop stop-color="#84000B"/>
-<stop offset="0.34" stop-color="#D3132E"/>
-<stop offset="0.62" stop-color="#FF6179" stop-opacity="0.83"/>
-<stop offset="1" stop-color="#FF9CAF" stop-opacity="0"/>
+<stop stop-color="#840000"/>
+<stop offset="0.34" stop-color="#E30102"/>
+<stop offset="0.62" stop-color="#FF6161" stop-opacity="0.83"/>
+<stop offset="1" stop-color="#FF9C9C" stop-opacity="0"/>
 </radialGradient>
 </defs>
 </svg>

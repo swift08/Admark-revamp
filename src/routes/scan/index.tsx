@@ -1,9 +1,11 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { FounderAvatar } from "@/components/site/FounderAvatar";
 import { PageShell } from "@/components/site/PageShell";
 import { Eyebrow, Heading, Section } from "@/components/system";
 import { SCAN_PROFILES } from "@/data/scan-profiles";
+import { absoluteUrl, orgRef, webPageNode } from "@/lib/schema";
 
 const TITLE = "Admark Digitals Founders | Meet the Founders";
 const DESCRIPTION =
@@ -25,9 +27,54 @@ export const Route = createFileRoute("/scan/")({
   component: ScanIndexPage,
 });
 
+function buildScanIndexSchema() {
+  const listId = `${URL}#itemlist`;
+  const people = SCAN_PROFILES.map((profile) => {
+    const profileUrl = absoluteUrl(`/scan/${profile.slug}`);
+    return {
+      "@type": "Person" as const,
+      "@id": `${profileUrl}#person`,
+      name: profile.name,
+      jobTitle: profile.designation,
+      description: profile.summary,
+      url: profileUrl,
+      ...(profile.image ? { image: absoluteUrl(profile.image) } : {}),
+      sameAs: [profile.linkedin],
+      worksFor: orgRef(),
+    };
+  });
+
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        ...webPageNode({
+          path: "/scan",
+          name: TITLE,
+          description: DESCRIPTION,
+        }),
+        mainEntity: { "@id": listId },
+      },
+      {
+        "@type": "ItemList",
+        "@id": listId,
+        name: "Admark Digitals founders",
+        numberOfItems: people.length,
+        itemListElement: people.map((person, index) => ({
+          "@type": "ListItem",
+          position: index + 1,
+          item: { "@id": person["@id"] },
+        })),
+      },
+      ...people,
+    ],
+  };
+}
+
 function ScanIndexPage() {
   return (
     <PageShell>
+      <JsonLd data={buildScanIndexSchema()} />
       <Section id="team-hero" label="Meet the founders" tone="light" pad="roomy" cta={false}>
         <Eyebrow>Founders</Eyebrow>
         <Heading

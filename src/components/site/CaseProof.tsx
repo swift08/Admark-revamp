@@ -305,7 +305,15 @@ export function CaseProof() {
         {/* Bottom row: CTAs left, slide selector pills right */}
         <div className="mt-4 flex items-center justify-between gap-3 sm:mt-7 sm:flex-row">
           <div className="flex flex-wrap items-center gap-3">
-            <Button to="/work">Read case study</Button>
+            <Button
+              to={
+                CASE_SLIDES[index]?.id === "trust-and-hope-radiology"
+                  ? "/work/trust-and-hope"
+                  : "/work"
+              }
+            >
+              Read case study
+            </Button>
             <Button variant="secondary" href={CONTACT_HREF} className="max-sm:hidden">
               Get the same for your business
             </Button>

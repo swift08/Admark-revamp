@@ -1,5 +1,6 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { PageShell } from "@/components/site/PageShell";
 import { Button, CONTACT_HREF, Eyebrow, Heading, Section } from "@/components/system";
 import {
@@ -7,6 +8,8 @@ import {
   RESEARCH_ARTICLES,
   type ResearchArticle,
 } from "@/data/research-articles";
+import { absoluteUrl, orgRef } from "@/lib/schema";
+import { DEFAULT_OG_IMAGE } from "@/lib/seo";
 
 const SITE = "https://www.admarkdigitals.com";
 
@@ -19,7 +22,7 @@ export const Route = createFileRoute("/research_/$slug")({
   head: ({ loaderData }) => {
     const article = loaderData as ResearchArticle | undefined;
     const href = article ? `${SITE}/research/${article.slug}` : `${SITE}/research`;
-    const title = article?.metaTitle ?? "Research & Blog | Admark Digitals";
+    const title = article?.metaTitle ?? "Research and Innovation | Admark Digitals";
     const description = article?.metaDescription ?? "";
     return {
       meta: [
@@ -36,19 +39,70 @@ export const Route = createFileRoute("/research_/$slug")({
   component: ResearchArticlePage,
 });
 
+function buildArticleSchema(article: ResearchArticle) {
+  const url = absoluteUrl(`/research/${article.slug}`);
+  const datePublished = `${article.date}-01`;
+  const articleBody = article.body
+    .map((block) => (block.type === "p" ? block.text : block.items.join(" ")))
+    .join(" ");
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "@id": `${url}#article`,
+        headline: article.title.replace(/\.$/, ""),
+        description: article.metaDescription,
+        articleBody,
+        datePublished,
+        dateModified: datePublished,
+        mainEntityOfPage: url,
+        image: [DEFAULT_OG_IMAGE],
+        author: {
+          "@type": "Organization",
+          name: "Admark Digitals",
+          url: absoluteUrl("/"),
+        },
+        publisher: orgRef(),
+        articleSection: article.category,
+        url,
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Research",
+            item: absoluteUrl("/research"),
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: article.title.replace(/\.$/, ""),
+            item: url,
+          },
+        ],
+      },
+    ],
+  };
+}
+
 function ResearchArticlePage() {
   const article = Route.useLoaderData();
   const moreArticles = RESEARCH_ARTICLES.filter((item) => item.slug !== article.slug);
 
   return (
-    <PageShell>
+    <>
+      <JsonLd data={buildArticleSchema(article)} />
+      <PageShell>
       <Section id="article-hero" label={article.category} tone="light" pad="roomy" cta={false}>
         <nav
           aria-label="Breadcrumb"
           className="type-caption mb-6 flex flex-wrap items-center gap-2 text-tone-muted"
         >
           <Link to="/research" className="transition-colors hover:text-tone-fg">
-            Research & Blog
+            Research
           </Link>
         </nav>
 
@@ -84,20 +138,20 @@ function ResearchArticlePage() {
       </Section>
 
       {moreArticles.length > 0 ? (
-        <Section id="more-articles" label="More from Research and Blog" tone="light" pad="compact" cta={false}>
+        <Section id="more-articles" label="More from Research" tone="light" pad="compact" cta={false}>
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
               <Eyebrow>Keep reading</Eyebrow>
               <Heading
                 size="h2"
                 as="h2"
-                text="More from Research & Blog."
-                accent="Research & Blog."
+                text="More from Research."
+                accent="Research."
                 className="mt-2"
               />
             </div>
             <Button variant="secondary" to="/research">
-              All research & articles
+              All research
             </Button>
           </div>
           <div className="mt-6 grid gap-4 md:grid-cols-2">
@@ -144,5 +198,6 @@ function ResearchArticlePage() {
         </div>
       </Section>
     </PageShell>
+    </>
   );
 }

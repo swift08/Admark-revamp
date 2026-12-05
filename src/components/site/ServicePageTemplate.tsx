@@ -6,7 +6,10 @@ import { cn } from "@/lib/utils";
 
 type ServicePageTemplateProps = {
   service: ServicePageItem;
-  otherServices: readonly { name: string; slug: string }[];
+  otherServices: readonly (
+    | { name: string; slug: string; to?: undefined }
+    | { name: string; to: "/services"; slug?: undefined }
+  )[];
 };
 
 const LIST_ITEM = "type-body flex items-start gap-2.5 text-tone-muted";
@@ -545,7 +548,7 @@ export function ServicePageTemplate({ service, otherServices }: ServicePageTempl
         </Section>
       ) : null}
 
-      {/* 9. Next steps: CTA and other services. FAQs live on the homepage only (owner, Q73). */}
+      {/* 9. Next steps: CTA and other services. FAQs live on /contact. */}
       <Section id="next-steps" label="Next steps" tone="tint" pad="roomy" cta={false}>
         <div className="grid items-start gap-10">
           <div
@@ -571,17 +574,28 @@ export function ServicePageTemplate({ service, otherServices }: ServicePageTempl
         <div className="mt-14 border-t border-tone-line pt-8">
           <p className="type-caption mb-4 font-medium text-tone-muted">Other services</p>
           <div className="flex flex-wrap gap-2.5">
-            {otherServices.map((other) => (
-              <Link
-                key={other.slug}
-                to="/services/$slug"
-                params={{ slug: other.slug }}
-                className="type-caption inline-flex min-h-11 items-center gap-1.5 rounded-full border border-tone-line bg-white px-4 text-tone-fg transition-colors hover:border-black/40"
-              >
-                {other.name}
-                <ArrowUpRight className="size-3.5" aria-hidden />
-              </Link>
-            ))}
+            {otherServices.map((other) =>
+              other.to === "/services" ? (
+                <Link
+                  key={other.name}
+                  to="/services"
+                  className="type-caption inline-flex min-h-11 items-center gap-1.5 rounded-full border border-tone-line bg-white px-4 text-tone-fg transition-colors hover:border-black/40"
+                >
+                  {other.name}
+                  <ArrowUpRight className="size-3.5" aria-hidden />
+                </Link>
+              ) : (
+                <Link
+                  key={other.slug}
+                  to="/services/$slug"
+                  params={{ slug: other.slug }}
+                  className="type-caption inline-flex min-h-11 items-center gap-1.5 rounded-full border border-tone-line bg-white px-4 text-tone-fg transition-colors hover:border-black/40"
+                >
+                  {other.name}
+                  <ArrowUpRight className="size-3.5" aria-hidden />
+                </Link>
+              ),
+            )}
           </div>
         </div>
       </Section>

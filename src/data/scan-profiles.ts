@@ -35,7 +35,7 @@ export type ScanProfile = {
   experience?: string;
   /** Only publications this person is listed on. */
   publications: Publication[];
-  /** Optional photo. Leave empty to show initials. No photos until real headshots are supplied. */
+  /** Optional photo under /public/founders. Leave empty to show initials. */
   image?: string;
   linkedin: string;
 };
@@ -48,7 +48,7 @@ export const SCAN_PROFILES: ScanProfile[] = [
     shortTitle: "CEO",
     initials: "TJ",
     summary:
-      "Leads business strategy, technology consulting and product direction at Admark Digitals.",
+      "Tejasvi Jois S is Founder and CEO of Admark Digitals in Mysuru. He leads business strategy, technology consulting and product direction.",
     bio: [
       "Tejasvi Jois S is the Founder and Chief Executive Officer of Admark Digitals, leading the company's business strategy, technology consulting approach, product direction, and overall growth. With a background in Artificial Intelligence and Machine Learning, he focuses on identifying business problems and translating them into practical technology solutions, software products, and scalable digital systems.",
     ],
@@ -71,6 +71,7 @@ export const SCAN_PROFILES: ScanProfile[] = [
         url: "https://ieeexplore.ieee.org/document/11277907",
       },
     ],
+    image: "/founders/tejasvi-jois.webp",
     linkedin: "https://www.linkedin.com/in/tejasvijois/",
   },
   {
@@ -80,7 +81,7 @@ export const SCAN_PROFILES: ScanProfile[] = [
     shortTitle: "COO",
     initials: "HM",
     summary:
-      "Runs business operations, project execution and team coordination at Admark Digitals.",
+      "Harshith V. Mali Patil is Co-founder and COO of Admark Digitals. He runs business operations, project execution and team coordination in Mysuru.",
     bio: [
       "Harshith V. Mali Patil is the Co-founder and Chief Operating Officer of Admark Digitals, responsible for business operations, project execution, team coordination, and operational delivery. With an academic background in Computer Science Engineering and approximately two years of professional experience, he works at the intersection of technology, business operations, and execution.",
       "He focuses on ensuring that projects move from business requirements to structured execution, with an emphasis on delivery, coordination, and operational efficiency.",
@@ -95,6 +96,7 @@ export const SCAN_PROFILES: ScanProfile[] = [
     education: "B.E. in Computer Science Engineering",
     experience: "Approximately 2 years of professional experience",
     publications: [],
+    image: "/founders/harshith-v-malipatil.webp",
     linkedin: "https://www.linkedin.com/in/harshith-malipatil-6503a4264/",
   },
   {
@@ -104,7 +106,7 @@ export const SCAN_PROFILES: ScanProfile[] = [
     shortTitle: "CTO",
     initials: "RK",
     summary:
-      "Leads technical architecture, engineering direction and development standards at Admark Digitals.",
+      "Revanth Kumar S is Co-founder and CTO of Admark Digitals. He leads technical architecture, engineering direction and development standards.",
     bio: [
       "Revanth Kumar S is the Co-founder and Chief Technology Officer of Admark Digitals, responsible for technical architecture, engineering direction, development standards, and technology implementation. With a background in Artificial Intelligence and Machine Learning and approximately three years of professional experience, he leads technical problem-solving and the development of software applications, digital platforms, and technology solutions.",
       "His focus is on building reliable, maintainable, and scalable software systems that address practical business requirements.",
@@ -129,6 +131,7 @@ export const SCAN_PROFILES: ScanProfile[] = [
         url: "https://www.ijert.org/text-classification-using-rnn",
       },
     ],
+    image: "/founders/revanth-kumar-s.png",
     linkedin: "https://www.linkedin.com/in/revanth-kumar-s-a43672218/",
   },
   {
@@ -138,7 +141,7 @@ export const SCAN_PROFILES: ScanProfile[] = [
     shortTitle: "CFO",
     initials: "PB",
     summary:
-      "Oversees financial planning, operations and reporting at Admark Digitals.",
+      "Prajwal B. P. is Co-founder and CFO of Admark Digitals in Mysuru. He oversees financial planning, operations, budgeting and reporting.",
     bio: [
       "Prajwal B. P. is the Co-founder and Chief Financial Officer of Admark Digitals, overseeing financial planning, financial operations, budgeting, and business financial management. With an academic background in Commerce and approximately four years of professional experience, he focuses on financial discipline, resource allocation, and maintaining financial visibility across business operations.",
       "He contributes to the company's financial planning and supports informed business decisions through financial oversight.",
@@ -153,6 +156,7 @@ export const SCAN_PROFILES: ScanProfile[] = [
     education: "B.Com",
     experience: "Approximately 4 years of professional experience",
     publications: [],
+    image: "/founders/prajwal-bp.webp",
     linkedin: "https://www.linkedin.com/in/prajwal-prashanth-479348228/",
   },
 ];

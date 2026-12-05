@@ -38,12 +38,12 @@ export function WhatsAppFloat() {
           aria-hidden={yielded ? true : undefined}
           className={cn(
             // Ink glyph, not white: white on this green is 2:1, ink is 10:1 (same rule as the WhatsApp button).
-            "fixed z-40 flex size-11 items-center justify-center rounded-full bg-[#25D366] text-[#0a0a0a] shadow-[0_4px_24px_rgba(37,211,102,0.45)] transition-[opacity,scale,background-color] duration-200 hover:bg-[#20bd5a] focus-visible:ring-2 focus-visible:ring-[#25D366] focus-visible:ring-offset-2 focus-visible:outline-none sm:size-14 motion-reduce:transition-none bottom-[max(0.75rem,env(safe-area-inset-bottom))] right-[max(0.75rem,env(safe-area-inset-right))] sm:bottom-[max(1.5rem,env(safe-area-inset-bottom))] sm:right-[max(1.5rem,env(safe-area-inset-right))]",
+            "fixed z-40 flex size-[3.25rem] items-center justify-center rounded-full bg-[#25D366] text-[#0a0a0a] shadow-[0_4px_24px_rgba(37,211,102,0.45)] transition-[opacity,scale,background-color] duration-200 hover:bg-[#20bd5a] focus-visible:ring-2 focus-visible:ring-[#25D366] focus-visible:ring-offset-2 focus-visible:outline-none sm:size-14 motion-reduce:transition-none bottom-[max(1rem,env(safe-area-inset-bottom))] right-[max(1rem,env(safe-area-inset-right))] sm:bottom-[max(1.5rem,env(safe-area-inset-bottom))] sm:right-[max(1.5rem,env(safe-area-inset-right))]",
             yielded ? "pointer-events-none scale-90 opacity-0" : "opacity-100 hover:scale-105",
             bubbleHiddenOnPhone && "max-md:hidden",
           )}
         >
-          <WhatsAppIcon className="size-5 sm:size-7" />
+          <WhatsAppIcon className="size-6 sm:size-7" />
         </a>
       ) : null}
       {barVisible ? <MobileCtaBar /> : null}

@@ -238,7 +238,7 @@ export function ErpMock() {
             <p className="text-sm font-medium">Revenue and orders</p>
             <p className="flex items-center gap-3 text-xs text-white/65">
               <span className="inline-flex items-center gap-1.5">
-                <i className="size-2 rounded-sm bg-[#e11d48]" aria-hidden />
+                <i className="size-2 rounded-sm bg-brand-red" aria-hidden />
                 Revenue
               </span>
               <span className="inline-flex items-center gap-1.5">
@@ -506,7 +506,7 @@ export function BillingMock() {
               <p className="text-xs text-black/65">Hebbal, Mysuru · GSTIN 29ABCDE1234F1Z5</p>
             </div>
             <div className="sm:text-right">
-              <p className="text-xs font-semibold tracking-wide text-[#e11d48]">TAX INVOICE</p>
+              <p className="text-xs font-semibold tracking-wide text-brand-red">TAX INVOICE</p>
               <p className="text-xs text-black/65">INV-2041 · 03 Dec 2026</p>
             </div>
           </div>
@@ -796,7 +796,7 @@ export function SitesMock() {
                 <span className="hidden sm:inline">Order on WhatsApp</span>
               </span>
             </div>
-            <div className="mt-4 rounded-xl bg-gradient-to-br from-[#e11d48] via-[#be123c] to-[#4c0519] p-4 text-white sm:p-5">
+            <div className="mt-4 rounded-xl bg-gradient-to-br from-brand-red via-[#a80000] to-[#3a0000] p-4 text-white sm:p-5">
               <p className="font-display text-xl leading-tight font-semibold tracking-tight sm:text-2xl">
                 Fresh groceries,
                 <br />
@@ -836,7 +836,7 @@ export function SitesMock() {
         <div className="relative z-10 -mt-20 ml-auto mr-2 w-[10.5rem] rounded-[1.9rem] border-[5px] border-[#2a2a2e] bg-[#0a0a0a] p-1.5 shadow-[0_24px_50px_rgba(0,0,0,0.55)] sm:w-[11.5rem] lg:absolute lg:right-0 lg:bottom-0 lg:mt-0 lg:mr-0">
           <div className="mx-auto mb-1.5 h-1 w-10 rounded-full bg-white/20" aria-hidden />
           <div className="overflow-hidden rounded-[1.3rem] bg-white text-[#0a0a0a]">
-            <div className="bg-[#e11d48] px-3 pt-2.5 pb-3 text-white">
+            <div className="bg-brand-red px-3 pt-2.5 pb-3 text-white">
               <p className="text-[10px] text-white/85">Hello, Anita</p>
               <p className="font-display text-sm font-semibold tracking-tight">My orders</p>
             </div>
@@ -845,9 +845,9 @@ export function SitesMock() {
                 <p className="text-[11px] font-medium">Order #1048</p>
                 <p className="text-[10px] text-black/60">2 items · ₹1,280</p>
                 <div className="mt-1.5 h-1 rounded-full bg-black/10">
-                  <div className="h-full w-3/5 rounded-full bg-[#e11d48]" />
+                  <div className="h-full w-3/5 rounded-full bg-brand-red" />
                 </div>
-                <p className="mt-1 text-[10px] font-medium text-[#be123c]">Packing</p>
+                <p className="mt-1 text-[10px] font-medium text-brand-red">Packing</p>
               </div>
               <div className="rounded-lg border border-black/10 p-2">
                 <p className="text-[11px] font-medium">Order #1041</p>
@@ -860,7 +860,7 @@ export function SitesMock() {
                 <Home className="size-3.5" aria-hidden />
                 Home
               </span>
-              <span className="flex flex-col items-center gap-0.5 font-medium text-[#be123c]">
+              <span className="flex flex-col items-center gap-0.5 font-medium text-brand-red">
                 <ShoppingBag className="size-3.5" aria-hidden />
                 Orders
               </span>

@@ -1,13 +1,18 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
 import { useRef } from "react";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { PageShell } from "@/components/site/PageShell";
 import { Button, CONTACT_HREF, Eyebrow, Heading, Section } from "@/components/system";
 import { PREVIEW_CASES } from "@/data/preview-landing";
 import { CLIENT_WEBSITES, FEATURED_PROJECT, SOFTWARE_PROJECTS } from "@/data/work";
 import { useAutoScroll } from "@/lib/auto-scroll";
+import { absoluteUrl, orgRef, webPageNode } from "@/lib/schema";
+import { OG_IMAGE, ogImageTags } from "@/lib/seo";
 
-const TITLE = "Our Work · Case Studies & Shipped Projects | Admark Digitals";
+const TRUST_AND_HOPE_PATH = "/work/trust-and-hope";
+
+const TITLE = "Our Work · Case Studies and Shipped Projects | Admark Digitals";
 const DESCRIPTION =
   "Case studies, shipped software products and client websites by Admark Digitals, including Trust & Hope Radiology, REXU, Dronark Aerospace and Vivid Infrastructures.";
 
@@ -19,11 +24,81 @@ export const Route = createFileRoute("/work")({
       { property: "og:title", content: TITLE },
       { property: "og:description", content: DESCRIPTION },
       { property: "og:url", content: "https://www.admarkdigitals.com/work" },
+      ...ogImageTags(
+        "Admark Digitals work: case studies and shipped software projects",
+        OG_IMAGE.work,
+      ),
     ],
     links: [{ rel: "canonical", href: "https://www.admarkdigitals.com/work" }],
   }),
   component: WorkPage,
 });
+
+function buildWorkSchema() {
+  const projects = [
+    {
+      name: FEATURED_PROJECT.name,
+      url: FEATURED_PROJECT.url,
+      description: FEATURED_PROJECT.body,
+    },
+    ...SOFTWARE_PROJECTS.map((project) => ({
+      name: project.name,
+      url: absoluteUrl("/work"),
+      description: project.body,
+    })),
+    ...CLIENT_WEBSITES.map((site) => ({
+      name: site.name,
+      url: site.url ?? absoluteUrl("/work"),
+      description: site.quote,
+    })),
+    ...PREVIEW_CASES.map((item) => {
+      const description =
+        "result" in item && typeof item.result === "string"
+          ? item.result
+          : "problem" in item && typeof item.problem === "string"
+            ? item.problem
+            : item.outcome;
+      const isTrustAndHope = item.name === "Trust & Hope Radiology";
+      return {
+        name: item.name,
+        url: absoluteUrl(isTrustAndHope ? TRUST_AND_HOPE_PATH : "/work#case-studies"),
+        description,
+      };
+    }),
+  ];
+  const listId = `${absoluteUrl("/work")}#itemlist`;
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        ...webPageNode({
+          type: "CollectionPage",
+          path: "/work",
+          name: TITLE,
+          description: DESCRIPTION,
+        }),
+        mainEntity: { "@id": listId },
+      },
+      {
+        "@type": "ItemList",
+        "@id": listId,
+        name: "Admark Digitals work",
+        numberOfItems: projects.length,
+        itemListElement: projects.map((project, index) => ({
+          "@type": "ListItem",
+          position: index + 1,
+          item: {
+            "@type": "CreativeWork",
+            name: project.name,
+            description: project.description,
+            url: project.url,
+            creator: orgRef(),
+          },
+        })),
+      },
+    ],
+  };
+}
 
 function WorkPage() {
   const projectCount = 1 + SOFTWARE_PROJECTS.length;
@@ -33,7 +108,9 @@ function WorkPage() {
   useAutoScroll(websitesRef);
 
   return (
-    <PageShell>
+    <>
+      <JsonLd data={buildWorkSchema()} />
+      <PageShell>
       <Section id="work-hero" label="Our work" tone="light" pad="roomy" cta={false}>
         <Eyebrow className="max-sm:hidden">Our work</Eyebrow>
         <Heading
@@ -83,6 +160,13 @@ function WorkPage() {
                 <dd className="type-body mt-1 text-tone-fg">{featuredCase.result}</dd>
               </div>
             </dl>
+            <Link
+              to={TRUST_AND_HOPE_PATH}
+              className="type-caption mt-5 inline-flex min-h-11 items-center gap-1 font-medium text-tone-fg underline decoration-white/40 underline-offset-4 hover:decoration-white"
+            >
+              Read full case study
+              <ArrowUpRight className="size-4" aria-hidden />
+            </Link>
           </article>
 
           <div className="flex flex-col gap-3 sm:gap-4">
@@ -255,5 +339,6 @@ function WorkPage() {
         </div>
       </Section>
     </PageShell>
+    </>
   );
 }

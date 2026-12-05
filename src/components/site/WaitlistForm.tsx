@@ -12,9 +12,9 @@ import { cn } from "@/lib/utils";
 const HANDOFF_MS = 700;
 
 const INPUT =
-  "h-12 scroll-mt-4 w-full rounded-xl border border-black/45 bg-white px-3.5 text-base text-tone-fg placeholder:text-black/55 focus-visible:border-black focus-visible:outline-2 focus-visible:outline-offset-2 aria-[invalid=true]:border-[#be123c]";
+  "h-12 scroll-mt-4 w-full rounded-xl border border-black/45 bg-white px-3.5 text-base text-tone-fg placeholder:text-black/55 focus-visible:border-black focus-visible:outline-2 focus-visible:outline-offset-2 aria-[invalid=true]:border-brand-red";
 const LABEL = "type-caption mb-1.5 block font-medium text-tone-fg";
-const ERROR = "type-caption mt-1 text-[#be123c]";
+const ERROR = "type-caption mt-1 text-brand-red";
 
 type Errors = { name?: string; phone?: string; consent?: string };
 type Status = "idle" | "sending" | "sent";

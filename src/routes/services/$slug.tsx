@@ -2,11 +2,16 @@ import { createFileRoute, notFound } from "@tanstack/react-router";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { PageShell } from "@/components/site/PageShell";
 import { ServicePageTemplate } from "@/components/site/ServicePageTemplate";
-import {
-  getServicePageBySlug,
-  SERVICE_PAGES,
-  type ServicePageItem,
-} from "@/data/service-pages";
+import { getServicePageBySlug, SERVICE_PAGES, type ServicePageItem } from "@/data/service-pages";
+import { OG_IMAGE, ogImageTags, type OgImageKey } from "@/lib/seo";
+
+/** Money-page slugs that get a dedicated OG slot (same file today; swap in OG_IMAGE later). */
+const SERVICE_OG_KEY: Record<string, OgImageKey> = {
+  erp: "erp",
+  crm: "crm",
+  "whatsapp-automation": "whatsapp",
+  websites: "websites",
+};
 
 export const Route = createFileRoute("/services/$slug")({
   loader: ({ params }): ServicePageItem => {
@@ -19,6 +24,11 @@ export const Route = createFileRoute("/services/$slug")({
     const href = slug ? `https://www.admarkdigitals.com/services/${slug}` : undefined;
     const title = loaderData?.metaTitle || "Service | Admark Digitals";
     const description = loaderData?.metaDescription || "";
+    const ogKey = (slug && SERVICE_OG_KEY[slug]) || "default";
+    const ogAlt = loaderData?.name
+      ? `${loaderData.name} by Admark Digitals`
+      : "Admark Digitals service";
+    const indexable = loaderData?.indexable !== false;
     return {
       meta: [
         { title },
@@ -26,6 +36,9 @@ export const Route = createFileRoute("/services/$slug")({
         { property: "og:title", content: title },
         { property: "og:description", content: description },
         ...(href ? [{ property: "og:url", content: href }] : []),
+        ...ogImageTags(ogAlt, OG_IMAGE[ogKey]),
+        // Thin product stubs stay reachable but out of search until they are deepened.
+        ...(indexable ? [] : [{ name: "robots", content: "noindex, follow" }]),
       ],
       links: href ? [{ rel: "canonical", href }] : undefined,
     };
@@ -69,11 +82,15 @@ function ServiceDetailPage() {
             (s) => s.pillar !== service.pillar && s.slug !== service.slug,
           ).slice(0, 6 - samePillar.length),
         ];
-  // A page can name its own related pages (ERP, Q114). Otherwise the list is built automatically.
-  // Related names that no longer have a page (retired pillars) are dropped, so no link is dead.
-  const otherServices = (service.related ?? automaticOthers).filter((item) =>
-    SERVICE_PAGES.some((page) => page.slug === item.slug),
-  );
+  // A page can name its own related pages (ERP, Q114). Otherwise the list is built automatically
+  // from real SERVICE_PAGES. Overview-only related links use to: "/services".
+  const otherServices = service.related
+    ? service.related.filter((item) =>
+        item.to === "/services"
+          ? true
+          : Boolean(item.slug && SERVICE_PAGES.some((page) => page.slug === item.slug)),
+      )
+    : automaticOthers.map((page) => ({ name: page.name, slug: page.slug }));
 
   return (
     <PageShell>

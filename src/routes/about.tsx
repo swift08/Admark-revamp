@@ -1,13 +1,18 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { MapPin } from "lucide-react";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { ArrowUpRight, MapPin } from "lucide-react";
 import { useState } from "react";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { FounderAvatar } from "@/components/site/FounderAvatar";
 import { PageShell } from "@/components/site/PageShell";
 import { Button, CONTACT_HREF, Eyebrow, Heading, Section } from "@/components/system";
 import { AEO_FACTS, PREVIEW_KPIS } from "@/data/preview-landing";
+import { SCAN_PROFILES } from "@/data/scan-profiles";
+import { absoluteUrl, localBusinessNode, orgRef, webPageNode } from "@/lib/schema";
+import { OG_IMAGE, ogImageTags } from "@/lib/seo";
 
 const TITLE = "About Admark Digitals | Business Technology Consultancy in Mysuru";
 const DESCRIPTION =
-  "Admark Digitals is a business technology consultancy in Mysuru. We find the operational problem first, then build the software, automation or digital system that solves it.";
+  "Admark Digitals is a Mysuru business technology consultancy. We find the operational problem first, then build the software or automation that solves it.";
 
 /** Phone version of POSITIONING. */
 const POSITIONING_SHORT =
@@ -24,18 +29,65 @@ export const Route = createFileRoute("/about")({
       { property: "og:title", content: TITLE },
       { property: "og:description", content: DESCRIPTION },
       { property: "og:url", content: "https://www.admarkdigitals.com/about" },
+      ...ogImageTags("About Admark Digitals, business technology consultancy in Mysuru", OG_IMAGE.about),
     ],
     links: [{ rel: "canonical", href: "https://www.admarkdigitals.com/about" }],
   }),
   component: AboutPage,
 });
 
+function buildAboutSchema() {
+  const founderNodes = SCAN_PROFILES.map((profile) => {
+    const profileUrl = absoluteUrl(`/scan/${profile.slug}`);
+    return {
+      "@type": "Person" as const,
+      "@id": `${profileUrl}#person`,
+      name: profile.name,
+      jobTitle: profile.designation,
+      url: profileUrl,
+      ...(profile.image ? { image: absoluteUrl(profile.image) } : {}),
+      sameAs: [profile.linkedin],
+      worksFor: orgRef(),
+    };
+  });
+
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        ...webPageNode({
+          type: "AboutPage",
+          path: "/about",
+          name: TITLE,
+          description: DESCRIPTION,
+        }),
+        mainEntity: orgRef(),
+      },
+      {
+        ...localBusinessNode(),
+        description: DESCRIPTION,
+        foundingDate: AEO_FACTS.foundedYear,
+        numberOfEmployees: {
+          "@type": "QuantitativeValue",
+          value: AEO_FACTS.employees,
+        },
+        knowsAbout: [...AEO_FACTS.industries],
+        sameAs: [absoluteUrl("/scan")],
+        founder: founderNodes.map((node) => ({ "@id": node["@id"] })),
+      },
+      ...founderNodes,
+    ],
+  };
+}
+
 /** Story paragraphs after the first two are tucked behind a "Read full story" button on phones. */
 function AboutPage() {
   const [storyOpen, setStoryOpen] = useState(false);
   const later = storyOpen ? undefined : "max-md:hidden";
   return (
-    <PageShell>
+    <>
+      <JsonLd data={buildAboutSchema()} />
+      <PageShell>
       <Section id="about-hero" label="About Admark Digitals" tone="light" pad="roomy" cta={false}>
         <Eyebrow className="max-sm:hidden">About</Eyebrow>
         <Heading
@@ -145,11 +197,42 @@ function AboutPage() {
           className="sm:mt-3"
         />
         <p className="type-body-lg mt-4 max-w-2xl text-tone-muted max-sm:hidden">
-          The four people who lead Admark Digitals, each with their own profile.
+          The four people who lead Admark Digitals.
         </p>
-        <div className="mt-4 sm:mt-8">
+
+        <ul className="mt-6 grid gap-4 sm:mt-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
+          {SCAN_PROFILES.map((person, index) => (
+            <li key={person.slug}>
+              <Link
+                to="/scan/$slug"
+                params={{ slug: person.slug }}
+                className="group flex h-full flex-col gap-4 rounded-card border border-tone-line bg-white p-4 transition-colors hover:border-tone-fg/30 sm:p-5"
+              >
+                <FounderAvatar
+                  name={person.name}
+                  initials={person.initials}
+                  image={person.image}
+                  index={index}
+                  size="lg"
+                />
+                <div className="min-w-0">
+                  <p className="font-display text-lg font-medium tracking-tight text-tone-fg">
+                    {person.name}
+                  </p>
+                  <p className="type-caption mt-1 text-tone-muted">{person.designation}</p>
+                  <span className="type-caption mt-3 inline-flex min-h-11 items-center gap-1 font-medium text-tone-fg group-hover:underline">
+                    View profile
+                    <ArrowUpRight className="size-4" aria-hidden />
+                  </span>
+                </div>
+              </Link>
+            </li>
+          ))}
+        </ul>
+
+        <div className="mt-6">
           <Button variant="secondary" to="/scan">
-            Meet the Founders
+            All founder profiles
           </Button>
         </div>
       </Section>
@@ -175,5 +258,6 @@ function AboutPage() {
         </div>
       </Section>
     </PageShell>
+    </>
   );
 }

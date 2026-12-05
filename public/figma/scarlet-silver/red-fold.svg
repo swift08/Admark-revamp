@@ -10,19 +10,19 @@
 <feGaussianBlur stdDeviation="4" result="effect1_foregroundBlur_0_18"/>
 </filter>
 <linearGradient id="paint0_linear_0_18" x1="509" y1="146.033" x2="919" y2="800.033" gradientUnits="userSpaceOnUse">
-<stop stop-color="#FF9CA9"/>
-<stop offset="0.12" stop-color="#FF4059"/>
-<stop offset="0.3" stop-color="#FF001E"/>
-<stop offset="0.51" stop-color="#EE0015"/>
-<stop offset="0.72" stop-color="#B60016"/>
-<stop offset="0.88" stop-color="#771526"/>
+<stop stop-color="#FF9A9A"/>
+<stop offset="0.12" stop-color="#FF4040"/>
+<stop offset="0.3" stop-color="#E30102"/>
+<stop offset="0.51" stop-color="#E30102"/>
+<stop offset="0.72" stop-color="#A80000"/>
+<stop offset="0.88" stop-color="#5C0000"/>
 <stop offset="1" stop-color="#5B535F"/>
 </linearGradient>
 <radialGradient id="paint1_radial_0_18" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(379 132.033) scale(489 293.4)">
-<stop stop-color="#FFF4F6" stop-opacity="0.93"/>
-<stop offset="0.13" stop-color="#FFC4D0" stop-opacity="0.64"/>
-<stop offset="0.48" stop-color="#FF566F" stop-opacity="0.2"/>
-<stop offset="1" stop-color="#FF001C" stop-opacity="0"/>
+<stop stop-color="#FFF4F4" stop-opacity="0.93"/>
+<stop offset="0.13" stop-color="#FFC4C4" stop-opacity="0.64"/>
+<stop offset="0.48" stop-color="#E30102" stop-opacity="0.2"/>
+<stop offset="1" stop-color="#E30102" stop-opacity="0"/>
 </radialGradient>
 </defs>
 </svg>

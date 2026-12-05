@@ -20,9 +20,9 @@ import {
   JUSTDIAL_URL,
   OFFICE_ADDRESS,
 } from "@/lib/contact";
+import { OG_IMAGE, SITE_ORIGIN, ogImageTags } from "@/lib/seo";
 
-const SITE_URL = "https://www.admarkdigitals.com/";
-const OG_IMAGE_URL = "https://www.admarkdigitals.com/og-image.png";
+const SITE_URL = `${SITE_ORIGIN}/`;
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -34,14 +34,13 @@ export const Route = createFileRoute("/")({
       { property: "og:type", content: "website" },
       { property: "og:url", content: SITE_URL },
       { property: "og:site_name", content: "Admark Digitals" },
-      { property: "og:image", content: OG_IMAGE_URL },
-      { property: "og:image:width", content: "1200" },
-      { property: "og:image:height", content: "630" },
-      { property: "og:image:alt", content: "Admark Digitals: Business Technology Consultancy" },
+      ...ogImageTags(
+        "Admark Digitals homepage: business technology consultancy in Mysuru",
+        OG_IMAGE.home,
+      ),
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: PREVIEW_TITLE },
       { name: "twitter:description", content: PREVIEW_DESCRIPTION },
-      { name: "twitter:image", content: OG_IMAGE_URL },
     ],
     links: [
       { rel: "canonical", href: SITE_URL },
