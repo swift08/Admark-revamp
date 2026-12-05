@@ -1,16 +1,12 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowUpRight, Check, ChevronDown, Mail, Phone } from "lucide-react";
+import { ArrowUpRight, Check, ChevronDown, Mail } from "lucide-react";
 import { useEffect, useRef, useState, type FocusEvent, type FormEvent } from "react";
 import { Button, Eyebrow, Section } from "@/components/system";
-import { WhatsAppIcon } from "@/components/system/WhatsAppIcon";
 import { PREVIEW_NEEDS } from "@/data/preview-landing";
 import { attributionFooter, captureAttribution } from "@/lib/attribution";
 import {
   CONTACT_EMAIL,
-  CONTACT_PHONE_DISPLAY,
-  CONTACT_PHONE_URL,
   CONTACT_WHATSAPP_BASE_URL,
-  CONTACT_WHATSAPP_DISPLAY,
   CONTACT_WHATSAPP_URL,
 } from "@/lib/contact";
 import { pushClickEmail, pushFormStart, pushFormSubmit, pushGenerateLead } from "@/lib/gtm";
@@ -183,38 +179,9 @@ export function ContactSection({
           </p>
 
           {showDirectContacts ? (
-            <ul className="mt-4 border-b border-tone-line md:mt-7">
-              {/* Row 1: Merged WhatsApp or call */}
-              <li className="flex min-h-[4.5rem] items-center gap-3 border-t border-tone-line py-3">
-                <a
-                  href={CONTACT_WHATSAPP_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={() => pushGenerateLead("whatsapp")}
-                  className="group flex min-h-11 min-w-0 flex-1 items-center gap-3.5 focus-visible:outline-2 focus-visible:outline-offset-2"
-                >
-                  <span className="grid size-11 shrink-0 place-items-center rounded-full bg-white text-[#0a0a0a]">
-                    <WhatsAppIcon className="size-5" />
-                  </span>
-                  <span className="min-w-0 flex-1">
-                    <span className="type-caption block text-tone-fg">WhatsApp or call</span>
-                    <span className="block font-display text-lg leading-tight font-medium tracking-tight text-tone-fg group-hover:underline group-hover:underline-offset-4 sm:text-xl">
-                      {CONTACT_WHATSAPP_DISPLAY}
-                    </span>
-                  </span>
-                </a>
-                <a
-                  href={CONTACT_PHONE_URL}
-                  onClick={() => pushGenerateLead("phone")}
-                  aria-label={`Call ${CONTACT_PHONE_DISPLAY}`}
-                  className="inline-flex size-11 shrink-0 items-center justify-center rounded-full border border-white/60 text-tone-fg transition-colors hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-offset-2"
-                >
-                  <Phone className="size-4" aria-hidden />
-                </a>
-              </li>
-
-              {/* Row 2: Email */}
-              <li className="border-t border-tone-line max-md:hidden">
+            <ul className="mt-4 hidden border-b border-tone-line md:mt-7 md:block">
+              {/* Email — WhatsApp lives in the sitewide floating button */}
+              <li className="border-t border-tone-line">
                 <a
                   href={`mailto:${CONTACT_EMAIL}`}
                   onClick={() => pushClickEmail(CONTACT_EMAIL)}

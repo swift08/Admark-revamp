@@ -17,13 +17,11 @@ export function ResearchList() {
 
   return (
     <Section id="research" label="Research" tone="tint" pad="compact" cta={false}>
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
-        <p className="type-body-lg max-w-2xl text-tone-fg">
-          Research by our founders, published in {venueList()}.
-        </p>
+      <p className="type-body-lg max-w-3xl text-tone-fg">
+        Research by our founders, published in {venueList()}.{" "}
         <Link
           to="/research"
-          className="type-body group inline-flex min-h-11 w-fit shrink-0 items-center gap-1.5 font-medium text-tone-fg underline decoration-black/30 underline-offset-4 transition-colors hover:decoration-black"
+          className="group inline-flex items-center gap-1 font-medium text-tone-fg underline decoration-black/30 underline-offset-4 transition-colors hover:decoration-black"
         >
           All research
           <ArrowRight
@@ -31,7 +29,7 @@ export function ResearchList() {
             aria-hidden
           />
         </Link>
-      </div>
+      </p>
     </Section>
   );
 }

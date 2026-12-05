@@ -208,14 +208,14 @@ export function HowItWorks() {
           data-tone="tint"
           className={SHEET}
         >
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between max-sm:gap-3">
-            <div>
+          <div className="flex items-end justify-between gap-3">
+            <div className="min-w-0">
               <Eyebrow className="max-sm:hidden">Instagram</Eyebrow>
-              <h2 className="type-h2 mt-2.5 min-w-0 text-[clamp(1.75rem,2.4vw,2.6rem)] leading-[1.08] text-tone-fg">
+              <h2 className="type-h2 mt-2.5 min-w-0 text-[clamp(1.5rem,2.4vw,2.6rem)] leading-[1.08] text-tone-fg">
                 Latest from <span className="inline-block text-tone-accent">Instagram</span>
               </h2>
             </div>
-            <Button href={PREVIEW_INSTAGRAM} className="shrink-0 self-start sm:self-auto">
+            <Button href={PREVIEW_INSTAGRAM} className="shrink-0 self-end">
               Follow us
             </Button>
           </div>
