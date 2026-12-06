@@ -1,17 +1,20 @@
 import { Link, createFileRoute, notFound } from "@tanstack/react-router";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { Breadcrumbs } from "@/components/site/Breadcrumbs";
 import { FounderAvatar } from "@/components/site/FounderAvatar";
 import { PageShell } from "@/components/site/PageShell";
 import { Button, Eyebrow, Section } from "@/components/system";
-import { SCAN_PROFILES, getScanProfileBySlug } from "@/data/scan-profiles";
+import { ensureCmsSnapshot } from "@/cms/ssr";
+import { getScanProfileFromCms, getScanProfilesFromCms } from "@/cms/public";
 
 const SITE_URL = "https://www.admarkdigitals.com";
 const ORG_ID = `${SITE_URL}/#organization`;
 
 export const Route = createFileRoute("/scan/$slug")({
-  loader: ({ params }) => {
-    const profile = getScanProfileBySlug(params.slug);
+  loader: async ({ params }) => {
+    await ensureCmsSnapshot();
+    const profile = getScanProfileFromCms(params.slug);
     if (!profile) throw notFound();
     return profile;
   },
@@ -76,16 +79,12 @@ function ScanProfilePage() {
       <JsonLd data={scanSchema} />
 
       <Section id="profile" label={profile.name} tone="light" pad="roomy" cta={false}>
-        <nav aria-label="Breadcrumb" className="type-caption flex items-center gap-2 text-tone-muted">
-          <Link to="/scan" className="inline-flex items-center gap-1.5 hover:text-tone-fg">
-            <ArrowLeft className="size-4" aria-hidden />
-            Founders
-          </Link>
-          <span aria-hidden>/</span>
-          <span className="text-tone-fg" aria-current="page">
-            {profile.name}
-          </span>
-        </nav>
+        <Breadcrumbs
+          items={[
+            { label: "Founders", path: "/scan" },
+            { label: profile.name, path: `/scan/${profile.slug}` },
+          ]}
+        />
 
         <div
           className={
@@ -109,7 +108,7 @@ function ScanProfilePage() {
             <FounderAvatar
               name={profile.name}
               initials={profile.initials}
-              index={SCAN_PROFILES.findIndex((item) => item.slug === profile.slug)}
+              index={getScanProfilesFromCms().findIndex((item) => item.slug === profile.slug)}
               size="lg"
             />
           )}
@@ -156,7 +155,10 @@ function ScanProfilePage() {
               <ul className="mt-4 space-y-3">
                 {profile.areas.map((area) => (
                   <li key={area} className="type-body flex items-start gap-3 text-tone-fg">
-                    <span aria-hidden className="mt-2.5 size-1.5 shrink-0 rounded-full bg-tone-accent" />
+                    <span
+                      aria-hidden
+                      className="mt-2.5 size-1.5 shrink-0 rounded-full bg-tone-accent"
+                    />
                     {area}
                   </li>
                 ))}
@@ -178,7 +180,9 @@ function ScanProfilePage() {
                 ) : null}
               </dl>
               {profile.experience ? (
-                <p className="type-caption mt-4 text-tone-muted">Experience figures are approximate.</p>
+                <p className="type-caption mt-4 text-tone-muted">
+                  Experience figures are approximate.
+                </p>
               ) : null}
             </div>
           </div>

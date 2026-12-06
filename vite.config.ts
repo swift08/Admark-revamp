@@ -4,32 +4,39 @@ import tsConfigPaths from "vite-tsconfig-paths";
 import { tanstackStart } from "@tanstack/react-start/plugin/vite";
 import { nitro } from "nitro/vite";
 import viteReact from "@vitejs/plugin-react";
-import { SERVICE_PAGES } from "./src/data/service-pages";
-import { RESEARCH_ARTICLES } from "./src/data/research-articles";
 
 /**
- * Marketing routes are static content, so they are prerendered at build time and
- * served from the CDN edge instead of running a server function on every request.
- * `/services/$slug` is dynamic, so every slug is listed explicitly.
+ * Pages are NOT prerendered: the CMS content has to be read when a page is requested, so an
+ * edit in /admin reaches the live site (and search engines) without a redeploy. Instead the
+ * server renders each page and Vercel's CDN keeps it for a minute, then refreshes it in the
+ * background (stale-while-revalidate), so visitors still get edge-cached responses.
  */
-const PRERENDER_PATHS = [
-  "/",
-  "/services",
-  "/work",
-  "/work/trust-and-hope",
-  "/research",
-  "/careers",
-  "/privacy",
-  "/terms",
-  "/sitemap",
-  "/about",
-  "/contact",
-  "/products",
-  "/tools",
-  "/scan",
-  ...SERVICE_PAGES.map((item) => `/services/${item.slug}`),
-  ...RESEARCH_ARTICLES.map((article) => `/research/${article.slug}`),
-];
+const PAGE_CACHE = "public, max-age=0, s-maxage=60, stale-while-revalidate=600";
+
+/**
+ * Baseline security headers for every page. The CSP allows what the site really loads: Google
+ * Tag Manager, Google Maps, and Firebase Auth and Firestore. It keeps 'unsafe-inline' because the
+ * router and GTM inject inline scripts. Tighten it with nonces later if that is ever needed.
+ */
+const SECURITY_HEADERS = {
+  "content-security-policy": [
+    "default-src 'self'",
+    "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://apis.google.com",
+    "style-src 'self' 'unsafe-inline'",
+    "img-src 'self' data: blob: https:",
+    "font-src 'self' data:",
+    "connect-src 'self' https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://*.googleapis.com wss://*.googleapis.com https://*.firebaseapp.com https://*.firebaseio.com wss://*.firebaseio.com",
+    "frame-src https://www.googletagmanager.com https://maps.google.com https://www.google.com https://*.firebaseapp.com https://accounts.google.com",
+    "object-src 'none'",
+    "base-uri 'self'",
+    "form-action 'self'",
+    "frame-ancestors 'self'",
+  ].join("; "),
+  "x-content-type-options": "nosniff",
+  "x-frame-options": "SAMEORIGIN",
+  "referrer-policy": "strict-origin-when-cross-origin",
+  "permissions-policy": "camera=(), microphone=(), geolocation=(), payment=(), usb=()",
+};
 
 export default defineConfig({
   plugins: [
@@ -37,18 +44,16 @@ export default defineConfig({
     tsConfigPaths({ projects: ["./tsconfig.json"] }),
     tanstackStart({
       server: { entry: "server" },
-      pages: PRERENDER_PATHS.map((path) => ({ path })),
-      prerender: {
-        enabled: true,
-        // Only the listed pages, not whatever links the crawler happens to find.
-        crawlLinks: false,
-        failOnError: true,
-      },
     }),
     nitro({
       preset: process.env.VERCEL ? "vercel" : "node-server",
-      // Anything that still renders on demand (404s, /scan/$slug) runs in Mumbai.
+      // Server-rendered pages run in Mumbai, next to most visitors.
       vercel: { functions: { regions: ["bom1"] } },
+      routeRules: {
+        "/**": { headers: { ...SECURITY_HEADERS, "cache-control": PAGE_CACHE } },
+        // The admin is a signed-in app: never cache it.
+        "/admin/**": { headers: { ...SECURITY_HEADERS, "cache-control": "no-store" } },
+      },
     }),
     viteReact(),
   ],

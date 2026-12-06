@@ -179,7 +179,8 @@
   }
   html {
     color-scheme: dark;
-    overflow-x: clip;
+    /* Do not set overflow-x: clip on html/body — it makes overflow-y compute to auto and
+       clips position:fixed children (WhatsApp FAB). Horizontal clip lives on page wrappers. */
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
     /* The nav bar is fixed at the top (about 115px tall including its gap) and anchors keep 16px clear of it, so anchors stop below it. */
@@ -200,7 +201,6 @@
     font-family: var(--font-body);
     -webkit-font-smoothing: antialiased;
     font-feature-settings: "ss01", "cv11";
-    overflow-x: clip;
     min-height: 100dvh;
   }
   h1,
@@ -237,7 +237,8 @@
     textarea,
     summary,
     [role="button"] {
-      transition-property: color, background-color, border-color, outline-color, opacity, box-shadow !important;
+      transition-property:
+        color, background-color, border-color, outline-color, opacity, box-shadow !important;
       transition-duration: 0.15s !important;
     }
   }
@@ -815,5 +816,23 @@ li > .roll-card {
 @media (prefers-reduced-motion: reduce) {
   .roll-track {
     animation: none;
+  }
+}
+
+/* Client stories. The words fade; the sheet stays still. */
+.story-quote {
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity 0.4s var(--ds-ease),
+    transform 0.4s var(--ds-ease);
+}
+.story-quote[data-state="out"] {
+  opacity: 0;
+  transform: translateY(6px);
+}
+@media (prefers-reduced-motion: reduce) {
+  .story-quote {
+    transition: none;
   }
 }

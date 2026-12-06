@@ -2,7 +2,9 @@ import { createFileRoute, notFound } from "@tanstack/react-router";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { PageShell } from "@/components/site/PageShell";
 import { ServicePageTemplate } from "@/components/site/ServicePageTemplate";
-import { getServicePageBySlug, SERVICE_PAGES, type ServicePageItem } from "@/data/service-pages";
+import { ensureCmsSnapshot } from "@/cms/ssr";
+import { getMergedServiceBySlug, getMergedServicePages } from "@/lib/cms-services";
+import type { ServicePageItem } from "@/data/service-pages";
 import { OG_IMAGE, ogImageTags, type OgImageKey } from "@/lib/seo";
 
 /** Money-page slugs that get a dedicated OG slot (same file today; swap in OG_IMAGE later). */
@@ -14,8 +16,9 @@ const SERVICE_OG_KEY: Record<string, OgImageKey> = {
 };
 
 export const Route = createFileRoute("/services/$slug")({
-  loader: ({ params }): ServicePageItem => {
-    const service = getServicePageBySlug(params.slug);
+  loader: async ({ params }): Promise<ServicePageItem> => {
+    await ensureCmsSnapshot();
+    const service = getMergedServiceBySlug(params.slug);
     if (service) return service;
     throw notFound();
   },
@@ -69,8 +72,9 @@ function buildServiceSchema(service: ServicePageItem) {
 
 function ServiceDetailPage() {
   const service = Route.useLoaderData();
+  const allServices = getMergedServicePages();
 
-  const samePillar = SERVICE_PAGES.filter(
+  const samePillar = allServices.filter(
     (s) => s.pillar === service.pillar && s.slug !== service.slug,
   );
   const automaticOthers =
@@ -78,17 +82,15 @@ function ServiceDetailPage() {
       ? samePillar
       : [
           ...samePillar,
-          ...SERVICE_PAGES.filter(
-            (s) => s.pillar !== service.pillar && s.slug !== service.slug,
-          ).slice(0, 6 - samePillar.length),
+          ...allServices
+            .filter((s) => s.pillar !== service.pillar && s.slug !== service.slug)
+            .slice(0, 6 - samePillar.length),
         ];
-  // A page can name its own related pages (ERP, Q114). Otherwise the list is built automatically
-  // from real SERVICE_PAGES. Overview-only related links use to: "/services".
+  // A page can name its own related pages (ERP, Q114). Otherwise the list is built automatically.
+  // Overview-only related links use to: "/services".
   const otherServices = service.related
     ? service.related.filter((item) =>
-        item.to === "/services"
-          ? true
-          : Boolean(item.slug && SERVICE_PAGES.some((page) => page.slug === item.slug)),
+        Boolean(item.slug && allServices.some((page) => page.slug === item.slug)),
       )
     : automaticOthers.map((page) => ({ name: page.name, slug: page.slug }));
 

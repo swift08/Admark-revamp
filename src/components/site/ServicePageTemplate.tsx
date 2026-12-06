@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowDown, ArrowUpRight, Check } from "lucide-react";
+import { ArrowDown, ArrowUpRight, Check, ChevronDown } from "lucide-react";
+import { Breadcrumbs } from "@/components/site/Breadcrumbs";
 import { Button, CONTACT_HREF, Eyebrow, Heading, Section } from "@/components/system";
 import type { ServicePageItem } from "@/data/service-pages";
 import { cn } from "@/lib/utils";
@@ -30,16 +31,12 @@ export function ServicePageTemplate({ service, otherServices }: ServicePageTempl
     <>
       {/* 1. TITLE + PROMISE */}
       <Section id="overview" label={service.name} tone="light" pad="roomy" cta={false}>
-        <nav
-          aria-label="Breadcrumb"
-          className="type-caption mb-6 flex flex-wrap items-center gap-2 text-tone-muted"
-        >
-          <Link to="/services" className="transition-colors hover:text-tone-fg">
-            Services
-          </Link>
-          <span aria-hidden>/</span>
-          <span className="text-tone-fg">{service.name}</span>
-        </nav>
+        <Breadcrumbs
+          items={[
+            { label: "Services", path: "/services" },
+            { label: service.name, path: `/services/${service.slug}` },
+          ]}
+        />
 
         <div className="max-w-3xl">
           <div>
@@ -69,38 +66,41 @@ export function ServicePageTemplate({ service, otherServices }: ServicePageTempl
                   See results
                   <ArrowDown className="size-4" aria-hidden />
                 </Button>
-              ) : (
-                <Button variant="secondary" to="/work">
-                  See Our Work
+              ) : hasBuiltFor ? (
+                <Button variant="secondary" href="#built-for" arrow={false}>
+                  Who we built it for
+                  <ArrowDown className="size-4" aria-hidden />
                 </Button>
-              )}
+              ) : null}
             </div>
           </div>
         </div>
       </Section>
 
       {/* 2. WHAT IT IS */}
-      <Section id="what-it-is" label="What it is" tone="tint" pad="regular" cta={false}>
-        <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-12">
-          <div>
-            <Eyebrow>What it is</Eyebrow>
-            <Heading
-              size="h2"
-              as="h2"
-              text={`What ${service.name} actually does for your team.`}
-              accent={service.name}
-              className="mt-3"
-            />
+      {service.whatItIs.length > 0 ? (
+        <Section id="what-it-is" label="What it is" tone="tint" pad="regular" cta={false}>
+          <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-12">
+            <div>
+              <Eyebrow>What it is</Eyebrow>
+              <Heading
+                size="h2"
+                as="h2"
+                text={`What ${service.name} actually does for your team.`}
+                accent={service.name}
+                className="mt-3"
+              />
+            </div>
+            <div className="space-y-4">
+              {service.whatItIs.map((paragraph) => (
+                <p key={paragraph} className="type-body-lg text-tone-muted">
+                  {paragraph}
+                </p>
+              ))}
+            </div>
           </div>
-          <div className="space-y-4">
-            {service.whatItIs.map((paragraph) => (
-              <p key={paragraph} className="type-body-lg text-tone-muted">
-                {paragraph}
-              </p>
-            ))}
-          </div>
-        </div>
-      </Section>
+        </Section>
+      ) : null}
 
       {/* 2b. PROBLEMS */}
       {service.problems ? (
@@ -124,76 +124,84 @@ export function ServicePageTemplate({ service, otherServices }: ServicePageTempl
       ) : null}
 
       {/* 3. WHO IT IS FOR */}
-      <Section id="who-needs-it" label="Who it is for" tone="tint" pad="regular" cta={false}>
-        <Eyebrow>Who it is for</Eyebrow>
-        <Heading size="h2" as="h2" text="Who needs it." accent="needs it." className="mt-3" />
-        <div
-          className={cn(
-            "mt-8 grid gap-4 sm:grid-cols-2",
-            service.whoNeedsIt.length % 4 === 0 ? "lg:grid-cols-4" : "lg:grid-cols-3",
-          )}
-        >
-          {service.whoNeedsIt.map((item, idx) => (
-            <div key={item.title} className="rounded-card border border-tone-line bg-[#f5f5f6] p-6">
-              <span className="type-caption font-medium text-tone-accent tabular-nums">
-                {String(idx + 1).padStart(2, "0")}
-              </span>
-              <h3 className="type-h3 mt-3 text-tone-fg">{item.title}</h3>
-              <p className="type-body mt-2 text-tone-muted">{item.line}</p>
-            </div>
-          ))}
-        </div>
-        {service.decisionMakers ? (
-          <p className="type-body mt-8 text-tone-muted">
-            <span className="font-medium text-tone-fg">Typical decision-makers: </span>
-            {service.decisionMakers}
-          </p>
-        ) : null}
-      </Section>
+      {service.whoNeedsIt.length > 0 ? (
+        <Section id="who-needs-it" label="Who it is for" tone="tint" pad="regular" cta={false}>
+          <Eyebrow>Who it is for</Eyebrow>
+          <Heading size="h2" as="h2" text="Who needs it." accent="needs it." className="mt-3" />
+          <div
+            className={cn(
+              "mt-8 grid gap-4 sm:grid-cols-2",
+              service.whoNeedsIt.length % 4 === 0 ? "lg:grid-cols-4" : "lg:grid-cols-3",
+            )}
+          >
+            {service.whoNeedsIt.map((item, idx) => (
+              <div
+                key={item.title}
+                className="rounded-card border border-tone-line bg-[#f5f5f6] p-6"
+              >
+                <span className="type-caption font-medium text-tone-accent tabular-nums">
+                  {String(idx + 1).padStart(2, "0")}
+                </span>
+                <h3 className="type-h3 mt-3 text-tone-fg">{item.title}</h3>
+                <p className="type-body mt-2 text-tone-muted">{item.line}</p>
+              </div>
+            ))}
+          </div>
+          {service.decisionMakers ? (
+            <p className="type-body mt-8 text-tone-muted">
+              <span className="font-medium text-tone-fg">Typical decision-makers: </span>
+              {service.decisionMakers}
+            </p>
+          ) : null}
+        </Section>
+      ) : null}
 
       {/* 4. HOW IT WORKS */}
-      <Section id="how-it-works" label="How it works" tone="dark" pad="roomy" cta={false}>
-        <Eyebrow>How it works</Eyebrow>
-        <Heading
-          size="h2"
-          as="h2"
-          text={service.processHeading?.text ?? "How we build and roll it out, in four steps."}
-          accent={service.processHeading?.accent ?? "four steps."}
-          className="mt-3 max-w-3xl"
-        />
-        <ol className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {steps.map((step, idx) => (
-            <li
-              key={step.title}
-              className="flex flex-col rounded-card border border-tone-line bg-white/[0.04] p-6"
-            >
-              <span className="font-display text-3xl font-bold text-tone-accent tabular-nums">
-                {String(idx + 1).padStart(2, "0")}
-              </span>
-              <h3 className="type-h3 mt-3 text-tone-fg">{step.title}</h3>
-              <p className="type-body mt-2 text-tone-muted">{step.line}</p>
-              {step.points ? (
-                <ul className="type-caption mt-4 space-y-2 text-tone-muted">
-                  {step.points.map((point) => (
-                    <li key={point} className="flex gap-2">
-                      <span
-                        aria-hidden
-                        className="mt-1.5 size-1 shrink-0 rounded-full bg-tone-accent"
-                      />
-                      <span>{point}</span>
-                    </li>
-                  ))}
-                </ul>
-              ) : null}
-              {step.responsible ? (
-                <p className="type-caption mt-auto pt-4 text-tone-fg">
-                  <span className="font-medium">Responsible:</span> {step.responsible}
-                </p>
-              ) : null}
-            </li>
-          ))}
-        </ol>
-      </Section>
+      {steps.length > 0 ? (
+        <Section id="how-it-works" label="How it works" tone="dark" pad="roomy" cta={false}>
+          <Eyebrow>How it works</Eyebrow>
+          <Heading
+            size="h2"
+            as="h2"
+            text={service.processHeading?.text ?? "How we build and roll it out, in four steps."}
+            accent={service.processHeading?.accent ?? "four steps."}
+            className="mt-3 max-w-3xl"
+          />
+          {/* Phones: number beside the title in a tight row, so nine steps don't fill nine screens. */}
+          <ol className="mt-8 grid gap-3 sm:mt-10 sm:grid-cols-2 sm:gap-5 lg:grid-cols-4">
+            {steps.map((step, idx) => (
+              <li
+                key={step.title}
+                className="flex flex-col rounded-card border border-tone-line bg-white/[0.04] p-4 sm:p-6"
+              >
+                <span className="font-display text-xl font-bold text-tone-accent tabular-nums sm:text-3xl">
+                  {String(idx + 1).padStart(2, "0")}
+                </span>
+                <h3 className="type-h3 mt-1 text-tone-fg sm:mt-3">{step.title}</h3>
+                <p className="type-body mt-2 text-tone-muted">{step.line}</p>
+                {step.points ? (
+                  <ul className="type-caption mt-4 space-y-2 text-tone-muted">
+                    {step.points.map((point) => (
+                      <li key={point} className="flex gap-2">
+                        <span
+                          aria-hidden
+                          className="mt-1.5 size-1 shrink-0 rounded-full bg-tone-accent"
+                        />
+                        <span>{point}</span>
+                      </li>
+                    ))}
+                  </ul>
+                ) : null}
+                {step.responsible ? (
+                  <p className="type-caption mt-auto pt-4 text-tone-fg">
+                    <span className="font-medium">Responsible:</span> {step.responsible}
+                  </p>
+                ) : null}
+              </li>
+            ))}
+          </ol>
+        </Section>
+      ) : null}
 
       {/* 4b. SCOPE: what is included and what is not */}
       {service.scope ? (
@@ -209,9 +217,24 @@ export function ServicePageTemplate({ service, otherServices }: ServicePageTempl
           <p className="type-body-lg mt-5 max-w-3xl text-tone-muted">{service.scope.intro}</p>
           <div className="mt-8 grid gap-6 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
             <div className="grid gap-4 md:grid-cols-3 lg:grid-cols-1 xl:grid-cols-3">
-              {service.scope.included.map((group) => (
-                <div key={group.title} className={CARD}>
-                  <h3 className="type-h3 text-tone-fg">{group.title}</h3>
+              {service.scope.included.map((group, groupIdx) => (
+                <details
+                  key={group.title}
+                  open={groupIdx === 0}
+                  className={cn(CARD, "group self-start")}
+                >
+                  <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 [&::-webkit-details-marker]:hidden">
+                    <h3 className="type-h3 text-tone-fg">
+                      {group.title}{" "}
+                      <span className="type-caption font-normal text-tone-muted">
+                        ({group.items.length})
+                      </span>
+                    </h3>
+                    <ChevronDown
+                      className="size-5 shrink-0 text-tone-muted transition-transform group-open:rotate-180 motion-reduce:transition-none"
+                      aria-hidden
+                    />
+                  </summary>
                   <ul className="mt-4 space-y-2.5">
                     {group.items.map((item) => (
                       <li key={item} className={LIST_ITEM}>
@@ -220,11 +243,17 @@ export function ServicePageTemplate({ service, otherServices }: ServicePageTempl
                       </li>
                     ))}
                   </ul>
-                </div>
+                </details>
               ))}
             </div>
-            <div className="rounded-card border border-tone-line bg-[#f5f5f6] p-6 sm:p-7">
-              <h3 className="type-h3 text-tone-fg">Not included, unless agreed in the project</h3>
+            <details className="group self-start rounded-card border border-tone-line bg-[#f5f5f6] p-6 sm:p-7">
+              <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 [&::-webkit-details-marker]:hidden">
+                <h3 className="type-h3 text-tone-fg">Not included, unless agreed in the project</h3>
+                <ChevronDown
+                  className="size-5 shrink-0 text-tone-muted transition-transform group-open:rotate-180 motion-reduce:transition-none"
+                  aria-hidden
+                />
+              </summary>
               <ul className="mt-4 space-y-2.5">
                 {service.scope.excluded.map((item) => (
                   <li key={item} className={LIST_ITEM}>
@@ -237,7 +266,7 @@ export function ServicePageTemplate({ service, otherServices }: ServicePageTempl
                 ))}
               </ul>
               <p className="type-caption mt-6 text-tone-muted">{service.scope.excludedNote}</p>
-            </div>
+            </details>
           </div>
         </Section>
       ) : null}
@@ -296,40 +325,49 @@ export function ServicePageTemplate({ service, otherServices }: ServicePageTempl
             accent="chosen per project."
             className="mt-3"
           />
-          <div className="mt-8 grid gap-6 lg:grid-cols-2">
-            <div className={CARD}>
-              <h3 className="type-h3 text-tone-fg">Technology</h3>
-              <ul className="mt-4 space-y-2.5">
-                {service.technology.tools.map((item) => (
-                  <li key={item} className={LIST_ITEM}>
-                    <span
-                      aria-hidden
-                      className="mt-2.5 size-1.5 shrink-0 rounded-full bg-tone-muted"
-                    />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-              <p className="type-caption mt-5 text-tone-muted">{service.technology.toolsNote}</p>
+          <details className="group mt-8">
+            <summary className="type-body inline-flex min-h-11 cursor-pointer list-none items-center gap-2 font-medium text-tone-fg underline decoration-black/30 underline-offset-4 hover:decoration-black [&::-webkit-details-marker]:hidden">
+              See the technology and integrations
+              <ChevronDown
+                className="size-4 transition-transform group-open:rotate-180 motion-reduce:transition-none"
+                aria-hidden
+              />
+            </summary>
+            <div className="mt-6 grid gap-6 lg:grid-cols-2">
+              <div className={CARD}>
+                <h3 className="type-h3 text-tone-fg">Technology</h3>
+                <ul className="mt-4 space-y-2.5">
+                  {service.technology.tools.map((item) => (
+                    <li key={item} className={LIST_ITEM}>
+                      <span
+                        aria-hidden
+                        className="mt-2.5 size-1.5 shrink-0 rounded-full bg-tone-muted"
+                      />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+                <p className="type-caption mt-5 text-tone-muted">{service.technology.toolsNote}</p>
+              </div>
+              <div className={CARD}>
+                <h3 className="type-h3 text-tone-fg">Integrations</h3>
+                <ul className="mt-4 space-y-2.5">
+                  {service.technology.integrations.map((item) => (
+                    <li key={item} className={LIST_ITEM}>
+                      <span
+                        aria-hidden
+                        className="mt-2.5 size-1.5 shrink-0 rounded-full bg-tone-muted"
+                      />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+                <p className="type-caption mt-5 text-tone-muted">
+                  {service.technology.integrationsNote}
+                </p>
+              </div>
             </div>
-            <div className={CARD}>
-              <h3 className="type-h3 text-tone-fg">Integrations</h3>
-              <ul className="mt-4 space-y-2.5">
-                {service.technology.integrations.map((item) => (
-                  <li key={item} className={LIST_ITEM}>
-                    <span
-                      aria-hidden
-                      className="mt-2.5 size-1.5 shrink-0 rounded-full bg-tone-muted"
-                    />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-              <p className="type-caption mt-5 text-tone-muted">
-                {service.technology.integrationsNote}
-              </p>
-            </div>
-          </div>
+          </details>
         </Section>
       ) : null}
 
@@ -414,24 +452,24 @@ export function ServicePageTemplate({ service, otherServices }: ServicePageTempl
 
       {/* 4g. SUPPORT AFTER LAUNCH */}
       {service.support ? (
-        <Section id="support" label="Support" tone="light" pad="regular" cta={false}>
+        <Section id="support" label="Support" tone="light" pad="compact" cta={false}>
           <Eyebrow>Support</Eyebrow>
           <Heading
-            size="h2"
+            size="h3"
             as="h2"
             text={service.support.title}
             accent={service.support.accent}
-            className="mt-3"
+            className="mt-2"
           />
-          <div className="mt-8 grid gap-6 lg:grid-cols-2">
+          <dl className="mt-5 grid gap-x-8 gap-y-4 border-t border-tone-line pt-5 lg:grid-cols-2">
             {service.support.options.map((option) => (
-              <div key={option.title} className={CARD}>
-                <h3 className="type-h3 text-tone-fg">{option.title}</h3>
-                <p className="type-body mt-3 text-tone-muted">{option.body}</p>
+              <div key={option.title}>
+                <dt className="type-body font-medium text-tone-fg">{option.title}</dt>
+                <dd className="type-body mt-1 text-tone-muted">{option.body}</dd>
               </div>
             ))}
-          </div>
-          <p className="type-caption mt-6 max-w-3xl text-tone-muted">{service.support.note}</p>
+          </dl>
+          <p className="type-caption mt-4 max-w-3xl text-tone-muted">{service.support.note}</p>
         </Section>
       ) : null}
 

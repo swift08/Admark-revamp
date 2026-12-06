@@ -1,4 +1,4 @@
-/** Phone number checks shared by the contact form and the waitlist form. */
+/** Phone number checks used by the contact form. */
 
 export const PHONE_ERROR =
   "Enter a 10-digit mobile number, like 98765 43210. For another country, start with +.";

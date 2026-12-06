@@ -1,7 +1,8 @@
 import { ArrowLeft, ArrowRight } from "lucide-react";
-import { useEffect, useRef, useState, type KeyboardEvent, type TouchEvent } from "react";
+import { useEffect, useMemo, useRef, useState, type KeyboardEvent, type TouchEvent } from "react";
 import { Button, CONTACT_HREF, Eyebrow, Heading, Section } from "@/components/system";
-import { PREVIEW_CASES } from "@/data/preview-landing";
+import { useCmsSnapshot } from "@/cms/CmsProvider";
+import { getPublishedCaseStudies } from "@/cms/public";
 import { useMotionAllowed } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
@@ -20,58 +21,8 @@ type CaseSlide = {
   problem: string;
   built: string;
   result: string;
-  /** Set true while placeholder copy is in place so it is easy to spot and replace. */
-  isDraft?: boolean;
+  slug?: string;
 };
-
-const REAL_RADIOLOGY = PREVIEW_CASES[0];
-
-/**
- * Three case studies rendered in the slider below.
- * Slide 1 uses the verified Trust & Hope Radiology figures.
- * TODO(case studies 2 & 3): Replace the dummy figures and copy for Safe Wheels Group
- * and Srivatsanka Events with verified client data when ready.
- */
-const CASE_SLIDES: readonly CaseSlide[] = [
-  {
-    id: "trust-and-hope-radiology",
-    name: REAL_RADIOLOGY.name,
-    stats: [
-      { to: 2, prefix: "₹", suffix: "L+", label: "saved every month" },
-      { to: 80, suffix: "%", label: "less manual work" },
-    ],
-    problem: REAL_RADIOLOGY.problem,
-    built: REAL_RADIOLOGY.built,
-    result: REAL_RADIOLOGY.result,
-  },
-  {
-    // TODO(dummy data): replace Safe Wheels Group figures and copy with real client metrics.
-    id: "safe-wheels-group",
-    name: "Safe Wheels Group",
-    stats: [
-      { to: 100, suffix: "%", label: "paperless daily logs" },
-      { to: 15, suffix: " hrs", label: "saved every week" },
-    ],
-    problem: "Paper trip sheets, manual branch reconciliation, and slow end-of-day reporting.",
-    built: "A custom fleet and branch operations system with mobile check-ins and live dashboards.",
-    result: "Removed daily paper dependency and gave management real-time branch visibility.",
-    isDraft: true,
-  },
-  {
-    // TODO(dummy data): replace Srivatsanka Events figures and copy with real client metrics.
-    id: "srivatsanka-events",
-    name: "Srivatsanka Events",
-    stats: [
-      { to: 3, suffix: "x", label: "faster lead response" },
-      { to: 0, suffix: "", label: "missed enquiries" },
-    ],
-    problem: "Enquiries scattered across WhatsApp chats and calls with no follow-up tracking.",
-    built: "A custom CRM pipeline wired to WhatsApp automation and instant quote tracking.",
-    result: "Every enquiry is captured, assigned, and followed up on time with zero lost leads.",
-    isDraft: true,
-  },
-];
-
 /** Count-up length. Long enough to read as motion, short enough not to make anyone wait. */
 const COUNT_MS = 1400;
 
@@ -154,9 +105,23 @@ function CountUp({
 }
 
 export function CaseProof() {
+  useCmsSnapshot();
+  const slides: CaseSlide[] = getPublishedCaseStudies().map((item) => ({
+    id: item.id,
+    name: item.display.name,
+    stats: item.display.stats,
+    problem: item.display.problem,
+    built: item.display.built,
+    result: item.display.result,
+    slug: item.slug,
+  }));
   const [index, setIndex] = useState(0);
   const touchStartX = useRef<number | null>(null);
-  const total = CASE_SLIDES.length;
+  const total = slides.length;
+
+  if (total === 0) {
+    return null;
+  }
 
   const prev = () => setIndex((current) => (current === 0 ? total - 1 : current - 1));
   const next = () => setIndex((current) => (current === total - 1 ? 0 : current + 1));
@@ -208,30 +173,32 @@ export function CaseProof() {
             />
           </div>
 
-          <div className="flex items-center justify-end gap-2 self-start max-sm:hidden sm:min-w-[10.5rem] sm:self-end">
-            <span
-              className="type-caption mr-1.5 font-medium text-tone-fg tabular-nums"
-              aria-live="polite"
-            >
-              {String(index + 1).padStart(2, "0")} / {String(total).padStart(2, "0")}
-            </span>
-            <button
-              type="button"
-              onClick={prev}
-              aria-label="Previous case study"
-              className="inline-flex size-11 cursor-pointer items-center justify-center rounded-full border border-white/60 text-tone-fg transition-colors hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-offset-2"
-            >
-              <ArrowLeft className="size-4" aria-hidden />
-            </button>
-            <button
-              type="button"
-              onClick={next}
-              aria-label="Next case study"
-              className="inline-flex size-11 cursor-pointer items-center justify-center rounded-full border border-white/60 text-tone-fg transition-colors hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-offset-2"
-            >
-              <ArrowRight className="size-4" aria-hidden />
-            </button>
-          </div>
+          {total > 1 ? (
+            <div className="flex items-center justify-end gap-2 self-start max-sm:hidden sm:min-w-[10.5rem] sm:self-end">
+              <span
+                className="type-caption mr-1.5 font-medium text-tone-fg tabular-nums"
+                aria-live="polite"
+              >
+                {String(index + 1).padStart(2, "0")} / {String(total).padStart(2, "0")}
+              </span>
+              <button
+                type="button"
+                onClick={prev}
+                aria-label="Previous case study"
+                className="inline-flex size-11 cursor-pointer items-center justify-center rounded-full border border-white/60 text-tone-fg transition-colors hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-offset-2"
+              >
+                <ArrowLeft className="size-4" aria-hidden />
+              </button>
+              <button
+                type="button"
+                onClick={next}
+                aria-label="Next case study"
+                className="inline-flex size-11 cursor-pointer items-center justify-center rounded-full border border-white/60 text-tone-fg transition-colors hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-offset-2"
+              >
+                <ArrowRight className="size-4" aria-hidden />
+              </button>
+            </div>
+          ) : null}
         </div>
 
         {/* Sliding viewport */}
@@ -240,7 +207,7 @@ export function CaseProof() {
             className="flex transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none"
             style={{ transform: `translateX(-${index * 100}%)` }}
           >
-            {CASE_SLIDES.map((slide, slideIdx) => {
+            {slides.map((slide, slideIdx) => {
               const isCurrent = slideIdx === index;
               const steps = [
                 ["Problem", slide.problem],
@@ -306,11 +273,7 @@ export function CaseProof() {
         <div className="mt-4 flex items-center justify-between gap-3 sm:mt-7 sm:flex-row">
           <div className="flex flex-wrap items-center gap-3">
             <Button
-              to={
-                CASE_SLIDES[index]?.id === "trust-and-hope-radiology"
-                  ? "/work/trust-and-hope"
-                  : "/work"
-              }
+              to={slides[index]?.slug === "trust-and-hope" ? "/work/trust-and-hope" : "/work"}
             >
               Read case study
             </Button>
@@ -320,55 +283,59 @@ export function CaseProof() {
           </div>
 
           {/* Phones: counter and arrows next to the button instead of a second row of pills. */}
-          <div className="flex items-center gap-1.5 sm:hidden">
-            <span className="type-caption mr-1 font-medium text-tone-fg tabular-nums">
-              {String(index + 1).padStart(2, "0")} / {String(total).padStart(2, "0")}
-            </span>
-            <button
-              type="button"
-              onClick={prev}
-              aria-label="Previous case study"
-              className="inline-flex size-11 cursor-pointer items-center justify-center rounded-full border border-white/60 text-tone-fg focus-visible:outline-2 focus-visible:outline-offset-2"
-            >
-              <ArrowLeft className="size-4" aria-hidden />
-            </button>
-            <button
-              type="button"
-              onClick={next}
-              aria-label="Next case study"
-              className="inline-flex size-11 cursor-pointer items-center justify-center rounded-full border border-white/60 text-tone-fg focus-visible:outline-2 focus-visible:outline-offset-2"
-            >
-              <ArrowRight className="size-4" aria-hidden />
-            </button>
-          </div>
-
-          <div
-            className="flex items-center justify-end gap-2 self-start max-sm:hidden sm:min-w-[10.5rem] sm:self-auto"
-            role="tablist"
-            aria-label="Choose a case study"
-          >
-            {CASE_SLIDES.map((slide, slideIdx) => {
-              const active = slideIdx === index;
-              return (
+          {total > 1 ? (
+            <>
+              <div className="flex items-center gap-1.5 sm:hidden">
+                <span className="type-caption mr-1 font-medium text-tone-fg tabular-nums">
+                  {String(index + 1).padStart(2, "0")} / {String(total).padStart(2, "0")}
+                </span>
                 <button
-                  key={slide.id}
                   type="button"
-                  role="tab"
-                  aria-selected={active}
-                  aria-label={`Show ${slide.name}`}
-                  onClick={() => setIndex(slideIdx)}
-                  className={cn(
-                    "type-caption inline-flex min-h-11 cursor-pointer items-center rounded-full border px-3.5 font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2",
-                    active
-                      ? "border-white bg-white text-[#0a0a0a]"
-                      : "border-white/50 text-tone-fg hover:bg-white/15",
-                  )}
+                  onClick={prev}
+                  aria-label="Previous case study"
+                  className="inline-flex size-11 cursor-pointer items-center justify-center rounded-full border border-white/60 text-tone-fg focus-visible:outline-2 focus-visible:outline-offset-2"
                 >
-                  {String(slideIdx + 1).padStart(2, "0")}
+                  <ArrowLeft className="size-4" aria-hidden />
                 </button>
-              );
-            })}
-          </div>
+                <button
+                  type="button"
+                  onClick={next}
+                  aria-label="Next case study"
+                  className="inline-flex size-11 cursor-pointer items-center justify-center rounded-full border border-white/60 text-tone-fg focus-visible:outline-2 focus-visible:outline-offset-2"
+                >
+                  <ArrowRight className="size-4" aria-hidden />
+                </button>
+              </div>
+
+              <div
+                className="flex items-center justify-end gap-2 self-start max-sm:hidden sm:min-w-[10.5rem] sm:self-auto"
+                role="tablist"
+                aria-label="Choose a case study"
+              >
+                {slides.map((slide, slideIdx) => {
+                  const active = slideIdx === index;
+                  return (
+                    <button
+                      key={slide.id}
+                      type="button"
+                      role="tab"
+                      aria-selected={active}
+                      aria-label={`Show ${slide.name}`}
+                      onClick={() => setIndex(slideIdx)}
+                      className={cn(
+                        "type-caption inline-flex min-h-11 cursor-pointer items-center rounded-full border px-3.5 font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2",
+                        active
+                          ? "border-white bg-white text-[#0a0a0a]"
+                          : "border-white/50 text-tone-fg hover:bg-white/15",
+                      )}
+                    >
+                      {String(slideIdx + 1).padStart(2, "0")}
+                    </button>
+                  );
+                })}
+              </div>
+            </>
+          ) : null}
         </div>
       </div>
     </Section>

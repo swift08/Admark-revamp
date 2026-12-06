@@ -1,0 +1,18 @@
+{
+  "auth": {
+    "providers": {
+      "googleSignIn": {
+        "oAuthBrandDisplayName": "Admark Digitals",
+        "supportEmail": "info@admarkdigitals.com",
+        "authorizedRedirectUris": [
+          "https://www.admarkdigitals.com",
+          "https://admarkdigitals.com",
+          "http://localhost"
+        ]
+      }
+    }
+  },
+  "firestore": {
+    "rules": "firestore.rules"
+  }
+}

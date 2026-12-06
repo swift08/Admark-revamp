@@ -1,14 +1,17 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 import { ArrowRight, ArrowUpRight, Plus } from "lucide-react";
 import { useEffect, useId, useState, type ReactNode } from "react";
+import { useCmsSnapshot } from "@/cms/CmsProvider";
+import { getHeroKpis, getHomepage, getPublishedLogos } from "@/cms/public";
+import { PREVIEW_INSTAGRAM, PREVIEW_NAV_LOGO, PREVIEW_TOOLS_URL } from "@/data/preview-landing";
 import {
-  PREVIEW_INSTAGRAM,
-  PREVIEW_LOGOS,
-  PREVIEW_NAV_LOGO,
-  PREVIEW_KPIS,
-  PREVIEW_TOOLS_URL,
-} from "@/data/preview-landing";
-import { Button, CONTACT_HREF, GetQuoteButton } from "@/components/system";
+  Button,
+  CONTACT_HREF,
+  Eyebrow,
+  GetQuoteButton,
+  Heading,
+  Section,
+} from "@/components/system";
 import {
   CONTACT_EMAIL,
   CONTACT_PHONE_DISPLAY,
@@ -34,7 +37,7 @@ import { WhatWeBuild } from "@/components/site/WhatWeBuild";
 import { HowItWorks } from "@/components/site/HowItWorks";
 import { FreeToolsBand } from "@/components/site/FreeToolsBand";
 import { ResearchList } from "@/components/site/ResearchList";
-import { ContactSection } from "@/components/site/ContactSection";
+import { FloatingStories } from "@/components/site/FloatingStories";
 import { CaseProof } from "@/components/site/CaseProof";
 import { Studio } from "@/components/site/Studio";
 import { TeamWall } from "@/components/site/TeamWall";
@@ -61,10 +64,29 @@ export function LandingPage() {
         <ServiceMarquees>
           <FreeToolsBand />
         </ServiceMarquees>
+        <FloatingStories />
         <HowItWorks />
         <FoundersStrip />
         <ResearchList />
-        <ContactSection />
+        {/* One enquiry form for the whole site: it lives on /contact. This band only leads there. */}
+        <Section id="contact" label="Contact" tone="red" pad="compact" cta={false}>
+          <div className="flex flex-col items-start justify-between gap-5 lg:flex-row lg:items-center">
+            <div>
+              <Eyebrow className="max-sm:hidden">Contact</Eyebrow>
+              <Heading
+                size="h2"
+                as="h2"
+                text="Have a problem worth solving?"
+                accent="worth solving?"
+                className="max-w-2xl sm:mt-2"
+              />
+              <p className="type-body-lg mt-3 max-w-md text-tone-fg max-sm:hidden">
+                Share a few details and we will pick it up from there on WhatsApp.
+              </p>
+            </div>
+            <GetQuoteButton className="shrink-0" />
+          </div>
+        </Section>
       </main>
       <LandingFooter />
     </div>
@@ -79,6 +101,11 @@ const HERO_CARD_QUERY = "(min-width: 1024px) and (max-width: 1099px)";
 const HERO_SCENE_QUERY = "(min-width: 1100px)";
 
 function Hero() {
+  // Re-subscribe when CmsProvider hydrates from Firestore/local.
+  useCmsSnapshot();
+  const heroCopy = getHomepage().hero;
+  const heroKpis = getHeroKpis(3);
+  const logos = getPublishedLogos();
   const [showHeroCard, setShowHeroCard] = useState(false);
   const [showHeroScene, setShowHeroScene] = useState(false);
 
@@ -127,26 +154,25 @@ function Hero() {
           />
           <div className="relative mx-auto w-fit">
             <h1 className="font-display text-[clamp(2.5rem,5vw,4.15rem)] leading-[1.05] font-bold tracking-[-0.035em] text-balance text-black max-md:tracking-[-0.025em]">
-              Cut manual work.
+              {heroCopy.line1}
               <br />
-              Run your business
+              {heroCopy.line2}
               <br />
               <span className="text-[#8f0d2c] [text-shadow:0_0_20px_rgba(255,255,255,0.9),0_0_8px_rgba(255,255,255,1),0_1px_0_rgba(255,255,255,0.85)] md:text-[#c0123b] md:[text-shadow:none]">
-                on one system.
+                {heroCopy.accentLine}
               </span>
             </h1>
           </div>
           <p className="mx-auto mt-5 hidden max-w-xl text-base leading-relaxed text-pretty text-black/85 [text-shadow:0_0_14px_rgba(255,255,255,0.7)] sm:block">
-            We design and build custom software, websites, apps and automations that simplify
-            operations, reduce manual work and help businesses grow.
+            {heroCopy.subcopy}
           </p>
           <div className="mt-7 flex flex-wrap items-center justify-center gap-x-3 gap-y-4 max-md:flex-col">
-            <Button href={CONTACT_HREF}>Book a Free Consultation</Button>
+            <Button href={CONTACT_HREF}>{heroCopy.primaryCtaLabel}</Button>
             <Link
               to="/work"
               className="inline-flex min-h-11 items-center gap-1.5 border-b border-black/70 px-1 text-base font-medium text-black underline-offset-4 transition-colors hover:text-tone-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black"
             >
-              See Our Work
+              {heroCopy.secondaryCtaLabel}
               <ArrowRight aria-hidden="true" className="size-4" />
             </Link>
           </div>
@@ -156,9 +182,9 @@ function Hero() {
             data-fab-avoid
             className="mt-7 flex w-[90%] max-w-[calc(var(--ds-w-content)*0.9)] items-stretch md:hidden [&>li+li]:border-l [&>li+li]:border-black/15"
           >
-            {PREVIEW_KPIS.slice(0, 3).map((kpi) => (
+            {heroKpis.map((kpi) => (
               <li
-                key={kpi.label}
+                key={kpi.id}
                 className="flex min-w-0 flex-1 flex-col items-center justify-center px-1 py-1 text-center"
               >
                 <span className="font-display text-[1.625rem] leading-none font-bold tracking-tight text-black">
@@ -174,8 +200,8 @@ function Hero() {
             aria-label="Track record"
             className="mt-6 hidden items-center md:flex [&>li+li]:ml-5 [&>li+li]:border-l [&>li+li]:border-black/15 [&>li+li]:pl-5"
           >
-            {PREVIEW_KPIS.slice(0, 3).map((kpi) => (
-              <li key={kpi.label} className="flex items-baseline gap-2">
+            {heroKpis.map((kpi) => (
+              <li key={kpi.id} className="flex items-baseline gap-2">
                 <span className="font-display text-3xl leading-none font-bold tracking-tight text-black">
                   {kpi.value}
                 </span>
@@ -187,9 +213,7 @@ function Hero() {
 
         {/* Dashboard only mounts on wide screens, so phones never load its markup or float animations. */}
         {showHeroScene ? <HeroProductScene /> : null}
-        {showHeroCard ? (
-          <HeroProductCard className="absolute bottom-28 left-6 z-10 w-56" />
-        ) : null}
+        {showHeroCard ? <HeroProductCard className="absolute bottom-28 left-6 z-10 w-56" /> : null}
 
         <div
           data-fab-avoid
@@ -197,21 +221,19 @@ function Hero() {
         >
           <div className="ds-inner flex flex-col gap-4 sm:flex-row sm:items-center">
             <p className="shrink-0 font-display text-lg font-bold tracking-tight text-black sm:border-r sm:border-black/10 sm:pr-5">
-              Trusted by
+              {heroCopy.trustedByLabel}
             </p>
             <div className="logo-marquee min-w-0 flex-1" aria-label="Our clients">
               <ul className="logo-marquee-track">
                 {[0, 1].map((copy) =>
-                  PREVIEW_LOGOS.map((logo, logoIndex) => (
-                    <li key={`${copy}-${logo.name}`} aria-hidden={copy === 1 ? true : undefined}>
+                  logos.map((logo, logoIndex) => (
+                    <li key={`${copy}-${logo.id}`} aria-hidden={copy === 1 ? true : undefined}>
                       <img
                         src={logo.src}
-                        // First track: real client names. Duplicate track is decorative for the loop.
                         alt={copy === 0 ? logo.name : ""}
                         role={copy === 1 ? "presentation" : undefined}
                         width={logo.w}
                         height={logo.h}
-                        // Only the first few are on screen at load; the rest load as the strip scrolls.
                         loading={copy === 0 && logoIndex < EAGER_LOGOS ? "eager" : "lazy"}
                         decoding="async"
                         draggable={false}
@@ -392,16 +414,10 @@ export function LandingFooter() {
 
             <FooterGroup title="Services">
               {SITE_SERVICE_LINKS.map((item) => (
-                <li key={item.label}>
-                  {item.to ? (
-                    <Link to={item.to} hash={item.hash} className={FOOTER_LINK}>
-                      {item.label}
-                    </Link>
-                  ) : (
-                    <Link to="/services/$slug" params={{ slug: item.slug }} className={FOOTER_LINK}>
-                      {item.label}
-                    </Link>
-                  )}
+                <li key={item.hash}>
+                  <Link to={item.to} hash={item.hash} className={FOOTER_LINK}>
+                    {item.label}
+                  </Link>
                 </li>
               ))}
             </FooterGroup>
@@ -428,7 +444,8 @@ export function LandingFooter() {
           </div>
 
           <div className="mt-6 flex flex-col gap-5 sm:mt-10 sm:flex-row sm:items-center sm:justify-between sm:border-t sm:border-tone-line sm:pt-6">
-            <div className="type-caption space-y-1 text-tone-muted">
+            {/* Phones: right padding keeps these lines clear of the floating contact button. */}
+            <div className="type-caption space-y-1 text-tone-muted max-sm:pr-20">
               {/* The year is read in the browser, so it rolls over on 1 January without a rebuild. */}
               <p>
                 © <span suppressHydrationWarning>{new Date().getFullYear()}</span> Admark Digitals.

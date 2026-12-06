@@ -1,0 +1,152 @@
+rules_version = '2';
+// ===============================================================
+// Assumed Data Model
+// ===============================================================
+//
+// Collection: cms
+// Document IDs (fixed):
+//   logos, kpis, caseStudies, services, instagram, founders,
+//   researchArticles, publications, testimonials
+//     items: list (required, max size depends on the doc)
+//     updatedAt: timestamp (required, server time)
+//   homepage, aboutPage, careers, site
+//     data: map (required, known top-level keys only)
+//     updatedAt: timestamp (required, server time)
+//   meta
+//     schemaVersion: int (required, must stay 2)
+//     updatedAt: timestamp (required, server time)
+//
+// The public site reads these documents with getDoc and no login.
+// They are published marketing content, not private user records.
+//
+// Collection: cmsDrafts
+// Same document ids and shapes as cms (no meta). Unpublished work in
+// progress. ONLY the team can read, write or delete it, so a draft is
+// never visible on the public site or through the public REST API.
+// Publishing copies a draft into cms and deletes it from cmsDrafts.
+//
+// Nothing else in this database is readable or writable.
+//
+// Team access requires a verified Google account whose email is on the
+// allowlist below or @admarkdigitals.com. Keep this list identical to
+// src/cms/team.ts. Authority is the Auth token, not a field on the
+// document.
+// ===============================================================
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isTeamMember() {
+      return request.auth != null
+        && request.auth.token.email_verified == true
+        && request.auth.token.firebase.sign_in_provider == 'google.com'
+        && request.auth.token.email is string
+        && (
+          request.auth.token.email.lower().matches('[^@]+@admarkdigitals[.]com')
+          || request.auth.token.email.lower() in [
+            'tejasvijois@gmail.com',
+            'malipatilharshith@gmail.com',
+            'revanthkumars64@gmail.com',
+            'admarkkagency@gmail.com'
+          ]
+        );
+    }
+
+    function freshTimestamp() {
+      return request.resource.data.updatedAt == request.time;
+    }
+
+    function arrayLimit(docId) {
+      return docId == 'founders' ? 24
+        : docId == 'testimonials' ? 12
+        : (docId == 'kpis' || docId == 'caseStudies' || docId == 'services') ? 40
+        : 80;
+    }
+
+    function isValidArrayDoc(docId) {
+      return docId in [
+          'logos',
+          'kpis',
+          'caseStudies',
+          'services',
+          'instagram',
+          'founders',
+          'researchArticles',
+          'publications',
+          'testimonials'
+        ]
+        && request.resource.data.keys().hasOnly(['items', 'updatedAt'])
+        && request.resource.data.items is list
+        && request.resource.data.items.size() <= arrayLimit(docId)
+        && freshTimestamp();
+    }
+
+    function isValidObjectDoc(docId) {
+      return request.resource.data.keys().hasOnly(['data', 'updatedAt'])
+        && request.resource.data.data is map
+        && freshTimestamp()
+        && (
+          (docId == 'homepage'
+            && request.resource.data.data.keys().hasOnly([
+              'hero', 'about', 'howWeWork', 'caseProof', 'whatWeBuild', 'foundersStrip'
+            ]))
+          || (docId == 'aboutPage'
+            && request.resource.data.data.keys().hasOnly([
+              'metaTitle', 'metaDescription', 'heroHeading', 'heroAccent',
+              'positioning', 'positioningShort', 'locationLine', 'storyEyebrow',
+              'storyHeading', 'storyAccent', 'storyParagraphs', 'storyClosing',
+              'foundersHeading', 'foundersAccent', 'foundersLead', 'facts'
+            ]))
+          || (docId == 'careers'
+            && request.resource.data.data.keys().hasOnly([
+              'metaTitle', 'metaDescription', 'heroHeading', 'heroAccent', 'heroLead',
+              'applyHeading', 'applyAccent', 'applyCtaLabel', 'applyHref', 'openings'
+            ]))
+          || (docId == 'site'
+            && request.resource.data.data.keys().hasOnly(['seo', 'contactFaqs'])
+            && (!('contactFaqs' in request.resource.data.data)
+              || (request.resource.data.data.contactFaqs is list
+                && request.resource.data.data.contactFaqs.size() <= 40)))
+        );
+    }
+
+    function isValidMeta() {
+      return request.resource.data.keys().hasOnly(['schemaVersion', 'updatedAt'])
+        && request.resource.data.schemaVersion is int
+        && request.resource.data.schemaVersion == 2
+        && freshTimestamp();
+    }
+
+    function isPublicCmsDoc(docId) {
+      return docId in [
+        'logos', 'kpis', 'caseStudies', 'services', 'instagram', 'founders',
+        'researchArticles', 'publications', 'testimonials', 'homepage', 'aboutPage', 'careers', 'site', 'meta'
+      ];
+    }
+
+    function validCmsWrite(docId) {
+      return (docId == 'meta' && isValidMeta())
+        || isValidArrayDoc(docId)
+        || isValidObjectDoc(docId);
+    }
+
+    match /cms/{docId} {
+      allow get: if isPublicCmsDoc(docId);
+      allow list: if false;
+      allow create, update: if isTeamMember() && validCmsWrite(docId);
+      allow delete: if false;
+    }
+
+    // Unpublished drafts: the team only, never public.
+    match /cmsDrafts/{docId} {
+      allow get: if isTeamMember() && isPublicCmsDoc(docId) && docId != 'meta';
+      allow list: if false;
+      allow create, update: if isTeamMember() && docId != 'meta'
+        && (isValidArrayDoc(docId) || isValidObjectDoc(docId));
+      allow delete: if isTeamMember();
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

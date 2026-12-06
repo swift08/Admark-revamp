@@ -20,10 +20,13 @@ export const CONTACT_WHATSAPP_DISPLAY = "+91 96866 58055";
 /** Plain wa.me link. The contact form adds its own message to this. */
 export const CONTACT_WHATSAPP_BASE_URL = `https://wa.me/${CONTACT_WHATSAPP_E164}`;
 /** Message every WhatsApp button opens with. */
-export const CONTACT_WHATSAPP_MESSAGE =
-  "Hey, I'm looking to elevate my business. Let's connect.";
+export const CONTACT_WHATSAPP_MESSAGE = "Hey, I'm looking to elevate my business. Let's connect.";
 /** wa.me link with the message ready to send. Used by every WhatsApp button except the form. */
 export const CONTACT_WHATSAPP_URL = `${CONTACT_WHATSAPP_BASE_URL}?text=${encodeURIComponent(CONTACT_WHATSAPP_MESSAGE)}`;
+/** Careers "Apply" link. Job and internship applicants get their own opening line, not the project one. */
+export const CAREERS_WHATSAPP_MESSAGE =
+  "Hi Admark Digitals, I'd like to apply for a job or internship. I'm sharing my CV and a short introduction here.";
+export const CAREERS_WHATSAPP_URL = `${CONTACT_WHATSAPP_BASE_URL}?text=${encodeURIComponent(CAREERS_WHATSAPP_MESSAGE)}`;
 
 /** Registered office, as supplied by the owner. The footer and the structured data both read from here. */
 export const OFFICE_ADDRESS = {
@@ -42,8 +45,12 @@ export const OFFICE_ADDRESS = {
 
 /** Admark Digitals on Google Maps (the Google Business Profile). The only public office reference. */
 export const GOOGLE_MAPS_URL = "https://maps.app.goo.gl/Qu5BvjFNgxvP2iHA8";
-/** Coordinates of the Google Maps listing, used in structured data. */
+/** Coordinates of the Google Maps listing, used in structured data and the contact map. */
 export const GOOGLE_MAPS_GEO = { latitude: 12.3010738, longitude: 76.6325601 } as const;
+/** Embedded map of the office pin. No API key; the coordinates are the Google listing. */
+export const GOOGLE_MAPS_EMBED_URL = `https://maps.google.com/maps?q=${GOOGLE_MAPS_GEO.latitude},${GOOGLE_MAPS_GEO.longitude}&z=16&hl=en&output=embed`;
+/** Turn-by-turn directions from the visitor's location to the office pin. */
+export const GOOGLE_MAPS_DIRECTIONS_URL = `https://www.google.com/maps/dir/?api=1&destination=${GOOGLE_MAPS_GEO.latitude},${GOOGLE_MAPS_GEO.longitude}`;
 
 /** Third-party listing that exists today. Add other directories only once they are verified. */
 export const JUSTDIAL_URL =

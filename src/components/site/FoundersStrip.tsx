@@ -1,13 +1,16 @@
 import { useRef } from "react";
 import { Button, Eyebrow, Heading, Section } from "@/components/system";
 import { FounderAvatar } from "@/components/site/FounderAvatar";
-import { SCAN_PROFILES } from "@/data/scan-profiles";
+import { useCmsSnapshot } from "@/cms/CmsProvider";
+import { getScanProfilesFromCms } from "@/cms/public";
 import { useAutoScroll } from "@/lib/auto-scroll";
 
 /**
  * Homepage founders: names, designations and one link. No biographies here; those live on /scan.
  */
 export function FoundersStrip() {
+  useCmsSnapshot();
+  const profiles = getScanProfilesFromCms();
   const rowRef = useRef<HTMLUListElement>(null);
   // On phones the four founders sit in one slow-moving row instead of a tall stack.
   useAutoScroll(rowRef);
@@ -34,7 +37,7 @@ export function FoundersStrip() {
         aria-label="Founders"
         className="-mr-[var(--ds-pad-x)] mt-5 flex gap-3 overflow-x-auto pr-[var(--ds-pad-x)] [scrollbar-width:none] md:mt-10 md:mr-0 md:grid md:grid-cols-2 md:gap-x-8 md:gap-y-6 md:overflow-visible md:border-t md:border-tone-line md:pt-8 md:pr-0 lg:grid-cols-4 [&::-webkit-scrollbar]:hidden"
       >
-        {SCAN_PROFILES.map((person, index) => (
+        {profiles.map((person, index) => (
           <li
             key={person.slug}
             className="flex w-[15rem] shrink-0 items-center gap-3 rounded-2xl border border-tone-line px-3 py-2.5 md:w-auto md:gap-4 md:rounded-none md:border-0 md:p-0"

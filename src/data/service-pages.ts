@@ -718,7 +718,7 @@ const CORE_SERVICE_PAGES: readonly ServicePageItem[] = [
         logoSrc: "/clients/srivatsanka.webp",
         logoW: 126,
         logoH: 80,
-        caseHref: "/#case-studies",
+        caseHref: "/work",
         note: "WhatsApp lead bot into CRM",
       },
       {
@@ -1066,7 +1066,8 @@ const CORE_SERVICE_PAGES: readonly ServicePageItem[] = [
         "Semantic HTML and CSS engineered for mobile performance",
         "Analytics, Tag Manager and conversion tracking wiring",
       ],
-      toolsNote: "The final stack is chosen for each project. We do not force a single CMS on every client.",
+      toolsNote:
+        "The final stack is chosen for each project. We do not force a single CMS on every client.",
       integrations: [
         "WhatsApp and enquiry forms",
         "Analytics and ad tracking",
@@ -1583,7 +1584,7 @@ const CORE_SERVICE_PAGES: readonly ServicePageItem[] = [
         logoSrc: "/clients/srivatsanka.webp",
         logoW: 126,
         logoH: 80,
-        caseHref: "/#case-studies",
+        caseHref: "/work",
         note: "Event enquiries on WhatsApp",
       },
       {

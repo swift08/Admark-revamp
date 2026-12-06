@@ -35,13 +35,16 @@ export function pushGenerateLead(method: LeadMethod): void {
   if (method === "whatsapp") pushEvent({ event: "click_whatsapp" });
 }
 
-/** Fired once when a visitor begins interacting with an enquiry or waitlist form. */
+/** Fired once when a visitor begins interacting with the enquiry form. */
 export function pushFormStart(formId: string): void {
   pushEvent({ event: "form_start", form_id: formId });
 }
 
 /** Fired when a form is submitted (a user action, never on page load). `fields` carries extra context. */
-export function pushFormSubmit(formId: string, fields: Record<string, string | undefined> = {}): void {
+export function pushFormSubmit(
+  formId: string,
+  fields: Record<string, string | undefined> = {},
+): void {
   pushEvent({ event: "form_submit", form_id: formId, ...fields });
 }
 
@@ -62,7 +65,11 @@ export function pushClickWhatsapp(location?: string): void {
 
 /** Fired when a visitor clicks an important CTA button. */
 export function pushCtaClick(label: string, destination?: string): void {
-  pushEvent({ event: "cta_click", cta_label: label, ...(destination ? { cta_destination: destination } : {}) });
+  pushEvent({
+    event: "cta_click",
+    cta_label: label,
+    ...(destination ? { cta_destination: destination } : {}),
+  });
 }
 
 declare global {

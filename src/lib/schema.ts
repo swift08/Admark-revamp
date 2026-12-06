@@ -20,7 +20,9 @@ export const LOCAL_BUSINESS_ID = `${SITE_ORIGIN}/#localbusiness`;
 
 export function absoluteUrl(path = "/"): string {
   if (path.startsWith("http")) return path;
-  return path === "/" ? `${SITE_ORIGIN}/` : `${SITE_ORIGIN}${path.startsWith("/") ? path : `/${path}`}`;
+  return path === "/"
+    ? `${SITE_ORIGIN}/`
+    : `${SITE_ORIGIN}${path.startsWith("/") ? path : `/${path}`}`;
 }
 
 export function orgRef() {
@@ -81,6 +83,20 @@ export function localBusinessNode() {
       },
     ],
     parentOrganization: orgRef(),
+  };
+}
+
+/** Visible breadcrumb trail, in order. The last item is the current page. */
+export function breadcrumbListNode(items: readonly { name: string; path: string }[], path: string) {
+  return {
+    "@type": "BreadcrumbList" as const,
+    "@id": `${absoluteUrl(path)}#breadcrumb`,
+    itemListElement: items.map((item, index) => ({
+      "@type": "ListItem" as const,
+      position: index + 1,
+      name: item.name,
+      item: absoluteUrl(item.path),
+    })),
   };
 }
 

@@ -11,7 +11,11 @@ export function scrollToSection(id: string): boolean {
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   target.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
   // replaceState with the router's own state object, so its history bookkeeping is untouched.
-  window.history.replaceState(window.history.state, "", `${window.location.pathname}${window.location.search}#${id}`);
+  window.history.replaceState(
+    window.history.state,
+    "",
+    `${window.location.pathname}${window.location.search}#${id}`,
+  );
 
   if (!target.hasAttribute("tabindex")) target.setAttribute("tabindex", "-1");
   target.focus({ preventScroll: true });
@@ -30,7 +34,9 @@ export function useInPageHashLinks(): void {
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       if (window.location.pathname !== "/") return;
 
-      const anchor = (event.target as Element | null)?.closest<HTMLAnchorElement>('a[href^="/#"], a[href^="#"]');
+      const anchor = (event.target as Element | null)?.closest<HTMLAnchorElement>(
+        'a[href^="/#"], a[href^="#"]',
+      );
       if (!anchor || (anchor.target && anchor.target !== "_self")) return;
 
       const href = anchor.getAttribute("href") ?? "";

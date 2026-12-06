@@ -17,7 +17,8 @@ export const EXTENDED_SERVICE_PAGES: readonly ServicePageItem[] = [
     pillar: "build",
     category: "Build",
     name: "Business Consulting & Process Automation",
-    shortLine: "Map your workflows, identify bottlenecks, and turn repetitive manual handoffs into governed automation.",
+    shortLine:
+      "Map your workflows, identify bottlenecks, and turn repetitive manual handoffs into governed automation.",
     promise:
       "We analyse your business first, identify operational inefficiencies and recommend the right processes, systems and technology to improve how your business works.",
     metaTitle: "Business Process Automation and Consulting India | Admark",
@@ -146,7 +147,10 @@ export const EXTENDED_SERVICE_PAGES: readonly ServicePageItem[] = [
         { name: "Customer communication and follow-ups", availability: "Implemented" },
         { name: "Reporting", availability: "Implemented" },
         { name: "Cross-platform data synchronisation", availability: "Implemented" },
-        { name: "AI-powered document understanding and information extraction", availability: "Available to develop" },
+        {
+          name: "AI-powered document understanding and information extraction",
+          availability: "Available to develop",
+        },
       ],
       note: "HR workflow automation is not currently among the areas we have confirmed as implemented.",
     },
@@ -208,8 +212,10 @@ export const EXTENDED_SERVICE_PAGES: readonly ServicePageItem[] = [
     pillar: "automate",
     category: "Automate",
     name: "Document Automation (DocFlow)",
-    shortLine: "Turn invoices, POs, contracts, and forms into structured, actionable data automatically.",
-    promise: "Remove manual data entry from invoices, purchase orders and forms with DocFlow, our document automation system.",
+    shortLine:
+      "Turn invoices, POs, contracts, and forms into structured, actionable data automatically.",
+    promise:
+      "Remove manual data entry from invoices, purchase orders and forms with DocFlow, our document automation system.",
     metaTitle: "DocFlow — Document Automation | Admark Digitals",
     metaDescription:
       "AI extraction from invoices, purchase orders, contracts, and forms with validation, approval workflows, and direct ERP/accounting integration.",
@@ -218,16 +224,34 @@ export const EXTENDED_SERVICE_PAGES: readonly ServicePageItem[] = [
       "DocFlow syncs each document to your ERP or accounting ledger with a complete audit trail, sending only exceptions to a person for review.",
     ],
     whoNeedsIt: [
-      { title: "Accounts Payable Teams", line: "Automated vendor invoice extraction, GST checks, and ledger posting." },
-      { title: "Logistics & Distributors", line: "Delivery notes, GRNs, and purchase orders parsed without manual typing." },
-      { title: "Real Estate & Legal Ops", line: "Structured extraction from agreements, KYC packs, and client forms." },
-      { title: "Healthcare & Diagnostics", line: "Intake forms, billing sheets, and lab records digitized cleanly." },
+      {
+        title: "Accounts Payable Teams",
+        line: "Automated vendor invoice extraction, GST checks, and ledger posting.",
+      },
+      {
+        title: "Logistics & Distributors",
+        line: "Delivery notes, GRNs, and purchase orders parsed without manual typing.",
+      },
+      {
+        title: "Real Estate & Legal Ops",
+        line: "Structured extraction from agreements, KYC packs, and client forms.",
+      },
+      {
+        title: "Healthcare & Diagnostics",
+        line: "Intake forms, billing sheets, and lab records digitized cleanly.",
+      },
     ],
     howItWorks: [
       { title: "Ingest", line: "Receive PDFs, scans, photos, or emails from vendors and teams." },
       { title: "Extract", line: "AI pulls line items, totals, GST numbers, dates, and metadata." },
-      { title: "Validate & Approve", line: "Flag mismatches automatically and route exceptions for quick sign-off." },
-      { title: "Sync & Trigger", line: "Push clean records into your ERP/accounting system and trigger next actions." },
+      {
+        title: "Validate & Approve",
+        line: "Flag mismatches automatically and route exceptions for quick sign-off.",
+      },
+      {
+        title: "Sync & Trigger",
+        line: "Push clean records into your ERP/accounting system and trigger next actions.",
+      },
     ],
     builtFor: [],
     results: [],
@@ -254,7 +278,8 @@ export const EXTENDED_SERVICE_PAGES: readonly ServicePageItem[] = [
       accent: "Voice AI",
     },
     shortLine: "Always-on inbound and outbound voice operations with intelligent human handoff.",
-    promise: "Answer enquiries, book appointments and qualify leads with Voice AI agents that connect to your business systems.",
+    promise:
+      "Answer enquiries, book appointments and qualify leads with Voice AI agents that connect to your business systems.",
     metaTitle: "Voice AI for Business Calls | Admark Digitals",
     metaDescription:
       "Inbound and outbound Voice AI agents, wired to your CRM and ERP for enquiries, appointment booking, lead qualification, confirmations and payment reminders.",
@@ -263,16 +288,40 @@ export const EXTENDED_SERVICE_PAGES: readonly ServicePageItem[] = [
       "The agents can answer enquiries, book appointments and check order status, and can run lead qualification, appointment confirmations, feedback calls and payment reminders. They pass calls to your human team whenever needed.",
     ],
     whoNeedsIt: [
-      { title: "Clinics & Diagnostics", line: "24/7 appointment booking, rescheduling, and visit confirmation calls." },
-      { title: "Real Estate & Sales Teams", line: "Instant outbound lead qualification and site-visit scheduling." },
-      { title: "Service & Logistics Desks", line: "Live booking/order status answers without holding on the line." },
-      { title: "Finance & Subscriptions", line: "Polite, consistent payment reminders and renewal confirmations." },
+      {
+        title: "Clinics & Diagnostics",
+        line: "24/7 appointment booking, rescheduling, and visit confirmation calls.",
+      },
+      {
+        title: "Real Estate & Sales Teams",
+        line: "Instant outbound lead qualification and site-visit scheduling.",
+      },
+      {
+        title: "Service & Logistics Desks",
+        line: "Live booking/order status answers without holding on the line.",
+      },
+      {
+        title: "Finance & Subscriptions",
+        line: "Polite, consistent payment reminders and renewal confirmations.",
+      },
     ],
     howItWorks: [
-      { title: "Define call flows", line: "Map inbound FAQs, outbound scripts, and human escalation rules." },
-      { title: "Connect business systems", line: "Wire the voice agent to live CRM, ERP, calendar, or order APIs." },
-      { title: "Deploy & test", line: "Validate natural dialogue, accents, latency, and fallback handoffs." },
-      { title: "Monitor & log", line: "Every call outcome, transcript, and next action syncs straight to CRM." },
+      {
+        title: "Define call flows",
+        line: "Map inbound FAQs, outbound scripts, and human escalation rules.",
+      },
+      {
+        title: "Connect business systems",
+        line: "Wire the voice agent to live CRM, ERP, calendar, or order APIs.",
+      },
+      {
+        title: "Deploy & test",
+        line: "Validate natural dialogue, accents, latency, and fallback handoffs.",
+      },
+      {
+        title: "Monitor & log",
+        line: "Every call outcome, transcript, and next action syncs straight to CRM.",
+      },
     ],
     builtFor: [],
     results: [],
@@ -299,7 +348,8 @@ export const EXTENDED_SERVICE_PAGES: readonly ServicePageItem[] = [
     category: "Operate",
     name: "Field Operations (FieldOps)",
     shortLine: "Coordinate field teams from dispatch to GPS-verified completion.",
-    promise: "Schedule, dispatch, track arrival, capture photo proof, collect sign-offs and log expenses in a mobile app set up around your team's work.",
+    promise:
+      "Schedule, dispatch, track arrival, capture photo proof, collect sign-offs and log expenses in a mobile app set up around your team's work.",
     buildStatus: {
       label: "Built to each client's requirements",
       note: "FieldOps is scoped around how your field team works, whether that is sales visits, deliveries, installations or driver tasks. We agree the features and price with you before any work starts.",
@@ -312,16 +362,40 @@ export const EXTENDED_SERVICE_PAGES: readonly ServicePageItem[] = [
       "A typical job follows a verified flow: Schedule → Dispatch → Execute → Verify (GPS, Photo, Sign-off, Expense) → Close. The exact steps are set for each client.",
     ],
     whoNeedsIt: [
-      { title: "Service & Maintenance Teams", line: "Ticket dispatch, arrival timestamps, and repair proof photos." },
-      { title: "Installation & Solar/Infra", line: "Site checklists, before/after photos, and customer sign-offs." },
-      { title: "Logistics & Delivery Ops", line: "GPS-verified drop-offs, proof of delivery, and trip expenses." },
-      { title: "Construction & Site Teams", line: "Daily site logs, attendance, material usage, and supervisor approvals." },
+      {
+        title: "Service & Maintenance Teams",
+        line: "Ticket dispatch, arrival timestamps, and repair proof photos.",
+      },
+      {
+        title: "Installation & Solar/Infra",
+        line: "Site checklists, before/after photos, and customer sign-offs.",
+      },
+      {
+        title: "Logistics & Delivery Ops",
+        line: "GPS-verified drop-offs, proof of delivery, and trip expenses.",
+      },
+      {
+        title: "Construction & Site Teams",
+        line: "Daily site logs, attendance, material usage, and supervisor approvals.",
+      },
     ],
     howItWorks: [
-      { title: "Schedule & Dispatch", line: "Assign jobs to the right technician or crew with full site details." },
-      { title: "GPS Arrival & Execute", line: "Field staff log arrival and complete guided task checklists on mobile." },
-      { title: "Photo & Sign-off", line: "Capture mandatory photos, digital customer sign-off, and expenses." },
-      { title: "Close & Bill", line: "Sync completed jobs straight to your ERP or invoicing workflow." },
+      {
+        title: "Schedule & Dispatch",
+        line: "Assign jobs to the right technician or crew with full site details.",
+      },
+      {
+        title: "GPS Arrival & Execute",
+        line: "Field staff log arrival and complete guided task checklists on mobile.",
+      },
+      {
+        title: "Photo & Sign-off",
+        line: "Capture mandatory photos, digital customer sign-off, and expenses.",
+      },
+      {
+        title: "Close & Bill",
+        line: "Sync completed jobs straight to your ERP or invoicing workflow.",
+      },
     ],
     builtFor: [],
     results: [],
@@ -435,10 +509,7 @@ export const EXTENDED_SERVICE_PAGES: readonly ServicePageItem[] = [
         },
         {
           title: "Delivery",
-          items: [
-            "A management dashboard.",
-            "Training and handover for operations teams.",
-          ],
+          items: ["A management dashboard.", "Training and handover for operations teams."],
         },
       ],
       excluded: [
@@ -469,13 +540,15 @@ export const EXTENDED_SERVICE_PAGES: readonly ServicePageItem[] = [
         "Mobile-friendly check-ins for drivers where needed",
         "QR profile generation for vehicles and drivers",
       ],
-      toolsNote: "Stack choices follow the project. REXU demonstrates the productised version of this stack.",
+      toolsNote:
+        "Stack choices follow the project. REXU demonstrates the productised version of this stack.",
       integrations: [
         "GPS device feeds and APIs",
         "Mobile check-ins",
         "QR-based vehicle and driver profiles",
       ],
-      integrationsNote: "Each GPS vendor and API is assessed individually before it is promised in scope.",
+      integrationsNote:
+        "Each GPS vendor and API is assessed individually before it is promised in scope.",
     },
     support: {
       title: "Support after launch.",
@@ -514,7 +587,7 @@ export const EXTENDED_SERVICE_PAGES: readonly ServicePageItem[] = [
         logoSrc: "/clients/safe-wheels.webp",
         logoW: 125,
         logoH: 80,
-        caseHref: "/#case-studies",
+        caseHref: "/work",
         note: "Paperless fleet and branch operations",
       },
       {
@@ -579,7 +652,8 @@ export const EXTENDED_SERVICE_PAGES: readonly ServicePageItem[] = [
     category: "Intelligence",
     name: "Business Intelligence (BI)",
     shortLine: "From fragmented reports to one trusted executive command centre.",
-    promise: "Unify CRM, ERP, website, marketing, WhatsApp, finance, accounting, and operations into live leadership dashboards.",
+    promise:
+      "Unify CRM, ERP, website, marketing, WhatsApp, finance, accounting, and operations into live leadership dashboards.",
     metaTitle: "Business Intelligence and Executive Dashboards | Admark Digitals",
     metaDescription:
       "Executive command centre dashboards unifying CRM, ERP, marketing, WhatsApp, finance, and operations for real-time revenue, margin, and KPI tracking.",
@@ -588,16 +662,40 @@ export const EXTENDED_SERVICE_PAGES: readonly ServicePageItem[] = [
       "Track live revenue, margins, sales funnel velocity, and operational KPIs from a single source of truth — so leadership can spot issues early and act fast.",
     ],
     whoNeedsIt: [
-      { title: "Founders & CXOs", line: "One daily view of revenue, margins, cash, and pipeline without chasing reports." },
-      { title: "Multi-branch Businesses", line: "Compare branch performance, stock turns, and collections side by side." },
-      { title: "Marketing & Growth Teams", line: "Tie ad spend and website traffic directly to closed CRM revenue." },
-      { title: "Finance & Ops Heads", line: "Live margin analysis, overdue tracking, and operational bottleneck alerts." },
+      {
+        title: "Founders & CXOs",
+        line: "One daily view of revenue, margins, cash, and pipeline without chasing reports.",
+      },
+      {
+        title: "Multi-branch Businesses",
+        line: "Compare branch performance, stock turns, and collections side by side.",
+      },
+      {
+        title: "Marketing & Growth Teams",
+        line: "Tie ad spend and website traffic directly to closed CRM revenue.",
+      },
+      {
+        title: "Finance & Ops Heads",
+        line: "Live margin analysis, overdue tracking, and operational bottleneck alerts.",
+      },
     ],
     howItWorks: [
-      { title: "Connect Data", line: "Pull live feeds from CRM, ERP, accounting, marketing, and WhatsApp." },
-      { title: "Model Metrics", line: "Define clean, consistent calculations for revenue, margin, and KPIs." },
-      { title: "Build Command Views", line: "Deliver role-based executive and department dashboards." },
-      { title: "Act on Signals", line: "Set automated alerts and scheduled summaries when metrics drift." },
+      {
+        title: "Connect Data",
+        line: "Pull live feeds from CRM, ERP, accounting, marketing, and WhatsApp.",
+      },
+      {
+        title: "Model Metrics",
+        line: "Define clean, consistent calculations for revenue, margin, and KPIs.",
+      },
+      {
+        title: "Build Command Views",
+        line: "Deliver role-based executive and department dashboards.",
+      },
+      {
+        title: "Act on Signals",
+        line: "Set automated alerts and scheduled summaries when metrics drift.",
+      },
     ],
     builtFor: [],
     results: [],
@@ -620,7 +718,8 @@ export const EXTENDED_SERVICE_PAGES: readonly ServicePageItem[] = [
     category: "Intelligence",
     name: "AI-Powered Inventory",
     shortLine: "Predict inventory instead of reacting to stockouts and dead capital.",
-    promise: "Demand forecasting, days-remaining runway, inventory health, and automated reorder PO suggestions.",
+    promise:
+      "Demand forecasting, days-remaining runway, inventory health, and automated reorder PO suggestions.",
     metaTitle: "AI-Powered Inventory Forecasting | Admark Digitals",
     metaDescription:
       "Predictive inventory software with demand forecasting, days-remaining runway, inventory health scoring, and automated reorder recommendations.",
@@ -629,16 +728,40 @@ export const EXTENDED_SERVICE_PAGES: readonly ServicePageItem[] = [
       "The system continuously scores inventory health and recommends timely purchase orders before stockouts happen.",
     ],
     whoNeedsIt: [
-      { title: "Distributors & Wholesalers", line: "Balancing hundreds of SKUs across fast movers and seasonal demand." },
-      { title: "Manufacturing Plants", line: "Forecasting raw-material runway so production lines never stall." },
-      { title: "Multi-store Retail", line: "Right-sizing branch stock and preventing over-ordering." },
-      { title: "E-commerce & D2C Brands", line: "Protecting bestsellers from stockouts while freeing locked capital." },
+      {
+        title: "Distributors & Wholesalers",
+        line: "Balancing hundreds of SKUs across fast movers and seasonal demand.",
+      },
+      {
+        title: "Manufacturing Plants",
+        line: "Forecasting raw-material runway so production lines never stall.",
+      },
+      {
+        title: "Multi-store Retail",
+        line: "Right-sizing branch stock and preventing over-ordering.",
+      },
+      {
+        title: "E-commerce & D2C Brands",
+        line: "Protecting bestsellers from stockouts while freeing locked capital.",
+      },
     ],
     howItWorks: [
-      { title: "Connect Sales & Stock", line: "Ingest historical sales, current stock, and supplier lead times." },
-      { title: "Forecast Demand", line: "Predict upcoming SKU demand and calculate days of runway remaining." },
-      { title: "Score Health", line: "Highlight stockout risks, slow movers, and excess capital lock-up." },
-      { title: "Trigger Reorders", line: "Generate recommended POs straight into your procurement workflow." },
+      {
+        title: "Connect Sales & Stock",
+        line: "Ingest historical sales, current stock, and supplier lead times.",
+      },
+      {
+        title: "Forecast Demand",
+        line: "Predict upcoming SKU demand and calculate days of runway remaining.",
+      },
+      {
+        title: "Score Health",
+        line: "Highlight stockout risks, slow movers, and excess capital lock-up.",
+      },
+      {
+        title: "Trigger Reorders",
+        line: "Generate recommended POs straight into your procurement workflow.",
+      },
     ],
     builtFor: [],
     results: [],
@@ -661,7 +784,8 @@ export const EXTENDED_SERVICE_PAGES: readonly ServicePageItem[] = [
     category: "Intelligence",
     name: "AI Quality Inspection",
     shortLine: "Computer vision at the point of production for defect detection and verification.",
-    promise: "Automated visual defect detection, assembly verification, packaging checks, and pass/fail quality logs.",
+    promise:
+      "Automated visual defect detection, assembly verification, packaging checks, and pass/fail quality logs.",
     metaTitle: "AI Quality Inspection and Production Vision | Admark Digitals",
     metaDescription:
       "Production-line computer vision for visual defect detection, product classification, assembly verification, packaging inspection, and edge inference.",
@@ -670,16 +794,40 @@ export const EXTENDED_SERVICE_PAGES: readonly ServicePageItem[] = [
       "It handles visual defect detection, product classification, assembly verification, and packaging inspection — with automated pass/fail workflows and low-latency edge inference.",
     ],
     whoNeedsIt: [
-      { title: "Discrete Manufacturing", line: "Detecting surface defects, missing parts, and assembly errors." },
-      { title: "Packaging & FMCG Lines", line: "Verifying labels, seals, print legibility, and pack completeness." },
-      { title: "Automotive & Components", line: "High-speed classification and traceable per-unit quality logs." },
-      { title: "Food & Pharma Packaging", line: "Consistent batch inspection with automated reject alerts." },
+      {
+        title: "Discrete Manufacturing",
+        line: "Detecting surface defects, missing parts, and assembly errors.",
+      },
+      {
+        title: "Packaging & FMCG Lines",
+        line: "Verifying labels, seals, print legibility, and pack completeness.",
+      },
+      {
+        title: "Automotive & Components",
+        line: "High-speed classification and traceable per-unit quality logs.",
+      },
+      {
+        title: "Food & Pharma Packaging",
+        line: "Consistent batch inspection with automated reject alerts.",
+      },
     ],
     howItWorks: [
-      { title: "Capture & Label", line: "Collect real line images under actual lighting and define defect classes." },
-      { title: "Train Vision Model", line: "Build and validate a custom detection model for your exact products." },
-      { title: "Deploy at the Edge", line: "Run real-time inference at the camera station with pass/fail alerts." },
-      { title: "Log Quality Records", line: "Store every inspection event and defect image in a searchable dashboard." },
+      {
+        title: "Capture & Label",
+        line: "Collect real line images under actual lighting and define defect classes.",
+      },
+      {
+        title: "Train Vision Model",
+        line: "Build and validate a custom detection model for your exact products.",
+      },
+      {
+        title: "Deploy at the Edge",
+        line: "Run real-time inference at the camera station with pass/fail alerts.",
+      },
+      {
+        title: "Log Quality Records",
+        line: "Store every inspection event and defect image in a searchable dashboard.",
+      },
     ],
     builtFor: [],
     results: [],
@@ -702,7 +850,8 @@ export const EXTENDED_SERVICE_PAGES: readonly ServicePageItem[] = [
     category: "Intelligence",
     name: "VisionOps (CCTV Intelligence)",
     shortLine: "Turn existing CCTV feeds into real-time operational event detection.",
-    promise: "Detect PPE exceptions, restricted zones, machine idle time, occupancy, material movement, and queues automatically.",
+    promise:
+      "Detect PPE exceptions, restricted zones, machine idle time, occupancy, material movement, and queues automatically.",
     metaTitle: "VisionOps — CCTV Operational Intelligence | Admark Digitals",
     metaDescription:
       "Computer vision on existing CCTV cameras for PPE compliance, restricted zone alerts, machine idle detection, occupancy, material movement, and queue monitoring.",
@@ -711,16 +860,40 @@ export const EXTENDED_SERVICE_PAGES: readonly ServicePageItem[] = [
       "It monitors safety and flow events — PPE compliance, restricted zones, machine state, occupancy, material movement, and queues — and sends real-time alerts to supervisors.",
     ],
     whoNeedsIt: [
-      { title: "Factories & Industrial Plants", line: "PPE exceptions, restricted zone entry, and machine idle-time tracking." },
-      { title: "Warehouses & Yards", line: "Loading-bay activity, material movement, and safety zone alerts." },
-      { title: "Retail & Hospitality", line: "Queue length detection, footfall occupancy, and counter responsiveness." },
-      { title: "Commercial Facilities", line: "Automated operational logging without adding manual security staff." },
+      {
+        title: "Factories & Industrial Plants",
+        line: "PPE exceptions, restricted zone entry, and machine idle-time tracking.",
+      },
+      {
+        title: "Warehouses & Yards",
+        line: "Loading-bay activity, material movement, and safety zone alerts.",
+      },
+      {
+        title: "Retail & Hospitality",
+        line: "Queue length detection, footfall occupancy, and counter responsiveness.",
+      },
+      {
+        title: "Commercial Facilities",
+        line: "Automated operational logging without adding manual security staff.",
+      },
     ],
     howItWorks: [
-      { title: "Audit Existing Cameras", line: "Assess camera angles, lighting, and environment for target events." },
-      { title: "Configure Event Rules", line: "Define zones, PPE rules, idle thresholds, and alert channels." },
-      { title: "Deploy Vision Pipeline", line: "Connect live feeds to event detection and supervisor alerts." },
-      { title: "Review Live Dashboard", line: "Track timestamped events, clips, and trends from one control view." },
+      {
+        title: "Audit Existing Cameras",
+        line: "Assess camera angles, lighting, and environment for target events.",
+      },
+      {
+        title: "Configure Event Rules",
+        line: "Define zones, PPE rules, idle thresholds, and alert channels.",
+      },
+      {
+        title: "Deploy Vision Pipeline",
+        line: "Connect live feeds to event detection and supervisor alerts.",
+      },
+      {
+        title: "Review Live Dashboard",
+        line: "Track timestamped events, clips, and trends from one control view.",
+      },
     ],
     builtFor: [],
     results: [],
@@ -743,7 +916,8 @@ export const EXTENDED_SERVICE_PAGES: readonly ServicePageItem[] = [
     category: "Intelligence",
     name: "VisionStock (Smart Warehouse)",
     shortLine: "See what is happening inside the warehouse — physical-to-digital alignment.",
-    promise: "Combine Computer Vision, Barcode, RFID, and Sensors for stock counting, shelf visibility, and dispatch verification.",
+    promise:
+      "Combine Computer Vision, Barcode, RFID, and Sensors for stock counting, shelf visibility, and dispatch verification.",
     metaTitle: "VisionStock — Smart Warehouse Intelligence | Admark Digitals",
     metaDescription:
       "Smart warehouse platform combining computer vision, barcode, RFID and sensors for automated stock counting, shelf visibility and dispatch verification.",
@@ -752,16 +926,34 @@ export const EXTENDED_SERVICE_PAGES: readonly ServicePageItem[] = [
       "Follow every item through Capture → Identify → Track → Reconcile for faster stock counts, shelf visibility, space utilization, and zero dispatch mismatches.",
     ],
     whoNeedsIt: [
-      { title: "High-Volume Warehouses", line: "Automated unit counts, shelf tracking, and real-time space utilization." },
-      { title: "Dispatch & Fulfillment Hubs", line: "Catching dispatch mismatches before trucks leave the bay." },
-      { title: "Manufacturing Stores", line: "Tracking raw materials and finished goods movement automatically." },
-      { title: "Multi-SKU Distributors", line: "Keeping physical racks continuously reconciled with ERP stock." },
+      {
+        title: "High-Volume Warehouses",
+        line: "Automated unit counts, shelf tracking, and real-time space utilization.",
+      },
+      {
+        title: "Dispatch & Fulfillment Hubs",
+        line: "Catching dispatch mismatches before trucks leave the bay.",
+      },
+      {
+        title: "Manufacturing Stores",
+        line: "Tracking raw materials and finished goods movement automatically.",
+      },
+      {
+        title: "Multi-SKU Distributors",
+        line: "Keeping physical racks continuously reconciled with ERP stock.",
+      },
     ],
     howItWorks: [
-      { title: "Capture", line: "Collect visual, barcode, RFID, and sensor signals at racks and bays." },
+      {
+        title: "Capture",
+        line: "Collect visual, barcode, RFID, and sensor signals at racks and bays.",
+      },
       { title: "Identify", line: "Recognize SKUs, unit counts, pallet IDs, and shelf locations." },
       { title: "Track", line: "Monitor stock movement, space utilization, and dispatch loading." },
-      { title: "Reconcile", line: "Align physical stock directly with your ERP and flag mismatches instantly." },
+      {
+        title: "Reconcile",
+        line: "Align physical stock directly with your ERP and flag mismatches instantly.",
+      },
     ],
     builtFor: [],
     results: [],
@@ -831,7 +1023,8 @@ export const EXTENDED_SERVICE_PAGES: readonly ServicePageItem[] = [
         line: "Building a clean API backbone before adding AI or BI dashboards.",
       },
     ],
-    decisionMakers: "Founders, operations heads, IT leads and finance managers who own the system stack.",
+    decisionMakers:
+      "Founders, operations heads, IT leads and finance managers who own the system stack.",
     howItWorks: [
       {
         title: "Audit systems and data",
@@ -889,7 +1082,8 @@ export const EXTENDED_SERVICE_PAGES: readonly ServicePageItem[] = [
         "Queued retries and sync logging",
         "Scheduled bridges for CSV or export-only tools where needed",
       ],
-      toolsNote: "The exact stack follows the systems we connect. We do not invent connectors for tools we cannot access.",
+      toolsNote:
+        "The exact stack follows the systems we connect. We do not invent connectors for tools we cannot access.",
       integrations: [
         "Meta and website lead sources",
         "WhatsApp Business workflows",

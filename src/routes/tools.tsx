@@ -1,7 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { getPageSeo } from "@/cms/public";
 import { Plus } from "lucide-react";
 import { useId, useState } from "react";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { Breadcrumbs } from "@/components/site/Breadcrumbs";
 import { PageShell } from "@/components/site/PageShell";
 import { Button, CONTACT_HREF, Eyebrow, Heading, Section } from "@/components/system";
 import { PREVIEW_TOOLS, PREVIEW_TOOLS_URL } from "@/data/preview-landing";
@@ -9,21 +11,21 @@ import { absoluteUrl, orgRef, webPageNode } from "@/lib/schema";
 import { cn } from "@/lib/utils";
 
 const SITE_URL = "https://www.admarkdigitals.com/tools";
-const TITLE = "Free Business Tools | Sticker Sheet Maker | Admark Digitals";
-const DESCRIPTION =
-  "Free, browser-based tools for small businesses from Admark Digitals. Print address labels from Excel with the Sticker Sheet Maker — no login, no data stored.";
 
 export const Route = createFileRoute("/tools")({
-  head: () => ({
-    meta: [
-      { title: TITLE },
-      { name: "description", content: DESCRIPTION },
-      { property: "og:title", content: TITLE },
-      { property: "og:description", content: DESCRIPTION },
-      { property: "og:url", content: SITE_URL },
-    ],
-    links: [{ rel: "canonical", href: SITE_URL }],
-  }),
+  head: () => {
+    const { title: TITLE, description: DESCRIPTION } = getPageSeo("tools");
+    return {
+      meta: [
+        { title: TITLE },
+        { name: "description", content: DESCRIPTION },
+        { property: "og:title", content: TITLE },
+        { property: "og:description", content: DESCRIPTION },
+        { property: "og:url", content: SITE_URL },
+      ],
+      links: [{ rel: "canonical", href: SITE_URL }],
+    };
+  },
   component: ToolsPage,
 });
 
@@ -83,8 +85,8 @@ function buildToolsSchema() {
         ...webPageNode({
           type: "WebPage",
           path: "/tools",
-          name: TITLE,
-          description: DESCRIPTION,
+          name: getPageSeo("tools").title,
+          description: getPageSeo("tools").description,
         }),
         mainEntity: [{ "@id": appId }, { "@id": howtoId }, { "@id": faqId }],
       },
@@ -201,6 +203,7 @@ function ToolsPage() {
       <JsonLd data={buildToolsSchema()} />
       <PageShell>
         <Section id="tool-hero" label="Free tools" tone="light" pad="compact" cta={false}>
+          <Breadcrumbs items={[{ label: "Free tools", path: "/tools" }]} />
           <Eyebrow>Free tools</Eyebrow>
           <Heading
             size="h1"
@@ -296,10 +299,10 @@ function ToolsPage() {
               the sheet; it does not sell hardware or force a brand of sticker paper.
             </p>
             <p>
-              This is the kind of free utility we publish while we build larger products and
-              custom systems. If you need something built for your team — packing slips, warehouse
-              tags, or an internal label workflow tied to your ERP — that work lives under
-              Services, scoped to your process.
+              This is the kind of free utility we publish while we build larger products and custom
+              systems. If you need something built for your team — packing slips, warehouse tags, or
+              an internal label workflow tied to your ERP — that work lives under Services, scoped
+              to your process.
             </p>
           </div>
 
@@ -323,7 +326,13 @@ function ToolsPage() {
           </div>
         </Section>
 
-        <Section id="sticker-faq" label="Sticker Sheet Maker FAQ" tone="tint" pad="regular" cta={false}>
+        <Section
+          id="sticker-faq"
+          label="Sticker Sheet Maker FAQ"
+          tone="tint"
+          pad="regular"
+          cta={false}
+        >
           <Eyebrow>FAQ</Eyebrow>
           <Heading
             size="h2"

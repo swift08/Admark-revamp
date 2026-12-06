@@ -5,12 +5,10 @@
  */
 
 export type ResearchArticleBlock =
-  | { type: "p"; text: string }
-  | { type: "list"; items: readonly string[] };
+  { type: "p"; text: string } | { type: "list"; items: readonly string[] };
 
 export type ResearchArticleCta =
-  | { kind: "contact"; label: string }
-  | { kind: "service"; label: string; slug: string };
+  { kind: "contact"; label: string } | { kind: "service"; label: string; slug: string };
 
 export type ResearchArticle = {
   slug: string;
@@ -79,8 +77,7 @@ export const RESEARCH_ARTICLES: readonly ResearchArticle[] = [
       "How AI assistants can cite sources and flag missing evidence, and why that matters for policies, procedures and contracts. An R&D note from Admark Digitals.",
     category: "AI and automation",
     date: "2026-12",
-    summary:
-      "How AI assistants can show their sources and admit when the evidence is missing.",
+    summary: "How AI assistants can show their sources and admit when the evidence is missing.",
     body: [
       {
         type: "p",

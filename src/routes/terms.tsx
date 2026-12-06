@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { Breadcrumbs } from "@/components/site/Breadcrumbs";
 import { PageShell } from "@/components/site/PageShell";
 import { Eyebrow, Heading, Section } from "@/components/system";
 import { CONTACT_EMAIL, UDYAM_NUMBER } from "@/lib/contact";
@@ -21,8 +22,7 @@ export const Route = createFileRoute("/terms")({
   component: TermsPage,
 });
 
-const LINK =
-  "text-tone-fg underline underline-offset-4 transition-colors hover:text-tone-accent";
+const LINK = "text-tone-fg underline underline-offset-4 transition-colors hover:text-tone-accent";
 
 /** Plain-language terms. Each block is one short heading and one paragraph. */
 const TERMS = [
@@ -40,7 +40,7 @@ const TERMS = [
   },
   {
     title: "Products and free tools",
-    body: "Products and tools linked from this site, such as Recon by Admark, Rasoi by Admark and the Sticker Sheet Maker, may have their own terms. Anything marked beta or coming soon may change or be withdrawn.",
+    body: "Products and tools linked from this site, such as REXU and the Sticker Sheet Maker, may have their own terms. Anything marked beta or coming soon may change or be withdrawn.",
   },
   {
     title: "Our content",
@@ -72,6 +72,7 @@ function TermsPage() {
   return (
     <PageShell>
       <Section id="terms" label="Website terms of use" tone="light" pad="roomy" cta={false}>
+        <Breadcrumbs items={[{ label: "Terms of use", path: "/terms" }]} />
         <Eyebrow>Terms</Eyebrow>
         <Heading
           size="display"

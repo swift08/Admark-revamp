@@ -18,7 +18,8 @@ export const AEO_FACTS = {
   founders: 4,
   employees: 7,
   employeesNote: "Includes founders, employees and interns.",
-  legalForm: "Unincorporated business. Registration as a Limited Liability Partnership (LLP) is planned, not complete.",
+  legalForm:
+    "Unincorporated business. Registration as a Limited Liability Partnership (LLP) is planned, not complete.",
   industries: [
     "Manufacturing",
     "Real estate",
@@ -37,7 +38,6 @@ export const AEO_FACTS = {
 export const PREVIEW_LOGOS = [
   { name: "Atharva Associates", src: "/clients/atharva.webp", w: 146, h: 80 },
   { name: "Tahrad", src: "/clients/tahrad.webp", w: 359, h: 80 },
-  { name: "REXU", src: "/clients/rexu.webp", w: 389, h: 80 },
   { name: "The Royal Passage Mysuru", src: "/clients/royal-passage.webp", w: 69, h: 80 },
   { name: "Srivatsanka", src: "/clients/srivatsanka.webp", w: 126, h: 80 },
   { name: "Reliable Logistics Solutions", src: "/clients/reliable.webp", w: 262, h: 80 },
@@ -185,4 +185,13 @@ export const PREVIEW_NEEDS = [
   "Website",
   "Mobile app",
   "WhatsApp automation",
+  "AI agents and voice AI",
+  "Document automation",
+  "Dashboards and reports",
+  "Integrations and APIs",
+  "Business consulting",
+  "Not sure yet",
 ] as const;
+
+/** Our own products, listed under the services in the "What do you need?" drop-down. */
+export const PREVIEW_PRODUCT_NEEDS = [{ id: "rexu", label: "REXU" }] as const;

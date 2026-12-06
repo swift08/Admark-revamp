@@ -1,7 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { getPageSeo } from "@/cms/public";
 import { ArrowUpRight, MapPin, Plus } from "lucide-react";
 import { useEffect, useId, useRef, useState } from "react";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { Breadcrumbs } from "@/components/site/Breadcrumbs";
 import { ContactSection } from "@/components/site/ContactSection";
 import { FaqSection } from "@/components/site/FaqSection";
 import { PageShell } from "@/components/site/PageShell";
@@ -14,6 +16,8 @@ import {
   CONTACT_PHONE_DISPLAY,
   CONTACT_PHONE_URL,
   CONTACT_WHATSAPP_URL,
+  GOOGLE_MAPS_DIRECTIONS_URL,
+  GOOGLE_MAPS_EMBED_URL,
   GOOGLE_MAPS_URL,
   OFFICE_ADDRESS,
 } from "@/lib/contact";
@@ -22,22 +26,22 @@ import { OG_IMAGE, ogImageTags } from "@/lib/seo";
 import { cn } from "@/lib/utils";
 
 const SITE_URL = "https://www.admarkdigitals.com/contact";
-const TITLE = "Contact Admark Digitals | Start a Project, Partnerships, Careers";
-const DESCRIPTION =
-  "Contact Admark Digitals in Mysuru. Start a software or automation project, ask a general question, discuss a partnership, or enquire about careers.";
 
 export const Route = createFileRoute("/contact")({
-  head: () => ({
-    meta: [
-      { title: TITLE },
-      { name: "description", content: DESCRIPTION },
-      { property: "og:title", content: TITLE },
-      { property: "og:description", content: DESCRIPTION },
-      { property: "og:url", content: SITE_URL },
-      ...ogImageTags("Contact Admark Digitals in Mysuru", OG_IMAGE.contact),
-    ],
-    links: [{ rel: "canonical", href: SITE_URL }],
-  }),
+  head: () => {
+    const { title: TITLE, description: DESCRIPTION } = getPageSeo("contact");
+    return {
+      meta: [
+        { title: TITLE },
+        { name: "description", content: DESCRIPTION },
+        { property: "og:title", content: TITLE },
+        { property: "og:description", content: DESCRIPTION },
+        { property: "og:url", content: SITE_URL },
+        ...ogImageTags("Contact Admark Digitals in Mysuru", OG_IMAGE.contact),
+      ],
+      links: [{ rel: "canonical", href: SITE_URL }],
+    };
+  },
   component: ContactPage,
 });
 
@@ -246,14 +250,68 @@ function buildContactSchema() {
         ...webPageNode({
           type: "ContactPage",
           path: "/contact",
-          name: TITLE,
-          description: DESCRIPTION,
+          name: getPageSeo("contact").title,
+          description: getPageSeo("contact").description,
         }),
         mainEntity: { "@id": LOCAL_BUSINESS_ID },
       },
       localBusinessNode(),
     ],
   };
+}
+
+function OfficeVisit() {
+  return (
+    <Section
+      id="visit"
+      label="Office location and directions"
+      tone="tint"
+      pad="regular"
+      cta={false}
+    >
+      <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-12">
+        <div>
+          <Eyebrow className="max-sm:hidden">Visit</Eyebrow>
+          <Heading
+            size="h2"
+            as="h2"
+            text="Find the Mysuru office."
+            accent="Mysuru office."
+            className="max-w-xl sm:mt-3"
+          />
+          <address className="type-body-lg mt-4 text-tone-fg not-italic">
+            {OFFICE_ADDRESS.lines.map((line) => (
+              <span key={line} className="block">
+                {line}
+              </span>
+            ))}
+          </address>
+          <ol className="type-body mt-5 list-decimal space-y-2 pl-5 text-tone-muted">
+            <li>Come to Saraswathipuram, Mysuru 570009.</li>
+            <li>The building is Prashanth Plaza, on 5th Cross, 4th Main.</li>
+            <li>The pin on the map is the same point as our Google listing.</li>
+          </ol>
+          <p className="type-body mt-4 max-w-xl text-tone-muted">
+            We also work with clients across India and remotely. For a visit, open directions and
+            the route starts from wherever you are.
+          </p>
+          <div className="mt-6 flex flex-wrap gap-3">
+            <Button href={GOOGLE_MAPS_DIRECTIONS_URL}>Get directions</Button>
+            <Button variant="secondary" href={GOOGLE_MAPS_URL} arrow={false}>
+              View on Google Maps
+            </Button>
+          </div>
+        </div>
+        <iframe
+          title="Map showing Admark Digitals at Prashanth Plaza, Saraswathipuram, Mysuru"
+          src={GOOGLE_MAPS_EMBED_URL}
+          loading="lazy"
+          referrerPolicy="no-referrer-when-downgrade"
+          className="aspect-[4/3] w-full rounded-card border border-tone-line bg-white"
+        />
+      </div>
+    </Section>
+  );
 }
 
 function ContactPage() {
@@ -265,6 +323,7 @@ function ContactPage() {
       <JsonLd data={buildContactSchema()} />
       <PageShell>
         <Section id="contact-hero" label="Contact overview" tone="light" pad="compact" cta={false}>
+          <Breadcrumbs items={[{ label: "Contact", path: "/contact" }]} />
           <Eyebrow className="max-sm:hidden">Contact</Eyebrow>
           <Heading
             size="display"
@@ -275,10 +334,7 @@ function ContactPage() {
           />
           <p className="type-body-lg mt-3 max-w-2xl text-tone-muted">
             We are based in Mysuru, Karnataka, and work with businesses across India and remotely.
-            <span className="max-sm:hidden">
-              {" "}
-              Start a project below, or open another topic.
-            </span>
+            <span className="max-sm:hidden"> Start a project below, or open another topic.</span>
           </p>
           <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-tone-muted">
             <span className="inline-flex items-center gap-1.5 text-tone-fg">
@@ -319,9 +375,9 @@ function ContactPage() {
           id={CONTACT_PROJECT_ID}
           eyebrow="Project enquiry"
           heading="Start a Project."
-          showDirectContacts={false}
         />
         <TopicsAccordion topics={TOPICS} />
+        <OfficeVisit />
         <FaqSection />
       </PageShell>
     </>

@@ -19,13 +19,9 @@ export type InstagramItem = {
   caption?: string;
 };
 
-/** The Recon carousel post. Three of the tiles are its first three slides. */
-const RECON_POST = "https://www.instagram.com/admarkdigitals/p/DgUpN4vkqNk/";
-
 /**
- * The homepage panel shows the first five: the two reels in the top row (9:16, shown in full),
- * then three Recon slides (4:5) in the second row. It renders only the heading + Follow button
- * while this list is empty.
+ * The homepage panel shows the first five tiles, in order. It renders only the heading + Follow
+ * button while this list is empty.
  *
  * The reel covers are the real cover images at their own size, with the Instagram play buttons
  * from the screenshots removed. They are small (about 256px wide), so swap in larger originals if
@@ -47,23 +43,5 @@ export const INSTAGRAM_ITEMS: readonly InstagramItem[] = [
     alt: "Admark Digitals Instagram reel — Free tool for print-ready stickers",
     href: "https://www.instagram.com/admarkdigitals/reel/DgaCdOYyS1I/",
     type: "reel",
-  },
-  {
-    imageSrc: "/products/recon-1.webp",
-    alt: "Recon carousel, slide 1: You didn't start a business to live inside Excel.",
-    href: RECON_POST,
-    type: "post",
-  },
-  {
-    imageSrc: "/products/recon-2.webp",
-    alt: "Recon carousel, slide 2: But every month, the same cycle.",
-    href: RECON_POST,
-    type: "post",
-  },
-  {
-    imageSrc: "/products/recon-3.webp",
-    alt: "Recon carousel, slide 3: Upload your bank statement. We do the reconciliation.",
-    href: RECON_POST,
-    type: "post",
   },
 ];

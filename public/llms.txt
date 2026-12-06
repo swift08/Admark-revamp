@@ -43,5 +43,5 @@
 ## Reference & Legal
 
 - [HTML Sitemap](https://www.admarkdigitals.com/sitemap): Every main page in one list.
-- [Privacy Policy](https://www.admarkdigitals.com/privacy): How contact and waitlist forms work via WhatsApp.
+- [Privacy Policy](https://www.admarkdigitals.com/privacy): How the contact form works via WhatsApp.
 - [Website Terms of Use](https://www.admarkdigitals.com/terms): Terms for using the website.

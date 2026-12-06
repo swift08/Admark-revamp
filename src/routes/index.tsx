@@ -4,12 +4,11 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import {
   AEO_DESCRIPTION,
   AEO_FACTS,
-  PREVIEW_DESCRIPTION,
   PREVIEW_INSTAGRAM,
   PREVIEW_NAV_LOGO,
-  PREVIEW_TITLE,
   PREVIEW_WALLPAPER_LAYERS,
 } from "@/data/preview-landing";
+import { getPageSeo } from "@/cms/public";
 import {
   CONTACT_CONNECT_EMAIL,
   CONTACT_EMAIL,
@@ -25,35 +24,38 @@ import { OG_IMAGE, SITE_ORIGIN, ogImageTags } from "@/lib/seo";
 const SITE_URL = `${SITE_ORIGIN}/`;
 
 export const Route = createFileRoute("/")({
-  head: () => ({
-    meta: [
-      { title: PREVIEW_TITLE },
-      { name: "description", content: PREVIEW_DESCRIPTION },
-      { property: "og:title", content: PREVIEW_TITLE },
-      { property: "og:description", content: PREVIEW_DESCRIPTION },
-      { property: "og:type", content: "website" },
-      { property: "og:url", content: SITE_URL },
-      { property: "og:site_name", content: "Admark Digitals" },
-      ...ogImageTags(
-        "Admark Digitals homepage: business technology consultancy in Mysuru",
-        OG_IMAGE.home,
-      ),
-      { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: PREVIEW_TITLE },
-      { name: "twitter:description", content: PREVIEW_DESCRIPTION },
-    ],
-    links: [
-      { rel: "canonical", href: SITE_URL },
-      // Above-the-fold hero assets: the nav logo and the five wallpaper layers.
-      { rel: "preload", href: PREVIEW_NAV_LOGO.src, as: "image", type: "image/webp" },
-      ...PREVIEW_WALLPAPER_LAYERS.map((href) => ({
-        rel: "preload",
-        href,
-        as: "image",
-        type: "image/svg+xml",
-      })),
-    ],
-  }),
+  head: () => {
+    const { title: PREVIEW_TITLE, description: PREVIEW_DESCRIPTION } = getPageSeo("home");
+    return {
+      meta: [
+        { title: PREVIEW_TITLE },
+        { name: "description", content: PREVIEW_DESCRIPTION },
+        { property: "og:title", content: PREVIEW_TITLE },
+        { property: "og:description", content: PREVIEW_DESCRIPTION },
+        { property: "og:type", content: "website" },
+        { property: "og:url", content: SITE_URL },
+        { property: "og:site_name", content: "Admark Digitals" },
+        ...ogImageTags(
+          "Admark Digitals homepage: business technology consultancy in Mysuru",
+          OG_IMAGE.home,
+        ),
+        { name: "twitter:card", content: "summary_large_image" },
+        { name: "twitter:title", content: PREVIEW_TITLE },
+        { name: "twitter:description", content: PREVIEW_DESCRIPTION },
+      ],
+      links: [
+        { rel: "canonical", href: SITE_URL },
+        // Above-the-fold hero assets: the nav logo and the five wallpaper layers.
+        { rel: "preload", href: PREVIEW_NAV_LOGO.src, as: "image", type: "image/webp" },
+        ...PREVIEW_WALLPAPER_LAYERS.map((href) => ({
+          rel: "preload",
+          href,
+          as: "image",
+          type: "image/svg+xml",
+        })),
+      ],
+    };
+  },
   component: Home,
 });
 
@@ -83,7 +85,11 @@ function Home() {
         geo: { "@type": "GeoCoordinates", ...GOOGLE_MAPS_GEO },
         contactPoint: [
           { "@type": "ContactPoint", contactType: "general enquiries", email: CONTACT_EMAIL },
-          { "@type": "ContactPoint", contactType: "business enquiries", email: CONTACT_CONNECT_EMAIL },
+          {
+            "@type": "ContactPoint",
+            contactType: "business enquiries",
+            email: CONTACT_CONNECT_EMAIL,
+          },
         ],
         url: SITE_URL,
         logo: `${SITE_URL}favicon.webp`,

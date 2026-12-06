@@ -52,8 +52,8 @@ Products are listed at https://www.admarkdigitals.com/products and free utilitie
 
 - Sticker Sheet Maker (https://print.admarkdigitals.com): Free tool to turn an Excel list into printed address labels. Free forever, no login, data is not stored.
 - REXU (https://rexu.in/): Fleet management SaaS (Beta) with QR-based vehicle and driver profiles and emergency contacts.
-- Recon by Admark (Coming soon · Beta testing): Bank reconciliation software with Excel import, Tally integration and reconciliation reports. Early access waitlist on /products#recon.
-- Rasoi by Admark (Coming soon · In development): QR-based restaurant digital menu, table ordering, kitchen alerts and billing. Early access waitlist on /products#rasoi.
+- Recon by Admark (Coming soon · Beta testing): Bank reconciliation software with Excel import, Tally integration and reconciliation reports. Ask about early access via the contact form.
+- Rasoi by Admark (Coming soon · In development): QR-based restaurant digital menu, table ordering, kitchen alerts and billing. Ask about early access via the contact form.
 
 ## Selected Work
 

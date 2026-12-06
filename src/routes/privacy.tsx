@@ -1,11 +1,12 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+﻿import { createFileRoute, Link } from "@tanstack/react-router";
+import { Breadcrumbs } from "@/components/site/Breadcrumbs";
 import { PageShell } from "@/components/site/PageShell";
 import { Eyebrow, Heading, Section } from "@/components/system";
 import { CONTACT_EMAIL } from "@/lib/contact";
 
 const TITLE = "Privacy Notice | Admark Digitals";
 const DESCRIPTION =
-  "How Admark Digitals handles contact forms, waitlists, Google Tag Manager, cookies and analytics. Email info@admarkdigitals.com with questions.";
+  "How Admark Digitals handles the contact form, Google Tag Manager, cookies and analytics. Email info@admarkdigitals.com with questions.";
 
 export const Route = createFileRoute("/privacy")({
   head: () => ({
@@ -25,6 +26,7 @@ function PrivacyPage() {
   return (
     <PageShell>
       <Section id="privacy" label="Privacy notice" tone="light" pad="roomy" cta={false}>
+        <Breadcrumbs items={[{ label: "Privacy notice", path: "/privacy" }]} />
         <Eyebrow>Privacy</Eyebrow>
         <Heading
           size="display"
@@ -44,10 +46,10 @@ function PrivacyPage() {
             >
               www.admarkdigitals.com
             </a>
-            , including our contact and waitlist forms, Google Tag Manager, cookies and similar
-            technologies. Admark Digitals is based in Mysuru, Karnataka, India. We process personal
-            data in line with India&apos;s Digital Personal Data Protection Act, 2023 (DPDP Act),
-            where it applies.
+            , including our contact form, Google Tag Manager, cookies and similar technologies.
+            Admark Digitals is based in Mysuru, Karnataka, India. We process personal data in line
+            with India&apos;s Digital Personal Data Protection Act, 2023 (DPDP Act), where it
+            applies.
           </p>
 
           <h2 className="type-h3 pt-2 text-tone-fg">Who we are</h2>
@@ -62,26 +64,20 @@ function PrivacyPage() {
             .
           </p>
 
-          <h2 className="type-h3 pt-2 text-tone-fg">Contact and waitlist forms</h2>
+          <h2 className="type-h3 pt-2 text-tone-fg">Contact form</h2>
           <p>
-            The contact form on the homepage and on the{" "}
+            There is one contact form, on the{" "}
             <Link
               to="/contact"
               className="text-tone-fg underline underline-offset-4 transition-colors hover:text-tone-accent"
             >
               Contact
             </Link>{" "}
-            page asks for your name, phone number, what you need and, if you like, a short note. The
-            waitlist forms for Recon by Admark and Rasoi by Admark on the{" "}
-            <Link
-              to="/products"
-              className="text-tone-fg underline underline-offset-4 transition-colors hover:text-tone-accent"
-            >
-              Products
-            </Link>{" "}
-            page ask for your name, phone number and, optionally, your business name. If you arrived
-            from an ad, both forms also add the campaign tags from the link you clicked (such as
-            utm_source or gclid) to the end of the message.
+            page. Every enquiry button on this website, including those for our products, leads
+            there. The form asks for your name, phone number, what you need (a service or one of our
+            products) and, if you like, a short note. If you arrived from an ad, it also adds the
+            campaign tags from the link you clicked (such as utm_source or gclid) to the end of the
+            message.
           </p>
           <p>
             When you press send, your browser opens WhatsApp with those details written into a
@@ -148,8 +144,8 @@ function PrivacyPage() {
             <li>keep the site secure and working.</li>
           </ul>
           <p>
-            We do not sell your personal information. We do not use the contact or waitlist form
-            fields for advertising audiences.
+            We do not sell your personal information. We do not use the contact form fields for
+            advertising audiences.
           </p>
 
           <h2 className="type-h3 pt-2 text-tone-fg">How long we keep messages</h2>

@@ -1,6 +1,6 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowLeft } from "lucide-react";
+import { createFileRoute } from "@tanstack/react-router";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { Breadcrumbs } from "@/components/site/Breadcrumbs";
 import { PageShell } from "@/components/site/PageShell";
 import { Button, CONTACT_HREF, Eyebrow, Heading, Section } from "@/components/system";
 import { absoluteUrl, orgRef, webPageNode } from "@/lib/schema";
@@ -78,23 +78,6 @@ function buildCaseSchema() {
         abstract:
           "Manual processes and scattered reports were driving high operational cost. Admark Digitals built a custom hospital management system with automation. The centre saved over ₹2 lakh every month and reduced manual work by 80%.",
       },
-      {
-        "@type": "BreadcrumbList",
-        itemListElement: [
-          {
-            "@type": "ListItem",
-            position: 1,
-            name: "Work",
-            item: absoluteUrl("/work"),
-          },
-          {
-            "@type": "ListItem",
-            position: 2,
-            name: "Trust & Hope Radiology",
-            item: url,
-          },
-        ],
-      },
     ],
   };
 }
@@ -105,22 +88,12 @@ function TrustAndHopeCasePage() {
       <JsonLd data={buildCaseSchema()} />
       <PageShell>
         <Section id="case-hero" label="Case study" tone="light" pad="roomy" cta={false}>
-          <nav
-            aria-label="Breadcrumb"
-            className="type-caption mb-6 flex flex-wrap items-center gap-2 text-tone-muted"
-          >
-            <Link
-              to="/work"
-              className="inline-flex items-center gap-1.5 transition-colors hover:text-tone-fg"
-            >
-              <ArrowLeft className="size-4" aria-hidden />
-              Work
-            </Link>
-            <span aria-hidden>/</span>
-            <span className="text-tone-fg" aria-current="page">
-              Trust &amp; Hope Radiology
-            </span>
-          </nav>
+          <Breadcrumbs
+            items={[
+              { label: "Work", path: "/work" },
+              { label: "Trust & Hope Radiology", path: PATH },
+            ]}
+          />
 
           <Eyebrow>Case study · Healthcare</Eyebrow>
           <Heading
@@ -131,8 +104,8 @@ function TrustAndHopeCasePage() {
             className="mt-4 max-w-4xl max-sm:text-[2rem]"
           />
           <p className="type-body-lg mt-4 max-w-2xl text-tone-muted sm:mt-5">
-            A custom hospital management system that replaced manual processes and scattered
-            reports — cutting over ₹2 lakh in monthly cost and 80% of the manual work.
+            A custom hospital management system that replaced manual processes and scattered reports
+            — cutting over ₹2 lakh in monthly cost and 80% of the manual work.
           </p>
 
           <dl className="mt-8 grid grid-cols-2 gap-6 border-t border-tone-line pt-6 sm:mt-10 sm:max-w-xl">
@@ -159,20 +132,18 @@ function TrustAndHopeCasePage() {
 
           <div className="type-body-lg mt-4 max-w-2xl space-y-4 text-tone-muted sm:mt-6 sm:space-y-5">
             <p>
-              Trust &amp; Hope Radiology needed technology that matched how a busy diagnostic
-              centre actually runs — not another spreadsheet layer on top of the same manual
-              work.
+              Trust &amp; Hope Radiology needed technology that matched how a busy diagnostic centre
+              actually runs — not another spreadsheet layer on top of the same manual work.
             </p>
             <p>
-              Day-to-day operations depended on manual processes. Reports lived in different
-              places. That scatter created delay, rework and a high operational cost the team
-              felt every month.
+              Day-to-day operations depended on manual processes. Reports lived in different places.
+              That scatter created delay, rework and a high operational cost the team felt every
+              month.
             </p>
             <p>
               Admark Digitals started with the business problem: where time and money were being
-              lost, and which steps could be automated without disrupting clinical work. From
-              that, we designed and built a custom hospital management system around their
-              workflows.
+              lost, and which steps could be automated without disrupting clinical work. From that,
+              we designed and built a custom hospital management system around their workflows.
             </p>
             <p>
               The system brought the centre&apos;s core operational flows into one place and

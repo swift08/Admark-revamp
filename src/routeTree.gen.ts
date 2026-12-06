@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
+import { Route as AdminRouteImport } from './routes/admin'
 import { Route as CareersRouteImport } from './routes/careers'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as PrivacyRouteImport } from './routes/privacy'
@@ -18,9 +19,24 @@ import { Route as ProductsRouteImport } from './routes/products'
 import { Route as ResearchRouteImport } from './routes/research'
 import { Route as ScanRouteImport } from './routes/scan'
 import { Route as SitemapRouteImport } from './routes/sitemap'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as ToolsRouteImport } from './routes/tools'
 import { Route as WorkRouteImport } from './routes/work'
+import { Route as AdminIndexRouteImport } from './routes/admin/index'
+import { Route as AdminAboutPageRouteImport } from './routes/admin/about-page'
+import { Route as AdminCareersRouteImport } from './routes/admin/careers'
+import { Route as AdminCaseStudiesRouteImport } from './routes/admin/case-studies'
+import { Route as AdminFoundersRouteImport } from './routes/admin/founders'
+import { Route as AdminHomepageRouteImport } from './routes/admin/homepage'
+import { Route as AdminInstagramRouteImport } from './routes/admin/instagram'
+import { Route as AdminKpisRouteImport } from './routes/admin/kpis'
+import { Route as AdminLogosRouteImport } from './routes/admin/logos'
+import { Route as AdminPublicationsRouteImport } from './routes/admin/publications'
+import { Route as AdminResearchRouteImport } from './routes/admin/research'
+import { Route as AdminServicesRouteImport } from './routes/admin/services'
+import { Route as AdminSiteRouteImport } from './routes/admin/site'
+import { Route as AdminTestimonialsRouteImport } from './routes/admin/testimonials'
 import { Route as ResearchSlugRouteImport } from './routes/research_.$slug'
 import { Route as ScanIndexRouteImport } from './routes/scan/index'
 import { Route as ScanSlugRouteImport } from './routes/scan/$slug'
@@ -36,6 +52,11 @@ const IndexRoute = IndexRouteImport.update({
 const AboutRoute = AboutRouteImport.update({
   id: '/about',
   path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminRoute = AdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CareersRoute = CareersRouteImport.update({
@@ -73,6 +94,11 @@ const SitemapRoute = SitemapRouteImport.update({
   path: '/sitemap',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TermsRoute = TermsRouteImport.update({
   id: '/terms',
   path: '/terms',
@@ -87,6 +113,76 @@ const WorkRoute = WorkRouteImport.update({
   id: '/work',
   path: '/work',
   getParentRoute: () => rootRouteImport,
+} as any)
+const AdminIndexRoute = AdminIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminAboutPageRoute = AdminAboutPageRouteImport.update({
+  id: '/about-page',
+  path: '/about-page',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminCareersRoute = AdminCareersRouteImport.update({
+  id: '/careers',
+  path: '/careers',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminCaseStudiesRoute = AdminCaseStudiesRouteImport.update({
+  id: '/case-studies',
+  path: '/case-studies',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminFoundersRoute = AdminFoundersRouteImport.update({
+  id: '/founders',
+  path: '/founders',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminHomepageRoute = AdminHomepageRouteImport.update({
+  id: '/homepage',
+  path: '/homepage',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminInstagramRoute = AdminInstagramRouteImport.update({
+  id: '/instagram',
+  path: '/instagram',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminKpisRoute = AdminKpisRouteImport.update({
+  id: '/kpis',
+  path: '/kpis',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminLogosRoute = AdminLogosRouteImport.update({
+  id: '/logos',
+  path: '/logos',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminPublicationsRoute = AdminPublicationsRouteImport.update({
+  id: '/publications',
+  path: '/publications',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminResearchRoute = AdminResearchRouteImport.update({
+  id: '/research',
+  path: '/research',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminServicesRoute = AdminServicesRouteImport.update({
+  id: '/services',
+  path: '/services',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminSiteRoute = AdminSiteRouteImport.update({
+  id: '/site',
+  path: '/site',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminTestimonialsRoute = AdminTestimonialsRouteImport.update({
+  id: '/testimonials',
+  path: '/testimonials',
+  getParentRoute: () => AdminRoute,
 } as any)
 const ResearchSlugRoute = ResearchSlugRouteImport.update({
   id: '/research_/$slug',
@@ -122,6 +218,7 @@ const WorkTrustAndHopeRoute = WorkTrustAndHopeRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/admin': typeof AdminRouteWithChildren
   '/careers': typeof CareersRoute
   '/contact': typeof ContactRoute
   '/privacy': typeof PrivacyRoute
@@ -129,13 +226,28 @@ export interface FileRoutesByFullPath {
   '/research': typeof ResearchRoute
   '/scan': typeof ScanRouteWithChildren
   '/sitemap': typeof SitemapRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
   '/tools': typeof ToolsRoute
   '/work': typeof WorkRoute
+  '/admin/about-page': typeof AdminAboutPageRoute
+  '/admin/careers': typeof AdminCareersRoute
+  '/admin/case-studies': typeof AdminCaseStudiesRoute
+  '/admin/founders': typeof AdminFoundersRoute
+  '/admin/homepage': typeof AdminHomepageRoute
+  '/admin/instagram': typeof AdminInstagramRoute
+  '/admin/kpis': typeof AdminKpisRoute
+  '/admin/logos': typeof AdminLogosRoute
+  '/admin/publications': typeof AdminPublicationsRoute
+  '/admin/research': typeof AdminResearchRoute
+  '/admin/services': typeof AdminServicesRoute
+  '/admin/site': typeof AdminSiteRoute
+  '/admin/testimonials': typeof AdminTestimonialsRoute
   '/research/$slug': typeof ResearchSlugRoute
   '/scan/$slug': typeof ScanSlugRoute
   '/services/$slug': typeof ServicesSlugRoute
   '/work/trust-and-hope': typeof WorkTrustAndHopeRoute
+  '/admin/': typeof AdminIndexRoute
   '/scan/': typeof ScanIndexRoute
   '/services/': typeof ServicesIndexRoute
 }
@@ -148,13 +260,28 @@ export interface FileRoutesByTo {
   '/products': typeof ProductsRoute
   '/research': typeof ResearchRoute
   '/sitemap': typeof SitemapRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
   '/tools': typeof ToolsRoute
   '/work': typeof WorkRoute
+  '/admin/about-page': typeof AdminAboutPageRoute
+  '/admin/careers': typeof AdminCareersRoute
+  '/admin/case-studies': typeof AdminCaseStudiesRoute
+  '/admin/founders': typeof AdminFoundersRoute
+  '/admin/homepage': typeof AdminHomepageRoute
+  '/admin/instagram': typeof AdminInstagramRoute
+  '/admin/kpis': typeof AdminKpisRoute
+  '/admin/logos': typeof AdminLogosRoute
+  '/admin/publications': typeof AdminPublicationsRoute
+  '/admin/research': typeof AdminResearchRoute
+  '/admin/services': typeof AdminServicesRoute
+  '/admin/site': typeof AdminSiteRoute
+  '/admin/testimonials': typeof AdminTestimonialsRoute
   '/research/$slug': typeof ResearchSlugRoute
   '/scan/$slug': typeof ScanSlugRoute
   '/services/$slug': typeof ServicesSlugRoute
   '/work/trust-and-hope': typeof WorkTrustAndHopeRoute
+  '/admin': typeof AdminIndexRoute
   '/scan': typeof ScanIndexRoute
   '/services': typeof ServicesIndexRoute
 }
@@ -162,6 +289,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/admin': typeof AdminRouteWithChildren
   '/careers': typeof CareersRoute
   '/contact': typeof ContactRoute
   '/privacy': typeof PrivacyRoute
@@ -169,13 +297,28 @@ export interface FileRoutesById {
   '/research': typeof ResearchRoute
   '/scan': typeof ScanRouteWithChildren
   '/sitemap': typeof SitemapRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
   '/tools': typeof ToolsRoute
   '/work': typeof WorkRoute
+  '/admin/about-page': typeof AdminAboutPageRoute
+  '/admin/careers': typeof AdminCareersRoute
+  '/admin/case-studies': typeof AdminCaseStudiesRoute
+  '/admin/founders': typeof AdminFoundersRoute
+  '/admin/homepage': typeof AdminHomepageRoute
+  '/admin/instagram': typeof AdminInstagramRoute
+  '/admin/kpis': typeof AdminKpisRoute
+  '/admin/logos': typeof AdminLogosRoute
+  '/admin/publications': typeof AdminPublicationsRoute
+  '/admin/research': typeof AdminResearchRoute
+  '/admin/services': typeof AdminServicesRoute
+  '/admin/site': typeof AdminSiteRoute
+  '/admin/testimonials': typeof AdminTestimonialsRoute
   '/research_/$slug': typeof ResearchSlugRoute
   '/scan/$slug': typeof ScanSlugRoute
   '/services/$slug': typeof ServicesSlugRoute
   '/work_/trust-and-hope': typeof WorkTrustAndHopeRoute
+  '/admin/': typeof AdminIndexRoute
   '/scan/': typeof ScanIndexRoute
   '/services/': typeof ServicesIndexRoute
 }
@@ -184,6 +327,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/about'
+    | '/admin'
     | '/careers'
     | '/contact'
     | '/privacy'
@@ -191,13 +335,28 @@ export interface FileRouteTypes {
     | '/research'
     | '/scan'
     | '/sitemap'
+    | '/sitemap.xml'
     | '/terms'
     | '/tools'
     | '/work'
+    | '/admin/about-page'
+    | '/admin/careers'
+    | '/admin/case-studies'
+    | '/admin/founders'
+    | '/admin/homepage'
+    | '/admin/instagram'
+    | '/admin/kpis'
+    | '/admin/logos'
+    | '/admin/publications'
+    | '/admin/research'
+    | '/admin/services'
+    | '/admin/site'
+    | '/admin/testimonials'
     | '/research/$slug'
     | '/scan/$slug'
     | '/services/$slug'
     | '/work/trust-and-hope'
+    | '/admin/'
     | '/scan/'
     | '/services/'
   fileRoutesByTo: FileRoutesByTo
@@ -210,19 +369,35 @@ export interface FileRouteTypes {
     | '/products'
     | '/research'
     | '/sitemap'
+    | '/sitemap.xml'
     | '/terms'
     | '/tools'
     | '/work'
+    | '/admin/about-page'
+    | '/admin/careers'
+    | '/admin/case-studies'
+    | '/admin/founders'
+    | '/admin/homepage'
+    | '/admin/instagram'
+    | '/admin/kpis'
+    | '/admin/logos'
+    | '/admin/publications'
+    | '/admin/research'
+    | '/admin/services'
+    | '/admin/site'
+    | '/admin/testimonials'
     | '/research/$slug'
     | '/scan/$slug'
     | '/services/$slug'
     | '/work/trust-and-hope'
+    | '/admin'
     | '/scan'
     | '/services'
   id:
     | '__root__'
     | '/'
     | '/about'
+    | '/admin'
     | '/careers'
     | '/contact'
     | '/privacy'
@@ -230,13 +405,28 @@ export interface FileRouteTypes {
     | '/research'
     | '/scan'
     | '/sitemap'
+    | '/sitemap.xml'
     | '/terms'
     | '/tools'
     | '/work'
+    | '/admin/about-page'
+    | '/admin/careers'
+    | '/admin/case-studies'
+    | '/admin/founders'
+    | '/admin/homepage'
+    | '/admin/instagram'
+    | '/admin/kpis'
+    | '/admin/logos'
+    | '/admin/publications'
+    | '/admin/research'
+    | '/admin/services'
+    | '/admin/site'
+    | '/admin/testimonials'
     | '/research_/$slug'
     | '/scan/$slug'
     | '/services/$slug'
     | '/work_/trust-and-hope'
+    | '/admin/'
     | '/scan/'
     | '/services/'
   fileRoutesById: FileRoutesById
@@ -244,6 +434,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
+  AdminRoute: typeof AdminRouteWithChildren
   CareersRoute: typeof CareersRoute
   ContactRoute: typeof ContactRoute
   PrivacyRoute: typeof PrivacyRoute
@@ -251,6 +442,7 @@ export interface RootRouteChildren {
   ResearchRoute: typeof ResearchRoute
   ScanRoute: typeof ScanRouteWithChildren
   SitemapRoute: typeof SitemapRoute
+  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   TermsRoute: typeof TermsRoute
   ToolsRoute: typeof ToolsRoute
   WorkRoute: typeof WorkRoute
@@ -274,6 +466,13 @@ declare module '@tanstack/react-router' {
       path: '/about'
       fullPath: '/about'
       preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin': {
+      id: '/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AdminRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/careers': {
@@ -325,6 +524,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SitemapRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/terms': {
       id: '/terms'
       path: '/terms'
@@ -345,6 +551,104 @@ declare module '@tanstack/react-router' {
       fullPath: '/work'
       preLoaderRoute: typeof WorkRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/admin/': {
+      id: '/admin/'
+      path: '/'
+      fullPath: '/admin/'
+      preLoaderRoute: typeof AdminIndexRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/about-page': {
+      id: '/admin/about-page'
+      path: '/about-page'
+      fullPath: '/admin/about-page'
+      preLoaderRoute: typeof AdminAboutPageRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/careers': {
+      id: '/admin/careers'
+      path: '/careers'
+      fullPath: '/admin/careers'
+      preLoaderRoute: typeof AdminCareersRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/case-studies': {
+      id: '/admin/case-studies'
+      path: '/case-studies'
+      fullPath: '/admin/case-studies'
+      preLoaderRoute: typeof AdminCaseStudiesRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/founders': {
+      id: '/admin/founders'
+      path: '/founders'
+      fullPath: '/admin/founders'
+      preLoaderRoute: typeof AdminFoundersRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/homepage': {
+      id: '/admin/homepage'
+      path: '/homepage'
+      fullPath: '/admin/homepage'
+      preLoaderRoute: typeof AdminHomepageRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/instagram': {
+      id: '/admin/instagram'
+      path: '/instagram'
+      fullPath: '/admin/instagram'
+      preLoaderRoute: typeof AdminInstagramRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/kpis': {
+      id: '/admin/kpis'
+      path: '/kpis'
+      fullPath: '/admin/kpis'
+      preLoaderRoute: typeof AdminKpisRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/logos': {
+      id: '/admin/logos'
+      path: '/logos'
+      fullPath: '/admin/logos'
+      preLoaderRoute: typeof AdminLogosRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/publications': {
+      id: '/admin/publications'
+      path: '/publications'
+      fullPath: '/admin/publications'
+      preLoaderRoute: typeof AdminPublicationsRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/research': {
+      id: '/admin/research'
+      path: '/research'
+      fullPath: '/admin/research'
+      preLoaderRoute: typeof AdminResearchRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/services': {
+      id: '/admin/services'
+      path: '/services'
+      fullPath: '/admin/services'
+      preLoaderRoute: typeof AdminServicesRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/site': {
+      id: '/admin/site'
+      path: '/site'
+      fullPath: '/admin/site'
+      preLoaderRoute: typeof AdminSiteRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/testimonials': {
+      id: '/admin/testimonials'
+      path: '/testimonials'
+      fullPath: '/admin/testimonials'
+      preLoaderRoute: typeof AdminTestimonialsRouteImport
+      parentRoute: typeof AdminRoute
     }
     '/research_/$slug': {
       id: '/research_/$slug'
@@ -391,6 +695,42 @@ declare module '@tanstack/react-router' {
   }
 }
 
+interface AdminRouteChildren {
+  AdminAboutPageRoute: typeof AdminAboutPageRoute
+  AdminCareersRoute: typeof AdminCareersRoute
+  AdminCaseStudiesRoute: typeof AdminCaseStudiesRoute
+  AdminFoundersRoute: typeof AdminFoundersRoute
+  AdminHomepageRoute: typeof AdminHomepageRoute
+  AdminInstagramRoute: typeof AdminInstagramRoute
+  AdminKpisRoute: typeof AdminKpisRoute
+  AdminLogosRoute: typeof AdminLogosRoute
+  AdminPublicationsRoute: typeof AdminPublicationsRoute
+  AdminResearchRoute: typeof AdminResearchRoute
+  AdminServicesRoute: typeof AdminServicesRoute
+  AdminSiteRoute: typeof AdminSiteRoute
+  AdminTestimonialsRoute: typeof AdminTestimonialsRoute
+  AdminIndexRoute: typeof AdminIndexRoute
+}
+
+const AdminRouteChildren: AdminRouteChildren = {
+  AdminAboutPageRoute: AdminAboutPageRoute,
+  AdminCareersRoute: AdminCareersRoute,
+  AdminCaseStudiesRoute: AdminCaseStudiesRoute,
+  AdminFoundersRoute: AdminFoundersRoute,
+  AdminHomepageRoute: AdminHomepageRoute,
+  AdminInstagramRoute: AdminInstagramRoute,
+  AdminKpisRoute: AdminKpisRoute,
+  AdminLogosRoute: AdminLogosRoute,
+  AdminPublicationsRoute: AdminPublicationsRoute,
+  AdminResearchRoute: AdminResearchRoute,
+  AdminServicesRoute: AdminServicesRoute,
+  AdminSiteRoute: AdminSiteRoute,
+  AdminTestimonialsRoute: AdminTestimonialsRoute,
+  AdminIndexRoute: AdminIndexRoute,
+}
+
+const AdminRouteWithChildren = AdminRoute._addFileChildren(AdminRouteChildren)
+
 interface ScanRouteChildren {
   ScanSlugRoute: typeof ScanSlugRoute
   ScanIndexRoute: typeof ScanIndexRoute
@@ -406,6 +746,7 @@ const ScanRouteWithChildren = ScanRoute._addFileChildren(ScanRouteChildren)
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
+  AdminRoute: AdminRouteWithChildren,
   CareersRoute: CareersRoute,
   ContactRoute: ContactRoute,
   PrivacyRoute: PrivacyRoute,
@@ -413,6 +754,7 @@ const rootRouteChildren: RootRouteChildren = {
   ResearchRoute: ResearchRoute,
   ScanRoute: ScanRouteWithChildren,
   SitemapRoute: SitemapRoute,
+  SitemapDotxmlRoute: SitemapDotxmlRoute,
   TermsRoute: TermsRoute,
   ToolsRoute: ToolsRoute,
   WorkRoute: WorkRoute,

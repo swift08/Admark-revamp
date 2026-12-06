@@ -1,60 +1,10 @@
 import { Plus, X } from "lucide-react";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { Button, Eyebrow, GetQuoteButton, Heading } from "@/components/system";
-import { INSTAGRAM_ITEMS, type InstagramItem } from "@/data/instagram";
+import { useCmsSnapshot } from "@/cms/CmsProvider";
+import { getHomepage, getPublishedInstagram } from "@/cms/public";
 import { PREVIEW_INSTAGRAM } from "@/data/preview-landing";
 import { useAutoScroll } from "@/lib/auto-scroll";
-
-/* -----------------------------------------------------------------------------------------
- * Edit all copy for this section here. Timeframes and "who does it" come from the owner (Q67 to Q69).
- * ----------------------------------------------------------------------------------------- */
-
-type Step = {
-  title: string;
-  /** Short duration or commitment shown under the title. */
-  timeframe?: string;
-  /** What happens in this step. */
-  body: string;
-  /** Who does this step. */
-  who: string;
-};
-
-const COPY = {
-  eyebrow: "How we work",
-  heading: "Four steps, from first call to launch.",
-  accent: "launch.",
-  intro:
-    "Not sure what happens after you get in touch? This is the path from first message to launch.",
-  /** Shown below the steps. Q94: only the initial consultation is free. Audits and build work are not. */
-  note: "The initial consultation is free.",
-};
-
-const STEPS: readonly Step[] = [
-  {
-    title: "Tell us what you need",
-    timeframe: "About one week",
-    body: "You tell us your requirement. We sit with your team for almost a week, and within that week we reach a clear view of how we can start the project and where we can reduce cost and improve your operations.",
-    who: "The founders analyse the problem and come back to you with a solution.",
-  },
-  {
-    title: "We plan it together",
-    timeframe: "About two weeks",
-    body: "If the project goes ahead, we plan it together. Planning takes around two weeks.",
-    who: "The founders and the developers plan the project.",
-  },
-  {
-    title: "We build it",
-    timeframe: "Varies by project",
-    body: "We build the solution. Build time depends on the project, so we don't give a fixed duration.",
-    who: "The developers build it. A project manager stays in sync with you until the project is over.",
-  },
-  {
-    title: "We launch and support",
-    timeframe: "Two months after every project",
-    body: "We launch the project and stay with you through its first months live.",
-    who: "The team stays in sync with you for at least two months after deployment.",
-  },
-];
 
 /** Show the first five Instagram items: one row on desktop, a sideways snap row on smaller screens. */
 const MAX_INSTAGRAM_ITEMS = 5;
@@ -65,7 +15,10 @@ const SHEET =
   "type-body min-w-0 overflow-hidden rounded-sheet bg-tone-bg px-[var(--ds-pad-x)] py-[clamp(1.75rem,3.5svh,2.75rem)] text-tone-fg";
 
 export function HowItWorks() {
-  const instaItems = INSTAGRAM_ITEMS.slice(0, MAX_INSTAGRAM_ITEMS);
+  useCmsSnapshot();
+  const copy = getHomepage().howWeWork;
+  const steps = copy.steps;
+  const instaItems = getPublishedInstagram(MAX_INSTAGRAM_ITEMS);
   const instaRef = useRef<HTMLUListElement>(null);
   useAutoScroll(instaRef);
 
@@ -76,7 +29,7 @@ export function HowItWorks() {
     const dialog = stepDialog.current;
     if (openStep !== null && dialog && !dialog.open) dialog.showModal();
   }, [openStep]);
-  const step = openStep === null ? null : STEPS[openStep];
+  const step = openStep === null ? null : steps[openStep];
 
   return (
     <div className="px-[var(--ds-gutter)] pt-[var(--ds-gutter)]">
@@ -85,16 +38,16 @@ export function HowItWorks() {
         <section id="how-it-works" aria-label="How it works" data-tone="dark" className={SHEET}>
           <div className="flex flex-col gap-5 max-sm:gap-0 lg:flex-row lg:items-end lg:justify-between lg:gap-10">
             <div className="min-w-0">
-              <Eyebrow className="max-sm:hidden">{COPY.eyebrow}</Eyebrow>
+              <Eyebrow className="max-sm:hidden">{copy.eyebrow}</Eyebrow>
               <Heading
                 size="h1"
                 as="h2"
-                text={COPY.heading}
-                accent={COPY.accent}
+                text={copy.heading}
+                accent={copy.accent}
                 className="mt-2 max-w-[24ch] text-[clamp(1.875rem,3vw,3.35rem)] leading-[1.04] lg:max-w-none"
               />
               <p className="type-body-lg mt-2 max-w-2xl text-tone-muted max-sm:hidden">
-                {COPY.intro}
+                {copy.intro}
               </p>
             </div>
             <div className="flex shrink-0 max-sm:hidden">
@@ -104,7 +57,7 @@ export function HowItWorks() {
 
           {/* Phones: titles only. A tap opens the detail in a pop-up. */}
           <ol className="mt-4 border-b border-tone-line sm:hidden">
-            {STEPS.map((item, index) => (
+            {steps.map((item, index) => (
               <li key={item.title} className="border-t border-tone-line">
                 <button
                   type="button"
@@ -130,7 +83,7 @@ export function HowItWorks() {
 
           {/* From 640px: the 2-column and 4-column grids with the full detail. */}
           <ol className="mt-7 hidden gap-x-7 gap-y-0 sm:grid sm:grid-cols-2 lg:grid-cols-4">
-            {STEPS.map((step, index) => (
+            {steps.map((step, index) => (
               <li key={step.title} className="flex flex-col border-t border-tone-line py-4 lg:pb-0">
                 <span
                   className="font-display text-2xl font-bold tracking-tight text-tone-accent tabular-nums"
@@ -154,8 +107,8 @@ export function HowItWorks() {
             ))}
           </ol>
 
-          {COPY.note ? (
-            <p className="type-caption mt-3 text-tone-muted sm:mt-4 sm:text-base">{COPY.note}</p>
+          {copy.note ? (
+            <p className="type-caption mt-3 text-tone-muted sm:mt-4 sm:text-base">{copy.note}</p>
           ) : null}
 
           {step ? (
@@ -172,7 +125,7 @@ export function HowItWorks() {
             >
               <div className="flex items-start justify-between gap-4">
                 <p className="font-display text-sm font-bold text-tone-accent tabular-nums">
-                  Step {(openStep ?? 0) + 1} of {STEPS.length}
+                  Step {(openStep ?? 0) + 1} of {steps.length}
                 </p>
                 <button
                   type="button"

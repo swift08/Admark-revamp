@@ -1,35 +1,38 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { getPageSeo } from "@/cms/public";
 import { ArrowUpRight } from "lucide-react";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { FounderAvatar } from "@/components/site/FounderAvatar";
+import { Breadcrumbs } from "@/components/site/Breadcrumbs";
 import { PageShell } from "@/components/site/PageShell";
 import { Eyebrow, Heading, Section } from "@/components/system";
-import { SCAN_PROFILES } from "@/data/scan-profiles";
+import { useCmsSnapshot } from "@/cms/CmsProvider";
+import { getScanProfilesFromCms } from "@/cms/public";
 import { absoluteUrl, orgRef, webPageNode } from "@/lib/schema";
 
-const TITLE = "Admark Digitals Founders | Meet the Founders";
-const DESCRIPTION =
-  "Meet the four founders of Admark Digitals in Mysuru: Tejasvi Jois S, Harshith V. Mali Patil, Revanth Kumar S and Prajwal B. P.";
 const URL = "https://www.admarkdigitals.com/scan";
 
 export const Route = createFileRoute("/scan/")({
-  head: () => ({
-    meta: [
-      { name: "robots", content: "index, follow" },
-      { title: TITLE },
-      { name: "description", content: DESCRIPTION },
-      { property: "og:title", content: TITLE },
-      { property: "og:description", content: DESCRIPTION },
-      { property: "og:url", content: URL },
-    ],
-    links: [{ rel: "canonical", href: URL }],
-  }),
+  head: () => {
+    const { title: TITLE, description: DESCRIPTION } = getPageSeo("scan");
+    return {
+      meta: [
+        { name: "robots", content: "index, follow" },
+        { title: TITLE },
+        { name: "description", content: DESCRIPTION },
+        { property: "og:title", content: TITLE },
+        { property: "og:description", content: DESCRIPTION },
+        { property: "og:url", content: URL },
+      ],
+      links: [{ rel: "canonical", href: URL }],
+    };
+  },
   component: ScanIndexPage,
 });
 
 function buildScanIndexSchema() {
   const listId = `${URL}#itemlist`;
-  const people = SCAN_PROFILES.map((profile) => {
+  const people = getScanProfilesFromCms().map((profile) => {
     const profileUrl = absoluteUrl(`/scan/${profile.slug}`);
     return {
       "@type": "Person" as const,
@@ -50,8 +53,8 @@ function buildScanIndexSchema() {
       {
         ...webPageNode({
           path: "/scan",
-          name: TITLE,
-          description: DESCRIPTION,
+          name: getPageSeo("scan").title,
+          description: getPageSeo("scan").description,
         }),
         mainEntity: { "@id": listId },
       },
@@ -72,10 +75,14 @@ function buildScanIndexSchema() {
 }
 
 function ScanIndexPage() {
+  useCmsSnapshot();
+  const profiles = getScanProfilesFromCms();
+
   return (
     <PageShell>
       <JsonLd data={buildScanIndexSchema()} />
       <Section id="team-hero" label="Meet the founders" tone="light" pad="roomy" cta={false}>
+        <Breadcrumbs items={[{ label: "Founders", path: "/scan" }]} />
         <Eyebrow>Founders</Eyebrow>
         <Heading
           size="display"
@@ -91,7 +98,7 @@ function ScanIndexPage() {
 
       <Section id="team-profiles" label="Founder profiles" tone="tint" pad="roomy" cta={false}>
         <ul className="grid gap-6 sm:grid-cols-2">
-          {SCAN_PROFILES.map((person, personIndex) => (
+          {profiles.map((person, personIndex) => (
             <li key={person.slug}>
               <Link
                 to="/scan/$slug"
@@ -106,7 +113,7 @@ function ScanIndexPage() {
                     height={640}
                     loading="lazy"
                     decoding="async"
-                    className="h-80 w-full object-cover object-top"
+                    className="aspect-[5/4] w-full object-cover object-[center_20%]"
                   />
                 ) : (
                   <div className="px-6 pt-6 sm:px-7 sm:pt-7">

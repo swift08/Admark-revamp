@@ -309,123 +309,122 @@
 /* Sections 4 to 6 sit in the components layer so Tailwind utilities (hidden, flex-1,
    lg:inline-flex ...) passed through className can still override them. */
 @layer components {
-/* -------------------------------------------------------------------------
+  /* -------------------------------------------------------------------------
    4. Section sheet
    ------------------------------------------------------------------------- */
 
-.ds-sheet {
-  margin-inline: auto;
-  width: 100%;
-  max-width: var(--ds-w-frame);
-  overflow: hidden;
-  border-radius: var(--ds-radius-sheet);
-  background-color: var(--ds-bg);
-  color: var(--ds-fg);
-  padding-inline: var(--ds-pad-x);
-  padding-block: var(--ds-pad-y-regular);
-}
-.ds-sheet[data-pad="compact"] {
-  padding-block: var(--ds-pad-y-compact);
-}
-.ds-sheet[data-pad="roomy"] {
-  padding-block: var(--ds-pad-y-roomy);
-}
-.ds-inner {
-  margin-inline: auto;
-  width: 100%;
-  max-width: var(--ds-w-content);
-}
+  .ds-sheet {
+    margin-inline: auto;
+    width: 100%;
+    max-width: var(--ds-w-frame);
+    overflow: hidden;
+    border-radius: var(--ds-radius-sheet);
+    background-color: var(--ds-bg);
+    color: var(--ds-fg);
+    padding-inline: var(--ds-pad-x);
+    padding-block: var(--ds-pad-y-regular);
+  }
+  .ds-sheet[data-pad="compact"] {
+    padding-block: var(--ds-pad-y-compact);
+  }
+  .ds-sheet[data-pad="roomy"] {
+    padding-block: var(--ds-pad-y-roomy);
+  }
+  .ds-inner {
+    margin-inline: auto;
+    width: 100%;
+    max-width: var(--ds-w-content);
+  }
 
-/* -------------------------------------------------------------------------
+  /* -------------------------------------------------------------------------
    5. Eyebrow: one style. Red dot + text; white on dark and red.
    ------------------------------------------------------------------------- */
 
-.ds-eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  color: var(--ds-eyebrow-fg);
-}
-.ds-eyebrow__dot {
-  width: 0.375rem;
-  height: 0.375rem;
-  flex: none;
-  border-radius: 9999px;
-  background-color: var(--ds-dot);
-}
+  .ds-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--ds-eyebrow-fg);
+  }
+  .ds-eyebrow__dot {
+    width: 0.375rem;
+    height: 0.375rem;
+    flex: none;
+    border-radius: 9999px;
+    background-color: var(--ds-dot);
+  }
 
-/* -------------------------------------------------------------------------
+  /* -------------------------------------------------------------------------
    6. Button: one size. Variants differ by colour only.
    ------------------------------------------------------------------------- */
 
-.ds-btn {
-  display: inline-flex;
-  min-height: 2.75rem;
-  align-items: center;
-  justify-content: center;
-  gap: 0.375rem;
-  border: 1px solid transparent;
-  border-radius: 9999px;
-  padding-inline: 1.25rem;
-  font-family: var(--font-body);
-  font-size: 0.875rem;
-  font-weight: 500;
-  line-height: 1;
-  white-space: nowrap;
-  text-decoration: none;
-  cursor: pointer;
-  touch-action: manipulation;
-  transition-property: color, background-color, border-color, box-shadow, filter, transform;
-  transition-duration: 150ms;
-  transition-timing-function: var(--ds-ease);
-}
-.ds-btn:active:not(:disabled) {
-  transform: scale(0.98);
-}
-.ds-btn svg {
-  width: 1rem;
-  height: 1rem;
-  flex: none;
-}
-.ds-btn:disabled {
-  cursor: progress;
-  opacity: 0.7;
-}
-.ds-btn--primary {
-  color: var(--ds-btn-fg);
-  background: var(--ds-btn-bg);
-  border-color: var(--ds-btn-rim);
-  box-shadow: var(--ds-btn-shadow);
-}
-.ds-btn--secondary {
-  color: var(--ds-fg);
-  background: transparent;
-  border-color: var(--ds-outline);
-}
-.ds-btn--secondary:hover {
-  background-color: var(--ds-outline-hover);
-}
-.ds-btn--whatsapp {
-  color: #0a0a0a;
-  background-color: var(--ds-whatsapp);
-}
-.ds-btn--whatsapp:hover {
-  background-color: var(--ds-whatsapp-hover);
-}
-
-@media (prefers-reduced-motion: no-preference) {
   .ds-btn {
-    transition-property:
-      transform, color, background-color, border-color, box-shadow, filter;
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.375rem;
+    border: 1px solid transparent;
+    border-radius: 9999px;
+    padding-inline: 1.25rem;
+    font-family: var(--font-body);
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1;
+    white-space: nowrap;
+    text-decoration: none;
+    cursor: pointer;
+    touch-action: manipulation;
+    transition-property: color, background-color, border-color, box-shadow, filter, transform;
+    transition-duration: 150ms;
+    transition-timing-function: var(--ds-ease);
   }
-  .ds-btn--primary:hover {
-    transform: translateY(-1px);
-    filter: brightness(1.06);
+  .ds-btn:active:not(:disabled) {
+    transform: scale(0.98);
   }
-  .ds-btn:active {
-    transform: scale(0.97);
+  .ds-btn svg {
+    width: 1rem;
+    height: 1rem;
+    flex: none;
   }
-}
+  .ds-btn:disabled {
+    cursor: progress;
+    opacity: 0.7;
+  }
+  .ds-btn--primary {
+    color: var(--ds-btn-fg);
+    background: var(--ds-btn-bg);
+    border-color: var(--ds-btn-rim);
+    box-shadow: var(--ds-btn-shadow);
+  }
+  .ds-btn--secondary {
+    color: var(--ds-fg);
+    background: transparent;
+    border-color: var(--ds-outline);
+  }
+  .ds-btn--secondary:hover {
+    background-color: var(--ds-outline-hover);
+  }
+  .ds-btn--whatsapp {
+    color: #0a0a0a;
+    background-color: var(--ds-whatsapp);
+  }
+  .ds-btn--whatsapp:hover {
+    background-color: var(--ds-whatsapp-hover);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .ds-btn {
+      transition-property: transform, color, background-color, border-color, box-shadow, filter;
+    }
+    .ds-btn--primary:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.06);
+    }
+    .ds-btn:active {
+      transform: scale(0.97);
+    }
+  }
 }
 
 /* -------------------------------------------------------------------------

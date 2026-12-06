@@ -1,5 +1,5 @@
 import { X } from "lucide-react";
-import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { Button, CONTACT_HREF, Eyebrow, Heading, Section } from "@/components/system";
 import {
   BillingMock,
@@ -8,7 +8,9 @@ import {
   SitesMock,
   WhatsAppMock,
 } from "@/components/site/WhatWeBuildMockups";
-import { PREVIEW_PRODUCTS, PREVIEW_SERVICES } from "@/data/preview-landing";
+import { useCmsSnapshot } from "@/cms/CmsProvider";
+import { getPublishedServiceBySlug } from "@/cms/public";
+import { PREVIEW_PRODUCTS } from "@/data/preview-landing";
 import { useAutoScroll } from "@/lib/auto-scroll";
 import { cn } from "@/lib/utils";
 
@@ -25,90 +27,106 @@ type Tab = {
   mockup: ReactNode;
 };
 
-const TABS: readonly Tab[] = [
-  {
-    id: "erp",
-    label: "ERP",
-    outcome: PREVIEW_PRODUCTS[0].line,
-    points: [
-      "Live stock with low-stock alerts",
-      "Orders, jobs and dispatch in one view",
-      "Daily and monthly reports, no spreadsheet",
-    ],
-    slug: "erp",
-    description:
-      "Sample ERP dashboard with order and revenue tiles, a weekly revenue and orders chart, and a recent orders table.",
-    mockup: <ErpMock />,
-  },
-  {
-    id: "crm",
-    label: "CRM",
-    outcome: PREVIEW_PRODUCTS[1].line,
-    points: [
-      "Every lead in one pipeline",
-      "Follow-up reminders that do not slip",
-      "Full history for each customer",
-    ],
-    slug: "crm",
-    description:
-      "Sample CRM pipeline with four stages, from new leads to won deals, and a lead card in each.",
-    mockup: <CrmMock />,
-  },
-  {
-    id: "billing",
-    label: "Billing",
-    outcome: PREVIEW_PRODUCTS[2].line,
-    points: [
-      "GST-ready invoices in seconds",
-      "Receipts and dues tracked per customer",
-      "Monthly books ready for your accountant",
-    ],
-    slug: "billing-accounting",
-    description:
-      "Sample GST tax invoice with rupee line items, a subtotal, an 18 percent GST row and a total.",
-    mockup: <BillingMock />,
-  },
-  {
-    id: "whatsapp",
-    label: "WhatsApp",
-    outcome: PREVIEW_SERVICES[2].line,
-    points: [
-      "Order and booking confirmations",
-      "Instant answers to common questions",
-      "Hand-off to your team when needed",
-    ],
-    slug: "whatsapp-automation",
-    description: "Sample WhatsApp chat where a customer places an order, confirms it and pays.",
-    mockup: <WhatsAppMock />,
-  },
-  {
-    id: "sites",
-    label: "Websites & apps",
-    outcome: `${PREVIEW_SERVICES[0].line} ${PREVIEW_SERVICES[1].line}`,
-    points: [
-      "Fast, mobile-first websites",
-      "Custom apps for staff and customers",
-      "Built to turn visits into enquiries",
-    ],
-    slug: "websites",
-    description: "Sample website in a browser frame next to a phone showing a customer orders app.",
-    mockup: <SitesMock />,
-  },
-];
+function buildTabs(): Tab[] {
+  return [
+    {
+      id: "erp",
+      label: "ERP",
+      outcome: PREVIEW_PRODUCTS[0].line,
+      points: [
+        "Live stock with low-stock alerts",
+        "Orders, jobs and dispatch in one view",
+        "Daily and monthly reports, no spreadsheet",
+      ],
+      slug: "erp",
+      description:
+        "Sample ERP dashboard with order and revenue tiles, a weekly revenue and orders chart, and a recent orders table.",
+      mockup: <ErpMock />,
+    },
+    {
+      id: "crm",
+      label: "CRM",
+      outcome: PREVIEW_PRODUCTS[1].line,
+      points: [
+        "Every lead in one pipeline",
+        "Follow-up reminders that do not slip",
+        "Full history for each customer",
+      ],
+      slug: "crm",
+      description:
+        "Sample CRM pipeline with four stages, from new leads to won deals, and a lead card in each.",
+      mockup: <CrmMock />,
+    },
+    {
+      id: "billing",
+      label: "Billing",
+      outcome: PREVIEW_PRODUCTS[2].line,
+      points: [
+        "GST-ready invoices in seconds",
+        "Receipts and dues tracked per customer",
+        "Monthly books ready for your accountant",
+      ],
+      slug: "billing-accounting",
+      description:
+        "Sample GST tax invoice with rupee line items, a subtotal, an 18 percent GST row and a total.",
+      mockup: <BillingMock />,
+    },
+    {
+      id: "whatsapp",
+      label: "WhatsApp",
+      outcome:
+        getPublishedServiceBySlug("whatsapp-automation")?.shortLine ??
+        "Automate sales, bookings and customer support on WhatsApp.",
+      points: [
+        "Order and booking confirmations",
+        "Instant answers to common questions",
+        "Hand-off to your team when needed",
+      ],
+      slug: "whatsapp-automation",
+      description: "Sample WhatsApp chat where a customer places an order, confirms it and pays.",
+      mockup: <WhatsAppMock />,
+    },
+    {
+      id: "sites",
+      label: "Websites & apps",
+      outcome: [
+        getPublishedServiceBySlug("websites")?.shortLine ??
+          "Modern, fast and conversion-focused websites for growing businesses.",
+        getPublishedServiceBySlug("mobile-apps")?.shortLine ??
+          "Custom mobile apps for your business and customers.",
+      ].join(" "),
+      points: [
+        "Fast, mobile-first websites",
+        "Custom apps for staff and customers",
+        "Built to turn visits into enquiries",
+      ],
+      slug: "websites",
+      description:
+        "Sample website in a browser frame next to a phone showing a customer orders app.",
+      mockup: <SitesMock />,
+    },
+  ];
+}
 
 export function WhatWeBuild() {
+  useCmsSnapshot();
+  const tabs = buildTabs();
   const [index, setIndex] = useState(0);
-  const mobileListRef = useRef<HTMLDivElement>(null);
-  const active = TABS[index];
-  useAutoScroll(mobileListRef);
-
-  // Phones (under 768px): a tap on a pill opens that service in a pop-up, with its preview and
-  // an "Open this service" button at the bottom. From 768px the pill row works as tabs, as before.
   const [popupOpen, setPopupOpen] = useState(false);
+  const mobileListRef = useRef<HTMLDivElement>(null);
   const popup = useRef<HTMLDialogElement>(null);
+  const active = tabs[index] ?? tabs[0]!;
+
   useEffect(() => {
     const dialog = popup.current;
-    if (popupOpen && dialog && !dialog.open) dialog.showModal();
+    if (!popupOpen || !dialog) return;
+    if (!dialog.open) dialog.showModal();
+    const root = document.documentElement;
+    const previous = root.style.overflow;
+    root.style.overflow = "hidden";
+    return () => {
+      root.style.overflow = previous;
+    };
   }, [popupOpen]);
 
   // On phones/tablets the pills scroll sideways. Bring the chosen pill into view without moving the page.
@@ -124,7 +142,7 @@ export function WhatWeBuild() {
   }, [index]);
 
   const onKeyDown = (prefix: "svc-tab" | "svc-pill") => (event: KeyboardEvent<HTMLDivElement>) => {
-    const last = TABS.length - 1;
+    const last = tabs.length - 1;
     let next = index;
     if (event.key === "ArrowDown" || event.key === "ArrowRight")
       next = index === last ? 0 : index + 1;
@@ -135,7 +153,7 @@ export function WhatWeBuild() {
     else return;
     event.preventDefault();
     setIndex(next);
-    document.getElementById(`${prefix}-${TABS[next].id}`)?.focus();
+    document.getElementById(`${prefix}-${tabs[next].id}`)?.focus();
   };
 
   return (
@@ -170,7 +188,7 @@ export function WhatWeBuild() {
             onKeyDown={onKeyDown("svc-tab")}
             className="hidden flex-1 flex-col divide-y divide-tone-line border-y border-tone-line lg:flex"
           >
-            {TABS.map((tab, tabIndex) => {
+            {tabs.map((tab, tabIndex) => {
               const on = tabIndex === index;
               const tabId = `svc-tab-${tab.id}`;
               const panelId = `svc-panel-${tab.id}`;
@@ -261,7 +279,7 @@ export function WhatWeBuild() {
               onKeyDown={onKeyDown("svc-pill")}
               className="-mx-[var(--ds-pad-x)] flex gap-2 overflow-x-auto px-[var(--ds-pad-x)] [&::-webkit-scrollbar]:hidden [scrollbar-width:none]"
             >
-              {TABS.map((tab, tabIndex) => {
+              {tabs.map((tab, tabIndex) => {
                 const on = tabIndex === index;
                 return (
                   <button
@@ -386,14 +404,12 @@ export function WhatWeBuild() {
             aria-hidden
           />
           <div className="relative grid flex-1 grid-cols-[minmax(0,1fr)]" aria-hidden>
-            {TABS.map((tab, tabIndex) => (
+            {tabs.map((tab, tabIndex) => (
               <div
                 key={tab.id}
                 className={cn(
-                  "col-start-1 row-start-1 flex min-w-0 flex-col transition-[opacity,transform,visibility] duration-500 ease-out motion-reduce:transition-none",
-                  tabIndex === index
-                    ? "visible translate-y-0 opacity-100"
-                    : "invisible translate-y-3 opacity-0 motion-reduce:translate-y-0 max-lg:absolute max-lg:inset-x-0 max-lg:top-0",
+                  "col-start-1 row-start-1 flex min-h-0 min-w-0 flex-col transition-opacity duration-300",
+                  tabIndex === index ? "opacity-100" : "pointer-events-none opacity-0",
                 )}
               >
                 {tab.mockup}

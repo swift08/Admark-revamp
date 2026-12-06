@@ -1,14 +1,13 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { useMemo } from "react";
+import { useCmsSnapshot } from "@/cms/CmsProvider";
+import { Breadcrumbs } from "@/components/site/Breadcrumbs";
 import { PageShell } from "@/components/site/PageShell";
 import { Eyebrow, Heading, Section } from "@/components/system";
 import { PREVIEW_TOOLS_URL } from "@/data/preview-landing";
-import { RESEARCH_ARTICLES } from "@/data/research-articles";
-import {
-  SITE_COMPANY_LINKS,
-  SITE_LEGAL_LINKS,
-  SITE_PRODUCT_LINKS,
-  SITE_SERVICE_LINKS,
-} from "@/data/site-links";
+import { getPublishedFounders, getPublishedResearchArticles } from "@/cms/public";
+import { SITE_COMPANY_LINKS, SITE_LEGAL_LINKS, SITE_PRODUCT_LINKS } from "@/data/site-links";
+import { getMergedServicePages } from "@/lib/cms-services";
 
 const TITLE = "HTML Sitemap | Admark Digitals";
 const DESCRIPTION =
@@ -33,9 +32,15 @@ const LIST_LINK =
   "type-body inline-flex min-h-11 items-center text-tone-muted underline-offset-4 transition-colors hover:text-tone-fg hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 lg:min-h-9";
 
 function SitemapPage() {
+  // Subscribe so the list updates when the CMS hydrates.
+  useCmsSnapshot();
+  const researchArticles = getPublishedResearchArticles();
+  const servicePages = getMergedServicePages().filter((page) => page.indexable !== false);
+  const founders = getPublishedFounders();
   return (
     <PageShell>
       <Section id="sitemap" label="Sitemap" tone="light" pad="roomy" cta={false}>
+        <Breadcrumbs items={[{ label: "Sitemap", path: "/sitemap" }]} />
         <Eyebrow>Sitemap</Eyebrow>
         <Heading
           size="display"
@@ -90,17 +95,11 @@ function SitemapPage() {
           <nav aria-label="Services">
             <h2 className={GROUP_TITLE}>Services</h2>
             <ul className="mt-2">
-              {SITE_SERVICE_LINKS.map((item) => (
-                <li key={item.label}>
-                  {item.to ? (
-                    <Link to={item.to} hash={item.hash} className={LIST_LINK}>
-                      {item.label}
-                    </Link>
-                  ) : (
-                    <Link to="/services/$slug" params={{ slug: item.slug }} className={LIST_LINK}>
-                      {item.label}
-                    </Link>
-                  )}
+              {servicePages.map((page) => (
+                <li key={page.slug}>
+                  <Link to="/services/$slug" params={{ slug: page.slug }} className={LIST_LINK}>
+                    {page.name}
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -149,7 +148,14 @@ function SitemapPage() {
                     Meet the Founders
                   </Link>
                 </li>
-                {RESEARCH_ARTICLES.map((article) => (
+                {founders.map((founder) => (
+                  <li key={founder.slug}>
+                    <Link to="/scan/$slug" params={{ slug: founder.slug }} className={LIST_LINK}>
+                      {founder.name}
+                    </Link>
+                  </li>
+                ))}
+                {researchArticles.map((article) => (
                   <li key={article.slug}>
                     <Link
                       to="/research/$slug"

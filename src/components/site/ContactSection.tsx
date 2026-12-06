@@ -1,15 +1,11 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowUpRight, Check, ChevronDown, Mail } from "lucide-react";
+import { Check, ChevronDown } from "lucide-react";
 import { useEffect, useRef, useState, type FocusEvent, type FormEvent } from "react";
 import { Button, Eyebrow, Section } from "@/components/system";
-import { PREVIEW_NEEDS } from "@/data/preview-landing";
+import { PREVIEW_NEEDS, PREVIEW_PRODUCT_NEEDS } from "@/data/preview-landing";
 import { attributionFooter, captureAttribution } from "@/lib/attribution";
-import {
-  CONTACT_EMAIL,
-  CONTACT_WHATSAPP_BASE_URL,
-  CONTACT_WHATSAPP_URL,
-} from "@/lib/contact";
-import { pushClickEmail, pushFormStart, pushFormSubmit, pushGenerateLead } from "@/lib/gtm";
+import { CONTACT_WHATSAPP_BASE_URL, CONTACT_WHATSAPP_URL } from "@/lib/contact";
+import { pushFormStart, pushFormSubmit, pushGenerateLead } from "@/lib/gtm";
 import { PHONE_ERROR, parsePhone } from "@/lib/phone";
 import { cn } from "@/lib/utils";
 
@@ -43,18 +39,12 @@ type ContactSectionProps = {
   eyebrow?: string;
   /** Heading text. The last word is set in the accent colour. */
   heading?: string;
-  /**
-   * Show the WhatsApp, call and email rows next to the form. The homepage shows them. The Contact
-   * page turns them off, because its General Enquiries section right above already lists them.
-   */
-  showDirectContacts?: boolean;
 };
 
 export function ContactSection({
   id = "contact",
   eyebrow = "Contact",
   heading = "Tell us what you need.",
-  showDirectContacts = true,
 }: ContactSectionProps) {
   const headingWords = heading.split(" ");
   const headingAccent = headingWords.pop();
@@ -67,11 +57,19 @@ export function ContactSection({
   const formStarted = useRef(false);
   const timer = useRef<number | undefined>(undefined);
   const thanksDialog = useRef<HTMLDialogElement>(null);
+  const needSelect = useRef<HTMLSelectElement>(null);
 
   // Save the campaign parameters (utm_*, gclid, fbclid) from the first page load for this session.
   useEffect(() => {
     captureAttribution();
     return () => window.clearTimeout(timer.current);
+  }, []);
+
+  // A link such as /contact?need=recon#start-a-project opens the form with that product chosen.
+  useEffect(() => {
+    const wanted = new URLSearchParams(window.location.search).get("need")?.toLowerCase();
+    const product = PREVIEW_PRODUCT_NEEDS.find((item) => item.id === wanted);
+    if (product && needSelect.current) needSelect.current.value = product.label;
   }, []);
 
   // The thank-you pop-up is a native modal dialog: focus is trapped inside and Escape closes it.
@@ -96,8 +94,7 @@ export function ContactSection({
     if (String(data.get("hp_field") ?? "").trim()) return;
     const name = String(data.get("name") ?? "").trim();
     const phoneRaw = String(data.get("phone") ?? "").trim();
-    // Phones get a drop-down (need_select), larger screens get the button grid (need).
-    const need = String(data.get("need") || data.get("need_select") || "");
+    const need = String(data.get("need") ?? "");
     const message = String(data.get("message") ?? "").trim();
     const phone = parsePhone(phoneRaw);
 
@@ -119,13 +116,7 @@ export function ContactSection({
             ? "consent"
             : "";
     if (first || !phone) {
-      const target = first || "phone";
-      const candidates = form.querySelectorAll<HTMLElement>(
-        target === "need" ? '[name="need_select"], [name="need"]' : `[name="${target}"]`,
-      );
-      // The hidden variant (drop-down or button grid) has no layout box, so pick the visible one.
-      const visible = Array.from(candidates).find((node) => node.getClientRects().length > 0);
-      (visible ?? candidates[0])?.focus();
+      form.querySelector<HTMLElement>(`[name="${first || "phone"}"]`)?.focus();
       return;
     }
 
@@ -177,42 +168,6 @@ export function ContactSection({
           <p className="type-body-lg mt-4 max-w-md text-tone-fg max-md:hidden">
             Share a few details and we will pick it up from there on WhatsApp.
           </p>
-
-          {showDirectContacts ? (
-            <ul className="mt-4 hidden border-b border-tone-line md:mt-7 md:block">
-              {/* Email — WhatsApp lives in the sitewide floating button */}
-              <li className="border-t border-tone-line">
-                <a
-                  href={`mailto:${CONTACT_EMAIL}`}
-                  onClick={() => pushClickEmail(CONTACT_EMAIL)}
-                  className="group flex min-h-[4.5rem] items-center gap-3.5 py-3 focus-visible:outline-2 focus-visible:outline-offset-2"
-                >
-                  <span className="grid size-11 shrink-0 place-items-center rounded-full bg-white text-[#0a0a0a]">
-                    <Mail className="size-5" aria-hidden />
-                  </span>
-                  <span className="min-w-0 flex-1">
-                    <span className="type-caption block text-tone-fg">Email</span>
-                    <span className="block font-display text-lg leading-tight font-medium tracking-tight text-tone-fg group-hover:underline group-hover:underline-offset-4 sm:text-xl">
-                      {CONTACT_EMAIL.split("@").map((part, index) =>
-                        index === 0 ? (
-                          part
-                        ) : (
-                          <span key={part}>
-                            @<wbr />
-                            {part}
-                          </span>
-                        ),
-                      )}
-                    </span>
-                  </span>
-                  <ArrowUpRight
-                    className="size-5 shrink-0 text-tone-fg transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none"
-                    aria-hidden
-                  />
-                </a>
-              </li>
-            </ul>
-          ) : null}
         </div>
 
         {/* Right (7/12): compact white form card */}
@@ -307,20 +262,20 @@ export function ContactSection({
               </div>
             </div>
 
-            {/* Uniform 3x2 selectable service grid */}
-            <fieldset
-              aria-describedby={errors.need ? "contact-need-error" : undefined}
-              className="scroll-mt-4"
-            >
-              <legend className={cn(LABEL, "mb-2 max-md:sr-only")}>What do you need?</legend>
-              {/* Phones: one bar that opens the list. */}
-              <div className="relative md:hidden">
+            {/* One drop-down on every screen size: services first, then our own products. */}
+            <div className="scroll-mt-4">
+              <label htmlFor="contact-need" className={LABEL}>
+                What do you need?
+              </label>
+              <div className="relative">
                 <select
-                  name="need_select"
-                  aria-label="What do you need?"
+                  ref={needSelect}
+                  id="contact-need"
+                  name="need"
                   required
                   defaultValue=""
                   aria-invalid={errors.need ? true : undefined}
+                  aria-describedby={errors.need ? "contact-need-error" : undefined}
                   onChange={() => setErrors((prev) => ({ ...prev, need: undefined }))}
                   className={cn(
                     INPUT,
@@ -328,47 +283,34 @@ export function ContactSection({
                   )}
                 >
                   <option value="" disabled>
-                    What do you need?
+                    Choose one
                   </option>
-                  {PREVIEW_NEEDS.map((need) => (
-                    <option key={need} value={need} className="text-black">
-                      {need}
-                    </option>
-                  ))}
+                  <optgroup label="Services">
+                    {PREVIEW_NEEDS.map((need) => (
+                      <option key={need} value={need} className="text-black">
+                        {need}
+                      </option>
+                    ))}
+                  </optgroup>
+                  <optgroup label="Our products">
+                    {PREVIEW_PRODUCT_NEEDS.map((product) => (
+                      <option key={product.id} value={product.label} className="text-black">
+                        {product.label}
+                      </option>
+                    ))}
+                  </optgroup>
                 </select>
                 <ChevronDown
                   className="pointer-events-none absolute top-1/2 right-3.5 size-5 -translate-y-1/2 text-black/70"
                   aria-hidden
                 />
               </div>
-              {/* Tablet and desktop: the button grid. */}
-              <div className="grid grid-cols-3 gap-2 max-md:hidden">
-                {PREVIEW_NEEDS.map((need) => (
-                  <label key={need} className="flex cursor-pointer">
-                    <input
-                      type="radio"
-                      name="need"
-                      value={need}
-                      aria-invalid={errors.need ? true : undefined}
-                      onChange={() => setErrors((prev) => ({ ...prev, need: undefined }))}
-                      className="peer sr-only"
-                    />
-                    <span className="type-caption flex min-h-11 w-full items-center justify-between gap-2 rounded-xl border border-black/20 bg-black/[0.02] px-3 py-2 text-left leading-snug font-medium text-tone-fg transition-colors hover:border-black/50 hover:bg-black/[0.04] peer-checked:border-[#0a0a0a] peer-checked:bg-[#0a0a0a] peer-checked:text-white peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-[var(--ds-focus)] motion-reduce:transition-none [&_.need-check]:opacity-0 peer-checked:[&_.need-check]:opacity-100">
-                      <span className="min-w-0 text-balance">{need}</span>
-                      <Check
-                        className="need-check size-3.5 shrink-0 transition-opacity"
-                        aria-hidden
-                      />
-                    </span>
-                  </label>
-                ))}
-              </div>
               {errors.need ? (
                 <p id="contact-need-error" role="alert" className={ERROR}>
                   {errors.need}
                 </p>
               ) : null}
-            </fieldset>
+            </div>
 
             {/* Optional 3-row textarea */}
             <div>
