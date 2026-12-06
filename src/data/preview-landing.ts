@@ -69,6 +69,19 @@ export const PREVIEW_NAV_LOGO_INK = {
   h: 96,
 } as const;
 
+/** Phone lockup: the wordmark is larger beside the mark so the two sit even in the short bar. */
+export const PREVIEW_NAV_LOGO_MOBILE = {
+  src: "/preview/admark-logo-nav-mobile.webp",
+  w: 378,
+  h: 100,
+} as const;
+
+export const PREVIEW_NAV_LOGO_INK_MOBILE = {
+  src: "/preview/admark-logo-nav-ink-mobile.webp",
+  w: 378,
+  h: 100,
+} as const;
+
 /** Hero wallpaper layers (inline SVG, about 11 KB in total). Preloaded by the home route. */
 export const PREVIEW_WALLPAPER_LAYERS = [
   "/figma/scarlet-silver/frame.svg",

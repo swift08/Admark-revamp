@@ -6,6 +6,7 @@ import {
   AEO_FACTS,
   PREVIEW_INSTAGRAM,
   PREVIEW_NAV_LOGO,
+  PREVIEW_NAV_LOGO_MOBILE,
   PREVIEW_WALLPAPER_LAYERS,
 } from "@/data/preview-landing";
 import { getPageSeo } from "@/cms/public";
@@ -47,7 +48,20 @@ export const Route = createFileRoute("/")({
       links: [
         { rel: "canonical", href: SITE_URL },
         // Above-the-fold hero assets: the nav logo and the five wallpaper layers.
-        { rel: "preload", href: PREVIEW_NAV_LOGO.src, as: "image", type: "image/webp" },
+        {
+          rel: "preload",
+          href: PREVIEW_NAV_LOGO_MOBILE.src,
+          as: "image",
+          type: "image/webp",
+          media: "(max-width: 1023px)",
+        },
+        {
+          rel: "preload",
+          href: PREVIEW_NAV_LOGO.src,
+          as: "image",
+          type: "image/webp",
+          media: "(min-width: 1024px)",
+        },
         ...PREVIEW_WALLPAPER_LAYERS.map((href) => ({
           rel: "preload",
           href,

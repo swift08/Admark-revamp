@@ -1,8 +1,14 @@
 import { Link, useRouterState } from "@tanstack/react-router";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Menu, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { CONTACT_PROJECT_ID } from "@/components/system/cta";
-import { PREVIEW_NAV_LOGO, PREVIEW_NAV_LOGO_INK, densitySrc } from "@/data/preview-landing";
+import {
+  PREVIEW_NAV_LOGO,
+  PREVIEW_NAV_LOGO_INK,
+  PREVIEW_NAV_LOGO_INK_MOBILE,
+  PREVIEW_NAV_LOGO_MOBILE,
+  densitySrc,
+} from "@/data/preview-landing";
 import { useFixedNav } from "@/hooks/use-fixed-nav";
 import { cn } from "@/lib/utils";
 
@@ -137,7 +143,7 @@ export function MainNav({ priorityLogo = false }: MainNavProps) {
         {/* Black bar on light sections, white bar on dark ones. data-tone flips the button to match. */}
         <div
           data-tone={onDark ? "light" : "dark"}
-          className="pointer-events-auto relative mx-auto flex w-[90%] max-w-[calc(var(--ds-w-content)*0.9)] items-center gap-3 rounded-full xl:gap-4 border border-tone-line bg-tone-bg py-2 pr-2 pl-4 shadow-[0_10px_30px_rgba(0,0,0,0.25)] transition-colors duration-300"
+          className="pointer-events-auto relative mx-auto flex w-full items-center gap-3 rounded-full border border-tone-line bg-tone-bg py-2 pr-1.5 pl-3.5 shadow-[0_10px_30px_rgba(0,0,0,0.25)] transition-colors duration-300 lg:w-[90%] lg:max-w-[calc(var(--ds-w-content)*0.9)] lg:pr-2 lg:pl-4 xl:gap-4"
         >
           <Link
             to="/"
@@ -156,15 +162,21 @@ export function MainNav({ priorityLogo = false }: MainNavProps) {
               }
             }}
           >
-            <img
-              {...densitySrc(onDark ? PREVIEW_NAV_LOGO_INK.src : PREVIEW_NAV_LOGO.src)}
-              alt="Admark Digitals"
-              width={PREVIEW_NAV_LOGO.w}
-              height={PREVIEW_NAV_LOGO.h}
-              {...(priorityLogo ? { fetchPriority: "high" as const } : {})}
-              decoding="async"
-              className="h-12 w-auto"
-            />
+            <picture>
+              <source
+                media="(min-width: 1024px)"
+                srcSet={densitySrc(onDark ? PREVIEW_NAV_LOGO_INK.src : PREVIEW_NAV_LOGO.src).srcSet}
+              />
+              <img
+                {...densitySrc(onDark ? PREVIEW_NAV_LOGO_INK_MOBILE.src : PREVIEW_NAV_LOGO_MOBILE.src)}
+                alt="Admark Digitals"
+                width={PREVIEW_NAV_LOGO_MOBILE.w}
+                height={PREVIEW_NAV_LOGO_MOBILE.h}
+                {...(priorityLogo ? { fetchPriority: "high" as const } : {})}
+                decoding="async"
+                className="h-11 w-auto lg:h-12"
+              />
+            </picture>
           </Link>
 
           <nav
@@ -204,12 +216,17 @@ export function MainNav({ priorityLogo = false }: MainNavProps) {
           <button
             ref={toggleRef}
             type="button"
-            className="relative z-10 ml-auto inline-flex min-h-11 items-center rounded-full px-4 text-sm text-tone-fg lg:hidden"
+            className="relative z-10 ml-auto inline-flex size-11 shrink-0 touch-manipulation items-center justify-center rounded-full text-tone-fg select-none lg:hidden"
             aria-expanded={menuOpen}
             aria-controls={menuOpen ? "main-nav-menu" : undefined}
+            aria-label={menuOpen ? "Close menu" : "Menu"}
             onClick={() => setMenuOpen((open) => !open)}
           >
-            {menuOpen ? "Close" : "Menu"}
+            {menuOpen ? (
+              <X className="size-5" strokeWidth={2} aria-hidden />
+            ) : (
+              <Menu className="size-5" strokeWidth={2} aria-hidden />
+            )}
           </button>
         </div>
 
