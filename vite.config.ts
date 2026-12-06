@@ -38,23 +38,27 @@ const SECURITY_HEADERS = {
   "permissions-policy": "camera=(), microphone=(), geolocation=(), payment=(), usb=()",
 };
 
-export default defineConfig({
-  plugins: [
-    tailwindcss(),
-    tsConfigPaths({ projects: ["./tsconfig.json"] }),
-    tanstackStart({
-      server: { entry: "server" },
-    }),
-    nitro({
-      preset: process.env.VERCEL ? "vercel" : "node-server",
-      // Server-rendered pages run in Mumbai, next to most visitors.
-      vercel: { functions: { regions: ["bom1"] } },
-      routeRules: {
-        "/**": { headers: { ...SECURITY_HEADERS, "cache-control": PAGE_CACHE } },
-        // The admin is a signed-in app: never cache it.
-        "/admin/**": { headers: { ...SECURITY_HEADERS, "cache-control": "no-store" } },
-      },
-    }),
-    viteReact(),
-  ],
+export default defineConfig(({ command }) => {
+  // The CSP would block Vite's hot-reload socket, so only builds get the security headers.
+  const security = command === "build" ? SECURITY_HEADERS : {};
+  return {
+    plugins: [
+      tailwindcss(),
+      tsConfigPaths({ projects: ["./tsconfig.json"] }),
+      tanstackStart({
+        server: { entry: "server" },
+      }),
+      nitro({
+        preset: process.env.VERCEL ? "vercel" : "node-server",
+        // Server-rendered pages run in Mumbai, next to most visitors.
+        vercel: { functions: { regions: ["bom1"] } },
+        routeRules: {
+          "/**": { headers: { ...security, "cache-control": PAGE_CACHE } },
+          // The admin is a signed-in app: never cache it.
+          "/admin/**": { headers: { ...security, "cache-control": "no-store" } },
+        },
+      }),
+      viteReact(),
+    ],
+  };
 });
