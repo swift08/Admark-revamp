@@ -1,6 +1,12 @@
 {
   "redirects": [
     {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "admarkdigitals.com" }],
+      "destination": "https://www.admarkdigitals.com/:path*",
+      "statusCode": 301
+    },
+    {
       "source": "/services/business-consultancy",
       "destination": "/services/consulting",
       "statusCode": 301
