@@ -1,5 +1,7 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowDown, ArrowUpRight, Check, ChevronDown } from "lucide-react";
+import { ArrowDown, ArrowUpRight, Check, ChevronDown, Plus } from "lucide-react";
+import { useEffect, useId, useState } from "react";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { Breadcrumbs } from "@/components/site/Breadcrumbs";
 import { MobileDisclosure } from "@/components/site/MobileDisclosure";
 import { MobileRow, ROW_ITEM } from "@/components/site/MobileRow";
@@ -25,6 +27,18 @@ const CARD = "rounded-card border border-tone-line bg-white p-4 sm:p-7";
  */
 export function ServicePageTemplate({ service, otherServices }: ServicePageTemplateProps) {
   const hasBuiltFor = service.builtFor.length > 0;
+  const [openFaq, setOpenFaq] = useState<number | null>(0);
+  const faqBaseId = useId();
+  // False on the server and for the first paint, so the page hydrates cleanly; true from the first
+  // effect on laptop-width screens, where the scope groups open and stop being toggles.
+  const [wide, setWide] = useState(false);
+  useEffect(() => {
+    const query = window.matchMedia("(min-width: 640px)");
+    const update = () => setWide(query.matches);
+    update();
+    query.addEventListener("change", update);
+    return () => query.removeEventListener("change", update);
+  }, []);
   const hasResults = service.results.length > 0;
   const hasTestimonials = service.testimonials.length > 0;
   const steps = service.howItWorks;
@@ -40,7 +54,9 @@ export function ServicePageTemplate({ service, otherServices }: ServicePageTempl
           ]}
         />
 
-        <div className="max-w-3xl">
+        {/* Laptops: the title sits left and the pitch, notice and buttons right, so the hero
+            has no empty half. Phones stack in the same order as before. */}
+        <div className="grid gap-4 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:items-center lg:gap-14">
           <div>
             <Eyebrow>{service.category}</Eyebrow>
             <Heading
@@ -50,13 +66,13 @@ export function ServicePageTemplate({ service, otherServices }: ServicePageTempl
               accent={service.h1?.accent ?? service.name}
               className="mt-4"
             />
+          </div>
+          <div className="max-w-2xl">
             {/* The one-line description is a subtitle, not part of the heading. */}
-            <p className="type-body-lg mt-4 max-w-2xl font-medium text-tone-fg">
-              {service.shortLine}
-            </p>
-            <p className="type-body mt-3 max-w-2xl text-tone-muted">{service.promise}</p>
+            <p className="type-body-lg font-medium text-tone-fg">{service.shortLine}</p>
+            <p className="type-body mt-3 text-tone-muted">{service.promise}</p>
             {service.buildStatus ? (
-              <div className="mt-6 max-w-2xl rounded-card border border-tone-line bg-white p-4 sm:p-5">
+              <div className="mt-6 rounded-card border border-tone-line bg-white p-4 sm:p-5">
                 <p className="type-caption font-medium text-tone-fg">{service.buildStatus.label}</p>
                 <p className="type-body mt-1 text-tone-muted">{service.buildStatus.note}</p>
               </div>
@@ -116,12 +132,14 @@ export function ServicePageTemplate({ service, otherServices }: ServicePageTempl
             className="sm:mt-3"
           />
           <MobileRow as="ul" className="mt-4 sm:mt-8" desktopClassName="sm:grid sm:grid-cols-2">
-            {service.problems.items.map((item) => (
+            {service.problems.items.map((item, idx, all) => (
               <li
                 key={item}
                 className={cn(
                   "rounded-card border border-tone-line bg-[#f5f5f6] p-4 sm:p-5",
                   ROW_ITEM,
+                  // An odd last card spans both columns instead of leaving a gap beside it.
+                  all.length % 2 === 1 && idx === all.length - 1 && "sm:col-span-2",
                 )}
               >
                 <p className="type-body text-tone-fg">&ldquo;{item}&rdquo;</p>
@@ -183,12 +201,14 @@ export function ServicePageTemplate({ service, otherServices }: ServicePageTempl
           <MobileRow
             as="ol"
             className="mt-4 sm:mt-10"
-            desktopClassName="sm:grid sm:grid-cols-2 sm:gap-5 lg:grid-cols-4"
+            desktopClassName="sm:flex sm:flex-wrap sm:gap-5"
           >
+            {/* Cards wrap in rows of two (tablet) or four (laptop); a short last row grows to fill
+                the width, so seven steps never leave an empty slot. */}
             {steps.map((step, idx) => (
               <li
                 key={step.title}
-                className="flex flex-col rounded-card border border-tone-line bg-white/[0.04] p-4 max-sm:w-[72%] max-sm:shrink-0 sm:p-6"
+                className="flex flex-col rounded-card border border-tone-line bg-white/[0.04] p-4 max-sm:w-[72%] max-sm:shrink-0 sm:grow sm:basis-[calc(50%-0.625rem)] sm:p-6 lg:basis-[calc(25%-0.9375rem)]"
               >
                 <span className="font-display text-xl font-bold text-tone-accent tabular-nums sm:text-3xl">
                   {String(idx + 1).padStart(2, "0")}
@@ -231,15 +251,21 @@ export function ServicePageTemplate({ service, otherServices }: ServicePageTempl
             className="sm:mt-3"
           />
           <p className="type-body-lg mt-5 max-w-3xl text-tone-muted">{service.scope.intro}</p>
-          <div className="mt-5 grid gap-3 sm:mt-8 sm:gap-6 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
-            <div className="grid gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-1 xl:grid-cols-3">
+          {/* Laptops: every group is open (nothing to hide behind a click) and the groups share the
+              width in equal-height cards; a short last row grows to fill. "Not included" runs
+              full width underneath in two columns. Phones keep the accordion. */}
+          <div className="mt-5 grid gap-3 sm:mt-8 sm:gap-5">
+            <div className="grid gap-3 sm:flex sm:flex-wrap sm:gap-5">
               {service.scope.included.map((group, groupIdx) => (
                 <details
                   key={group.title}
-                  open={groupIdx === 0}
-                  className={cn(CARD, "group self-start")}
+                  open={wide || groupIdx === 0}
+                  className={cn(CARD, "group sm:min-w-[15rem] sm:flex-1 sm:basis-[15rem]")}
                 >
-                  <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 [&::-webkit-details-marker]:hidden">
+                  <summary
+                    onClick={(event) => wide && event.preventDefault()}
+                    className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 sm:cursor-default [&::-webkit-details-marker]:hidden"
+                  >
                     <h3 className="type-h3 text-tone-fg">
                       {group.title}{" "}
                       <span className="type-caption font-normal text-tone-muted">
@@ -247,7 +273,7 @@ export function ServicePageTemplate({ service, otherServices }: ServicePageTempl
                       </span>
                     </h3>
                     <ChevronDown
-                      className="size-5 shrink-0 text-tone-muted transition-transform group-open:rotate-180 motion-reduce:transition-none"
+                      className="size-5 shrink-0 text-tone-muted transition-transform group-open:rotate-180 motion-reduce:transition-none sm:hidden"
                       aria-hidden
                     />
                   </summary>
@@ -262,17 +288,23 @@ export function ServicePageTemplate({ service, otherServices }: ServicePageTempl
                 </details>
               ))}
             </div>
-            <details className="group self-start rounded-card border border-tone-line bg-[#f5f5f6] p-4 sm:p-7">
-              <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 [&::-webkit-details-marker]:hidden">
+            <details
+              open={wide}
+              className="group rounded-card border border-tone-line bg-[#f5f5f6] p-4 sm:p-7"
+            >
+              <summary
+                onClick={(event) => wide && event.preventDefault()}
+                className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 sm:cursor-default [&::-webkit-details-marker]:hidden"
+              >
                 <h3 className="type-h3 text-tone-fg">Not included, unless agreed in the project</h3>
                 <ChevronDown
-                  className="size-5 shrink-0 text-tone-muted transition-transform group-open:rotate-180 motion-reduce:transition-none"
+                  className="size-5 shrink-0 text-tone-muted transition-transform group-open:rotate-180 motion-reduce:transition-none sm:hidden"
                   aria-hidden
                 />
               </summary>
-              <ul className="mt-4 space-y-2.5">
+              <ul className="mt-4 space-y-2.5 sm:columns-2 sm:gap-x-10 sm:space-y-0">
                 {service.scope.excluded.map((item) => (
-                  <li key={item} className={LIST_ITEM}>
+                  <li key={item} className={cn(LIST_ITEM, "sm:mb-2.5 sm:break-inside-avoid")}>
                     <span
                       aria-hidden
                       className="mt-2.5 size-1.5 shrink-0 rounded-full bg-tone-muted"
@@ -598,20 +630,96 @@ export function ServicePageTemplate({ service, otherServices }: ServicePageTempl
         </Section>
       ) : null}
 
-      {/* 9. Next steps: CTA and other services. FAQs live on /contact. */}
+      {service.faqs.length > 0 ? (
+        <Section id="faq" label="Questions" tone="light" pad="regular" cta={false}>
+          {/* Laptops: heading on the left, questions on the right, so answers use the width. */}
+          <JsonLd
+            data={{
+              "@context": "https://schema.org",
+              "@type": "FAQPage",
+              "@id": `https://www.admarkdigitals.com/services/${service.slug}#faq`,
+              mainEntity: service.faqs.map((item) => ({
+                "@type": "Question",
+                name: item.q,
+                acceptedAnswer: { "@type": "Answer", text: item.a },
+              })),
+            }}
+          />
+          <div className="lg:grid lg:grid-cols-[minmax(0,0.75fr)_minmax(0,1.5fr)] lg:gap-14">
+            <div>
+              <Eyebrow className="max-sm:hidden">Questions</Eyebrow>
+              <Heading
+                size="h2"
+                as="h2"
+                text="Questions about this work."
+                accent="this work."
+                className="sm:mt-3"
+              />
+            </div>
+            <ul className="mt-6 border-b border-tone-line lg:mt-0 lg:self-start">
+              {service.faqs.map((item, index) => {
+                const isOpen = openFaq === index;
+                const buttonId = `${faqBaseId}-q-${index}`;
+                const panelId = `${faqBaseId}-a-${index}`;
+                return (
+                  <li key={item.q} className="border-t border-tone-line">
+                    <h3>
+                      <button
+                        type="button"
+                        id={buttonId}
+                        aria-expanded={isOpen}
+                        aria-controls={panelId}
+                        onClick={() => setOpenFaq(isOpen ? null : index)}
+                        className="type-body flex min-h-14 w-full items-center justify-between gap-4 py-3.5 text-left font-medium text-tone-fg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ds-outline)]"
+                      >
+                        <span className="min-w-0">{item.q}</span>
+                        <Plus
+                          className={cn(
+                            "size-5 shrink-0 transition-transform duration-300 ease-out motion-reduce:transition-none",
+                            isOpen && "rotate-45",
+                          )}
+                          aria-hidden
+                        />
+                      </button>
+                    </h3>
+                    <div
+                      id={panelId}
+                      role="region"
+                      aria-labelledby={buttonId}
+                      className={cn(
+                        "grid transition-[grid-template-rows] duration-300 ease-out motion-reduce:transition-none",
+                        isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]",
+                      )}
+                    >
+                      <div className="overflow-hidden">
+                        <p className="type-body max-w-2xl pb-4 text-tone-muted sm:pb-6">{item.a}</p>
+                      </div>
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        </Section>
+      ) : null}
+
+      {/* Next steps. The questions above are the ones in the FAQ schema. */}
       <Section id="next-steps" label="Next steps" tone="tint" pad="roomy" cta={false}>
         <div className="grid items-start gap-6 sm:gap-10">
+          {/* Laptops: the card spans the width, text on the left and buttons on the right. */}
           <div
             data-tone="red"
-            className="rounded-card bg-tone-bg p-5 text-tone-fg sm:p-9 lg:max-w-2xl"
+            className="rounded-card bg-tone-bg p-5 text-tone-fg sm:p-9 lg:flex lg:items-center lg:justify-between lg:gap-12 lg:p-12"
           >
-            <Eyebrow className="max-sm:hidden">Start here</Eyebrow>
-            <h2 className="type-h2 mt-3 text-tone-fg">Want {service.name} for your business?</h2>
-            <p className="type-body mt-3 text-tone-muted">
-              {service.ctaSupport ??
-                "Tell us what your team is managing today and we will scope the right build with you."}
-            </p>
-            <div className="mt-7 flex flex-wrap gap-3">
+            <div className="lg:max-w-2xl">
+              <Eyebrow className="max-sm:hidden">Start here</Eyebrow>
+              <h2 className="type-h2 mt-3 text-tone-fg">Want {service.name} for your business?</h2>
+              <p className="type-body mt-3 text-tone-muted">
+                {service.ctaSupport ??
+                  "Tell us what your team is managing today and we will scope the right build with you."}
+              </p>
+            </div>
+            <div className="mt-7 flex flex-wrap gap-3 lg:mt-0 lg:shrink-0">
               <Button href={CONTACT_HREF}>Book a Free Consultation</Button>
               <Button variant="secondary" to="/services">
                 All services
