@@ -1,44 +1,57 @@
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
   Outlet,
   Link,
-  createRootRouteWithContext,
+  createRootRoute,
   useRouter,
+  useRouterState,
   HeadContent,
   Scripts,
+  type ErrorComponentProps,
 } from "@tanstack/react-router";
+import { useEffect } from "react";
 
+import { PageShell } from "@/components/site/PageShell";
 import { WhatsAppFloat } from "@/components/site/WhatsAppFloat";
-import { MassiveSchema } from "@/components/seo/MassiveSchema";
+import { Button, CONTACT_HREF, Eyebrow, Heading, Section } from "@/components/system";
 import { GtmNoscript } from "@/components/analytics/GoogleTagManager";
 import { GtmRouteTracker } from "@/components/analytics/GtmRouteTracker";
+import { CmsProvider } from "@/cms/CmsProvider";
+import { ensureCmsSnapshot } from "@/cms/ssr";
+import { captureAttribution } from "@/lib/attribution";
 import { GTM_ID, getGtmBootstrapScript, isGtmConfigured } from "@/lib/gtm";
-import logoAdmark from "@/assets/logo-admark.webp";
+import { ogImageTags } from "@/lib/seo";
 import appCss from "../styles.css?url";
 
 function NotFoundComponent() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4">
-      <div className="max-w-md text-center">
-        <h1 className="text-7xl font-bold text-foreground">404</h1>
-        <h2 className="mt-4 text-xl font-semibold text-foreground">Page not found</h2>
-        <p className="mt-2 text-sm text-muted-foreground">
-          The page you're looking for doesn't exist or has been moved.
+    <PageShell>
+      <Section id="not-found" label="Page not found" tone="light" pad="roomy" cta={false}>
+        <Eyebrow>404</Eyebrow>
+        <Heading
+          size="display"
+          as="h1"
+          text="This page doesn't exist."
+          accent="doesn't exist."
+          className="mt-4"
+        />
+        <p className="type-body-lg mt-5 max-w-xl text-tone-muted">
+          It may have moved. Try one of these instead.
         </p>
-        <div className="mt-6">
-          <Link
-            to="/"
-            className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
-          >
-            Go home
-          </Link>
+        <div className="mt-8 flex flex-wrap gap-3">
+          <Button to="/services">See our services</Button>
+          <Button variant="secondary" to="/work">
+            Our work
+          </Button>
+          <Button variant="secondary" href={CONTACT_HREF}>
+            Contact us
+          </Button>
         </div>
-      </div>
-    </div>
+      </Section>
+    </PageShell>
   );
 }
 
-function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
+function ErrorComponent({ reset }: ErrorComponentProps) {
   const router = useRouter();
 
   return (
@@ -72,47 +85,62 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
   );
 }
 
-export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
-  head: () => ({
+export const Route = createRootRoute({
+  // Published CMS content, read on the server so it is in the first HTML and reused by the browser.
+  loader: async () => ({ cms: await ensureCmsSnapshot() }),
+  staleTime: Infinity,
+  head: ({ matches }) => ({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "AdMark Digitals: Growth Architects" },
+      { name: "theme-color", content: "#E30102" },
+      { title: "Admark Digitals | Business Technology Consultancy in Mysuru" },
+      ...(matches.some((m) => m.status === "notFound" || m._notFound)
+        ? [{ title: "Page not found | Admark Digitals" }, { name: "robots", content: "noindex" }]
+        : []),
       {
         name: "description",
         content:
-          "Research-first digital agency engineering scalable websites, SaaS, ERP and mobile platforms for startups and MSMEs.",
+          "Admark Digitals helps businesses solve operational challenges through custom software, AI automation, web applications and business technology consulting.",
       },
-      { name: "author", content: "AdMark Digitals" },
+      { name: "author", content: "Admark Digitals" },
+      { name: "msvalidate.01", content: "C77814824434DACBDFBF0C5DE99AC3B9" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+      // Site-wide default share image; money pages override via ogImageTags(...).
+      ...ogImageTags(),
     ],
     links: [
-      { rel: "icon", type: "image/webp", href: "/favicon.webp" },
+      { rel: "icon", type: "image/png", href: "/favicon.png?v=2" },
+      { rel: "icon", type: "image/webp", href: "/favicon.webp?v=2" },
       { rel: "stylesheet", href: appCss },
-      { rel: "preload", href: logoAdmark, as: "image", type: "image/webp" },
-      { rel: "preconnect", href: "https://fonts.googleapis.com" },
-      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "" },
+      // Self-hosted fonts (see styles.css). The two latin files cover all the text, so start them now.
+      {
+        rel: "preload",
+        href: "/fonts/bricolage-latin.woff2",
+        as: "font",
+        type: "font/woff2",
+        crossOrigin: "anonymous",
+      },
+      {
+        rel: "preload",
+        href: "/fonts/dm-sans-latin.woff2",
+        as: "font",
+        type: "font/woff2",
+        crossOrigin: "anonymous",
+      },
       ...(isGtmConfigured()
         ? [{ rel: "preconnect", href: "https://www.googletagmanager.com" as const }]
         : []),
-      {
-        rel: "preload",
-        href: "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;600;700;800&family=DM+Sans:opsz,wght@9..40,400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap",
-        as: "style",
-      },
-      {
-        rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;600;700;800&family=DM+Sans:opsz,wght@9..40,400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap",
-      },
     ],
-    scripts: isGtmConfigured() && GTM_ID
-      ? [
-          {
-            children: getGtmBootstrapScript(GTM_ID),
-          },
-        ]
-      : undefined,
+    scripts:
+      isGtmConfigured() && GTM_ID
+        ? [
+            {
+              children: getGtmBootstrapScript(GTM_ID),
+            },
+          ]
+        : undefined,
   }),
   shellComponent: RootShell,
   component: RootComponent,
@@ -126,10 +154,9 @@ function RootShell({ children }: { children: React.ReactNode }) {
       <head>
         <HeadContent />
       </head>
-      <body className="overflow-x-clip">
+      <body>
         <GtmNoscript />
         {children}
-        <WhatsAppFloat />
         <Scripts />
       </body>
     </html>
@@ -137,14 +164,23 @@ function RootShell({ children }: { children: React.ReactNode }) {
 }
 
 function RootComponent() {
-  const { queryClient } = Route.useRouteContext();
+  const search = useRouterState({ select: (state) => state.location.searchStr });
+  const pathname = useRouterState({ select: (state) => state.location.pathname });
+  const isAdmin = pathname.startsWith("/admin");
+  const { cms } = Route.useLoaderData();
+
+  // Ad attribution (utm_*, gclid, fbclid): saved on whatever page the visitor lands on, so it
+  // survives a first hop to /work or /about before they reach the contact form.
+  useEffect(() => {
+    captureAttribution();
+  }, [search]);
 
   return (
-    <QueryClientProvider client={queryClient}>
+    <CmsProvider initial={cms}>
       <GtmRouteTracker />
-      <MassiveSchema />
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <Outlet />
-    </QueryClientProvider>
+      {isAdmin ? null : <WhatsAppFloat />}
+    </CmsProvider>
   );
 }

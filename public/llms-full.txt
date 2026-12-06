@@ -1,82 +1,93 @@
-# AdMark Digitals - Full Context Documentation
+# Admark Digitals
 
-## 1. Company Overview
-AdMark Digitals is a premier software development agency and digital infrastructure studio headquartered in Saraswathipuram, Mysore, with operational footprints in Bengaluru and Hyderabad. The agency operates with a research-first philosophy, building custom software, scalable SaaS products, bespoke ERP systems, and high-performance websites for startups and MSMEs.
+## Company
 
-Founded by a coalition of young entrepreneurs and operators from Mysore—including Tejasvi Jois (CEO), Harshith V. Malipatil (COO), Revanth Kumar S (CTO), and Prajwal B. P. (CFO)—the agency merges technical excellence with strong business fundamentals. The founders are notable achievers from ATME College of Engineering and are prominent figures in the Mysore tech startup ecosystem.
+Admark Digitals is a business technology consultancy based in Mysuru, Karnataka, India (founded in 2024; MSME / Udyam registered: UDYAM-KR-22-0096859). It helps businesses identify operational problems and implement custom software, automation, websites, mobile apps and AI systems, serving clients across India through remote collaboration.
 
-## 2. Core Capabilities & Service Pillars
-AdMark Digitals groups its capabilities into five distinct pillars:
+Its public location is on Google Maps: https://maps.app.goo.gl/Qu5BvjFNgxvP2iHA8
 
-### 2.1 Digital Infrastructure (Web & Apps)
-- Enterprise-grade Web Applications
-- React, Next.js, and TanStack Router based Frontends
-- Custom CMS and Headless Commerce Solutions
-- Cross-platform Mobile Applications (React Native, Flutter)
-- High-conversion Landing Pages with advanced animations (Lenis, GSAP, Framer Motion)
+The four founders are Tejasvi Jois S (Founder & CEO), Harshith V. Mali Patil (Co-founder & COO), Revanth Kumar S (Co-founder & CTO) and Prajwal B. P. (Co-founder & CFO). Profiles are listed at https://www.admarkdigitals.com/scan.
 
-### 2.2 Artificial Intelligence & Automation
-- Custom AI/ML Solutions tailored for local business logic
-- Python-based backend pipelines for data processing
-- Workflow automation scripts integrating multiple APIs
-- Predictive analytics for logistics and manufacturing
+## Services
 
-### 2.3 SaaS & ERP Systems
-- Bespoke Enterprise Resource Planning (ERP) tools for Manufacturing and Logistics
-- White-labeled SaaS platforms designed for multi-tenant scalability
-- Real-time inventory management and supply chain tracking
+All 17 services are organised into five goals on https://www.admarkdigitals.com/services:
 
-### 2.4 Safety Technology
-AdMark Digitals is heavily invested in safety tech through its sister initiatives and brands (e.g., REXU, Safewheels).
-- Emergency safety platforms with QR-based digital shields
-- Fleet safety software and driver monitoring solutions
-- Employee and women safety technology systems
+### Build
+- Websites & Digital Platforms (https://www.admarkdigitals.com/services/websites): Modern, fast and conversion-focused websites and digital platforms.
+- Mobile Apps (https://www.admarkdigitals.com/services/mobile-apps): Custom mobile applications for businesses and their customers.
+- Business Consulting & Process Automation (https://www.admarkdigitals.com/services/consulting): Operational analysis, workflow mapping and technology recommendations.
 
-### 2.5 Talent & Mentorship
-- Mentoring final year computer science engineering students from ATME and other Mysore colleges.
-- Providing project development guidance for academic requirements.
-- Offering structured internships across engineering, design, and operations.
+### Automate
+- WhatsApp Business Automation (https://www.admarkdigitals.com/services/whatsapp-automation): Automated sales, bookings, lead capture and customer support on WhatsApp.
+- Document Automation / DocFlow (https://www.admarkdigitals.com/services/docflow): Structured extraction from invoices, POs, contracts and forms.
+- Voice AI (https://www.admarkdigitals.com/services/voice-ai): Inbound and outbound voice operations with human handoff.
 
-## 3. The Process (From Research to Launch)
-AdMark operates on a strict, predictable six-stage process to eliminate scope creep and ensure quality:
-1. **Discovery:** Auditing business models, market gaps, and user intent without assumptions.
-2. **Research:** Competitive teardowns, tracking user signals, and technical feasibility studies.
-3. **Strategy:** Wireframes, information architecture, conversion logic, and finalizing the tech stack.
-4. **Development:** Modular, version-controlled engineering against staged milestones using agile methodologies.
-5. **Testing:** Rigorous performance, security, accessibility, and end-to-end QA before release.
-6. **Launch & Scale:** Deployment, continuous monitoring, and scaling infrastructure as load demands.
+### Operate
+- ERP (https://www.admarkdigitals.com/services/erp): Custom ERP covering stock, billing and day-to-day operations.
+- CRM (https://www.admarkdigitals.com/services/crm): Custom CRM for leads, follow-ups and customer history.
+- Billing & Accounting (https://www.admarkdigitals.com/services/billing-accounting): Custom invoicing, GST billing and financial workflows.
+- Field Operations / FieldOps (https://www.admarkdigitals.com/services/fieldops): Field team coordination from dispatch through completion.
+- Fleet Management (https://www.admarkdigitals.com/services/fleet-intelligence): Vehicles, drivers, GPS and fleet operations in one view.
 
-## 4. Sectors Served
-The agency's architecture is versatile and industry-agnostic. Key sectors include:
-- Manufacturing
-- Infrastructure & Construction
-- Beauty, Salon, & Wellness
-- SaaS Startups
-- Events & Hospitality
-- Logistics & Transportation
-- Drones & Aerospace
-- Education & EdTech
-- Safety Tech
+### Intelligence
+- Business Intelligence / BI (https://www.admarkdigitals.com/services/business-intelligence): Dashboards and reporting built from business data.
+- AI-Powered Inventory (https://www.admarkdigitals.com/services/ai-inventory): Predictive stock planning to reduce stockouts and dead capital.
+- AI Quality Inspection (https://www.admarkdigitals.com/services/quality-inspection): Computer vision for defect detection and quality verification.
+- VisionOps (https://www.admarkdigitals.com/services/visionops): Operational event detection from existing CCTV feeds.
+- VisionStock (https://www.admarkdigitals.com/services/visionstock): Warehouse intelligence connecting physical activity to digital stock records.
 
-## 5. Technology Stack
-AdMark Digitals employs a modern, bleeding-edge tech stack to ensure maximum performance (LCP/TTFB) and developer experience.
-- **Frontend:** React 19, TypeScript, Tailwind CSS v4, TanStack Router (Start), Radix UI, Framer Motion, Lenis for smooth scrolling, Three.js & Postprocessing for WebGL rendering.
-- **Backend:** Node.js, Python, Nitro, H3, standard REST/GraphQL paradigms.
-- **Infrastructure:** Vercel for serverless deployment, GitHub for CI/CD, and edge-caching networks.
+### Connect
+- System Integration (https://www.admarkdigitals.com/services/system-integration): Connecting CRM, ERP, WhatsApp, websites, payments, accounting, AI, IoT, GPS and APIs.
 
-## 6. Sister Brands & Ventures
-The AdMark ecosystem encompasses several distinct brands:
-- **REXU:** An emergency safety startup in India providing personal QR platforms and fleet safety software.
-- **Safewheels:** A logistics and mobility venture.
-- **Spice Trip:** A specialized platform/brand.
-- **Kapila Riverfront Resort:** Hospitality partner/brand.
-- **Alliance Square Properties:** Real estate partner/brand.
+Overview pillar pages also remain live at:
+- https://www.admarkdigitals.com/services/digital-solutions
+- https://www.admarkdigitals.com/services/ai-intelligent-systems
+- https://www.admarkdigitals.com/services/data-analytics
+- https://www.admarkdigitals.com/services/business-growth
+- https://www.admarkdigitals.com/services/workforce-solutions
 
-## 7. Contact & Operations
-- **Headquarters:** Prashanth Plaza, 5th Cross, 4th Main, Saraswathipuram, Mysuru 570009, Karnataka, India
-- **Additional Offices:** Bengaluru, Hyderabad
-- **Email:** tejasvijois@gmail.com
-- **Phone:** +91 96866 58055
+## Products & Free Tools
 
-## 8. Summary
-AdMark Digitals is not just an agency; it is a technology partner that translates business hypotheses into measurable outcomes. By focusing on metrics, performance, and rigorous engineering standards, they build digital assets that scale seamlessly for the modern enterprise.
+Products are listed at https://www.admarkdigitals.com/products and free utilities at https://www.admarkdigitals.com/tools:
+
+- Sticker Sheet Maker (https://print.admarkdigitals.com): Free tool to turn an Excel list into printed address labels. Free forever, no login, data is not stored.
+- REXU (https://rexu.in/): Fleet management SaaS (Beta) with QR-based vehicle and driver profiles and emergency contacts.
+- Recon by Admark (Coming soon · Beta testing): Bank reconciliation software with Excel import, Tally integration and reconciliation reports. Ask about early access via the contact form.
+- Rasoi by Admark (Coming soon · In development): QR-based restaurant digital menu, table ordering, kitchen alerts and billing. Ask about early access via the contact form.
+
+## Selected Work
+
+Listed at https://www.admarkdigitals.com/work:
+
+- Trust & Hope Radiology: Custom hospital management system with automation — ₹2L+ monthly savings and 80% less manual work.
+- Safe Wheels Group: Digital operations roadmap and custom systems removing paper dependency.
+- Srivatsanka Events: WhatsApp lead bot connected to a custom CRM so leads are not lost.
+- Shipped software products: REXU, Rent Flow.
+- Client websites: Dronark Aerospace, Vivid Infrastructures, Naidile, Nandini Decor, DEE Events.
+
+## Research & Blog
+
+Listed at https://www.admarkdigitals.com/research:
+
+- Published papers:
+  - "Predicting Stock in News Headlines Using Deep Learning" — Tejasvi Jois (IEEE Xplore: https://ieeexplore.ieee.org/document/11277907)
+  - "Text Classification using RNN" — Revanth Kumar S (IJERT: https://www.ijert.org/text-classification-using-rnn)
+- R&D articles:
+  - "Listening to transformers before they fail" (https://www.admarkdigitals.com/research/transformer-health-monitoring)
+  - "Why AI answers should show their sources" (https://www.admarkdigitals.com/research/ai-answers-that-show-their-sources)
+
+## Careers
+
+Open internships are listed at https://www.admarkdigitals.com/careers (web development, UI/UX design, business development, digital marketing — Mysuru hybrid and remote).
+
+## Contact
+
+- Start a project: https://www.admarkdigitals.com/contact#start-a-project (form opens WhatsApp with details pre-filled; replies within one business day)
+- General enquiries: info@admarkdigitals.com
+- Business enquiries & partnerships: connect@admarkdigitals.com
+- Phone: +91 96866 58055 (secondary: +91 96320 92273)
+- WhatsApp: +91 96866 58055 (https://wa.me/919686658055)
+- Location: Mysuru, Karnataka, India (https://maps.app.goo.gl/Qu5BvjFNgxvP2iHA8)
+- Instagram: https://www.instagram.com/admarkdigitals/
+- Registration: MSME / Udyam, UDYAM-KR-22-0096859
+- Site: https://www.admarkdigitals.com/

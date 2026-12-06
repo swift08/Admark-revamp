@@ -1,0 +1,471 @@
+/* ==========================================================================
+   Admark design system: shared primitives.
+   Every value below was lifted from the existing site (styles.css, the
+   landing page and preview-* components). Nothing here is a new palette.
+
+   Contrast notes (WCAG 2.2, measured on the real backgrounds):
+   Brand red is logo scarlet #E30102 (sampled from the AD mark).
+   - ink 64% on white 6.1:1, on tint 5.6:1, on ground 5.4:1   -> body-safe
+   - white 72% on ink  > 11:1                                   -> body-safe
+   - white on red      4.9:1                                    -> body-safe
+   - white at <100% on red is below 4.5:1, so red tone never uses muted text
+   - red on white 4.9:1, on tint 4.5:1, on ink 4.0:1            -> LARGE TEXT ONLY on dark
+     (the accent rule is therefore limited to headings, 24px and up)
+   - ink on #25D366 10:1; white on #25D366 only 2:1             -> WhatsApp label is ink
+   ========================================================================== */
+
+/* -------------------------------------------------------------------------
+   1. Tokens
+   ------------------------------------------------------------------------- */
+
+:root {
+  /* One brand scarlet for every viewport (phone + laptop). Sampled from the AD logo. */
+  --brand-red: #e30102;
+  --brand-red-rgb: 227, 1, 2;
+
+  /* Surfaces not covered by the base palette */
+  --ds-ground: #f4f4f4; /* neutral page ground behind the section sheets */
+  --ds-tint: #f5f5f6; /* tinted sheet */
+  --ds-whatsapp: #25d366;
+  --ds-whatsapp-hover: #20bd5a;
+
+  /* Radii: exactly two. Pills (buttons, tags) use `rounded-full`. */
+  --ds-radius-sheet: 1.75rem; /* section sheets; 2.25rem from 640px up */
+  --ds-radius-card: 1.6rem; /* cards inside a sheet */
+
+  /* Widths: one shared two-layer frame system across the entire site.
+     - frame (2000px): outer rounded coloured sheet, fluid to viewport with --ds-gutter margins.
+     - content (1680px): inner content column inside every sheet, aligned down the whole page. */
+  --ds-w-frame: 125rem;
+  --ds-w-content: 105rem;
+  --ds-w-sheet: var(--ds-w-frame);
+  --ds-w-copy: 38rem;
+
+  /* Section spacing scale. Gutter and horizontal padding scale smoothly with the viewport. */
+  --ds-gutter: clamp(0.5rem, 1vw, 1rem); /* page edge to frame, and vertical gap between frames */
+  --ds-pad-x: clamp(1rem, 4vw, 4.5rem); /* 16px at 375px -> 72px at 1800px+ */
+  --ds-pad-y-compact: 1.5rem;
+  --ds-pad-y-regular: 1.75rem;
+  --ds-pad-y-roomy: 2rem;
+
+  /* Motion */
+  --ds-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --ds-dur-fast: 200ms;
+  --ds-dur-base: 500ms;
+  --ds-dur-slow: 800ms;
+
+  /* Tone defaults (light). <Section> overrides these via data-tone. */
+  --ds-bg: #ffffff;
+  --ds-fg: #0a0a0a;
+  --ds-fg-muted: color-mix(in srgb, #0a0a0a 64%, transparent);
+  --ds-line: color-mix(in srgb, #0a0a0a 10%, transparent);
+  --ds-accent: var(--brand-red);
+  /* Same logo scarlet on dark grounds (accents are large text, so 3:1 is enough). */
+  --ds-accent-on-dark: var(--brand-red);
+  /* Accent for small text (numbers, labels), which needs 4.5:1. Brand red passes on light grounds
+     only; dark and red tones override it below. Use via text-tone-accent-text. */
+  --ds-accent-text: var(--brand-red);
+  --ds-dot: var(--brand-red);
+  --ds-eyebrow-fg: var(--ds-fg-muted);
+  --ds-outline: color-mix(in srgb, #0a0a0a 50%, transparent);
+  --ds-outline-hover: color-mix(in srgb, #0a0a0a 8%, transparent);
+  --ds-focus: var(--brand-red);
+  --ds-btn-bg: linear-gradient(180deg, #3d3d40 0%, #1f1f21 52%, #121213 100%);
+  --ds-btn-fg: #ffffff;
+  --ds-btn-rim: rgba(255, 255, 255, 0.07);
+  --ds-btn-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.24), inset 0 -2px 5px rgba(0, 0, 0, 0.4),
+    0 6px 14px rgba(0, 0, 0, 0.2), 0 1px 2px rgba(0, 0, 0, 0.25);
+}
+
+@media (min-width: 40rem) {
+  :root {
+    --ds-radius-sheet: 2.25rem;
+    --ds-pad-y-compact: 2.5rem;
+    --ds-pad-y-regular: 3.5rem;
+    --ds-pad-y-roomy: 4rem;
+  }
+}
+
+/* Utilities for the tokens above: bg-tone-bg, text-tone-muted, rounded-sheet, max-w-sheet ... */
+@theme inline {
+  --color-ground: var(--ds-ground);
+  --color-tint: var(--ds-tint);
+  --color-whatsapp: var(--ds-whatsapp);
+  --color-brand-red: var(--brand-red);
+  --color-tone-bg: var(--ds-bg);
+  --color-tone-fg: var(--ds-fg);
+  --color-tone-muted: var(--ds-fg-muted);
+  --color-tone-line: var(--ds-line);
+  --color-tone-accent: var(--ds-accent);
+  --color-tone-accent-text: var(--ds-accent-text);
+  --radius-sheet: var(--ds-radius-sheet);
+  --radius-card: var(--ds-radius-card);
+  --container-sheet: var(--ds-w-sheet);
+  --container-copy: var(--ds-w-copy);
+}
+
+/* -------------------------------------------------------------------------
+   2. Tones. Setting data-tone on a <Section> flips everything inside it.
+   ------------------------------------------------------------------------- */
+
+/* A full reset, not just the background, so a white card can sit inside a dark or red section
+   and get light-tone colours (text, line, accent, buttons) back. */
+[data-tone="light"] {
+  --ds-bg: #ffffff;
+  --ds-fg: #0a0a0a;
+  --ds-fg-muted: color-mix(in srgb, #0a0a0a 64%, transparent);
+  --ds-line: color-mix(in srgb, #0a0a0a 10%, transparent);
+  --ds-accent: var(--brand-red);
+  --ds-accent-text: var(--brand-red);
+  --ds-dot: var(--brand-red);
+  --ds-eyebrow-fg: var(--ds-fg-muted);
+  --ds-outline: color-mix(in srgb, #0a0a0a 50%, transparent);
+  --ds-outline-hover: color-mix(in srgb, #0a0a0a 8%, transparent);
+  --ds-focus: var(--brand-red);
+  --ds-btn-bg: linear-gradient(180deg, #3d3d40 0%, #1f1f21 52%, #121213 100%);
+  --ds-btn-fg: #ffffff;
+  --ds-btn-rim: rgba(255, 255, 255, 0.07);
+  --ds-btn-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.24), inset 0 -2px 5px rgba(0, 0, 0, 0.4),
+    0 6px 14px rgba(0, 0, 0, 0.2), 0 1px 2px rgba(0, 0, 0, 0.25);
+}
+
+[data-tone="tint"] {
+  --ds-bg: var(--ds-tint);
+  --ds-accent: var(--brand-red);
+  --ds-accent-text: var(--brand-red);
+  --ds-dot: var(--brand-red);
+  --ds-focus: var(--brand-red);
+}
+
+[data-tone="dark"] {
+  --ds-bg: #0a0a0a;
+  --ds-fg: #ffffff;
+  --ds-fg-muted: color-mix(in srgb, #ffffff 72%, transparent);
+  --ds-line: color-mix(in srgb, #ffffff 14%, transparent);
+  --ds-accent: var(--ds-accent-on-dark);
+  --ds-accent-text: #ff3d3d; /* 5.7:1 on #0a0a0a; brand red is 4.0:1 */
+  --ds-eyebrow-fg: #ffffff;
+  --ds-outline: color-mix(in srgb, #ffffff 55%, transparent);
+  --ds-outline-hover: color-mix(in srgb, #ffffff 12%, transparent);
+  --ds-btn-bg: linear-gradient(180deg, #ffffff 0%, #f0f1f4 100%);
+  --ds-btn-fg: #0a0a0a;
+  --ds-btn-rim: rgba(255, 255, 255, 0.95);
+  --ds-btn-shadow:
+    inset 0 1px 0 #fff, inset 0 -2px 5px rgba(15, 23, 42, 0.07), 0 5px 12px rgba(0, 0, 0, 0.35),
+    0 1px 2px rgba(0, 0, 0, 0.25);
+}
+
+[data-tone="red"] {
+  --ds-bg: var(--brand-red);
+  --ds-fg: #ffffff;
+  --ds-fg-muted: #ffffff; /* muted white fails 4.5:1 on red */
+  --ds-line: color-mix(in srgb, #ffffff 35%, transparent);
+  --ds-accent: #ffffff; /* 4.7:1 on red. Heading accents add an underline (.ds-accent) so they still read as emphasis. */
+  --ds-accent-text: #ffffff;
+  --ds-dot: #ffffff;
+  --ds-eyebrow-fg: #ffffff;
+  --ds-outline: color-mix(in srgb, #ffffff 85%, transparent);
+  --ds-outline-hover: color-mix(in srgb, #ffffff 16%, transparent);
+  --ds-focus: #ffffff;
+  --ds-btn-bg: linear-gradient(180deg, #ffffff 0%, #f0f1f4 100%);
+  --ds-btn-fg: #0a0a0a;
+  --ds-btn-rim: rgba(255, 255, 255, 0.95);
+  --ds-btn-shadow:
+    inset 0 1px 0 #fff, inset 0 -2px 5px rgba(15, 23, 42, 0.07), 0 5px 12px rgba(0, 0, 0, 0.22),
+    0 1px 2px rgba(0, 0, 0, 0.18);
+}
+
+[data-tone] :focus-visible {
+  outline-color: var(--ds-focus);
+}
+
+/* Heading accent. On a red section the accent is white, so it gets an underline to still read as emphasis. */
+.ds-accent {
+  color: var(--ds-accent);
+}
+[data-tone="red"] .ds-accent {
+  text-decoration-line: underline;
+  text-decoration-thickness: 0.07em;
+  text-underline-offset: 0.14em;
+  text-decoration-skip-ink: none;
+}
+
+/* Shared checkbox. Hollow with a 2px border, filled with a tick when checked. Drawn by us because
+   the browser's native box turns solid black under color-scheme: dark and looks ticked when it is not. */
+.ds-check {
+  appearance: none;
+  -webkit-appearance: none;
+  display: inline-grid;
+  flex: none;
+  place-content: center;
+  width: 1.375rem;
+  height: 1.375rem;
+  margin: 0;
+  border: 2px solid var(--ds-fg);
+  border-radius: 0.375rem;
+  background-color: var(--ds-bg);
+  cursor: pointer;
+  transition:
+    background-color 150ms,
+    border-color 150ms;
+}
+.ds-check::after {
+  content: "";
+  width: 0.375rem;
+  height: 0.7rem;
+  border: solid var(--ds-bg);
+  border-width: 0 2.5px 2.5px 0;
+  transform: translateY(-1px) rotate(45deg) scale(0);
+  transition: transform 150ms;
+}
+.ds-check:checked {
+  background-color: var(--ds-fg);
+}
+.ds-check:checked::after {
+  transform: translateY(-1px) rotate(45deg) scale(1);
+}
+.ds-check:focus-visible {
+  outline: 2px solid var(--ds-focus);
+  outline-offset: 2px;
+}
+.ds-check[aria-invalid="true"] {
+  border-color: #b91c1c;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ds-check,
+  .ds-check::after {
+    transition: none;
+  }
+}
+
+/* -------------------------------------------------------------------------
+   3. Type scale. Two families only: Bricolage Grotesque (titles), DM Sans (text).
+   Floors: body 16px on mobile, body-lg 18px from 640px, caption 14px,
+   legal 12px (legal copy only). Heading steps never drop below 24px, which is
+   what keeps the red accent legal (large text needs 3:1, not 4.5:1).
+   ------------------------------------------------------------------------- */
+
+@utility type-display {
+  font-family: var(--font-display);
+  font-variation-settings: "opsz" 72;
+  font-size: clamp(2.5rem, 5vw, 4.15rem);
+  line-height: 1.05;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+@utility type-h1 {
+  font-family: var(--font-display);
+  font-variation-settings: "opsz" 72;
+  font-size: clamp(2.5rem, 4.6vw, 3.65rem);
+  line-height: 1.02;
+  font-weight: 400;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+
+@utility type-h2 {
+  font-family: var(--font-display);
+  font-variation-settings: "opsz" 72;
+  font-size: clamp(1.75rem, 2.7vw, 2.55rem);
+  line-height: 1.05;
+  font-weight: 400;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+
+@utility type-h3 {
+  font-family: var(--font-display);
+  font-variation-settings: "opsz" 72;
+  font-size: clamp(1.5rem, 2.4vw, 2.25rem);
+  line-height: 1.1;
+  font-weight: 400;
+  letter-spacing: -0.04em;
+}
+
+@utility type-body-lg {
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  @media (min-width: 40rem) {
+    font-size: 1.125rem;
+  }
+}
+
+@utility type-body {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+@utility type-caption {
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  line-height: 1.45;
+}
+
+/* Legal text only (copyright, fine print). Not for anything a visitor needs to read. */
+@utility type-legal {
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  line-height: 1.5;
+}
+
+/* Sections 4 to 6 sit in the components layer so Tailwind utilities (hidden, flex-1,
+   lg:inline-flex ...) passed through className can still override them. */
+@layer components {
+  /* -------------------------------------------------------------------------
+   4. Section sheet
+   ------------------------------------------------------------------------- */
+
+  .ds-sheet {
+    margin-inline: auto;
+    width: 100%;
+    max-width: var(--ds-w-frame);
+    overflow: hidden;
+    border-radius: var(--ds-radius-sheet);
+    background-color: var(--ds-bg);
+    color: var(--ds-fg);
+    padding-inline: var(--ds-pad-x);
+    padding-block: var(--ds-pad-y-regular);
+  }
+  .ds-sheet[data-pad="compact"] {
+    padding-block: var(--ds-pad-y-compact);
+  }
+  .ds-sheet[data-pad="roomy"] {
+    padding-block: var(--ds-pad-y-roomy);
+  }
+  .ds-inner {
+    margin-inline: auto;
+    width: 100%;
+    max-width: var(--ds-w-content);
+  }
+
+  /* -------------------------------------------------------------------------
+   5. Eyebrow: one style. Red dot + text; white on dark and red.
+   ------------------------------------------------------------------------- */
+
+  .ds-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--ds-eyebrow-fg);
+  }
+  .ds-eyebrow__dot {
+    width: 0.375rem;
+    height: 0.375rem;
+    flex: none;
+    border-radius: 9999px;
+    background-color: var(--ds-dot);
+  }
+
+  /* -------------------------------------------------------------------------
+   6. Button: one size. Variants differ by colour only.
+   ------------------------------------------------------------------------- */
+
+  .ds-btn {
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.375rem;
+    border: 1px solid transparent;
+    border-radius: 9999px;
+    padding-inline: 1.25rem;
+    font-family: var(--font-body);
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1;
+    white-space: nowrap;
+    text-decoration: none;
+    cursor: pointer;
+    touch-action: manipulation;
+    transition-property: color, background-color, border-color, box-shadow, filter, transform;
+    transition-duration: 150ms;
+    transition-timing-function: var(--ds-ease);
+  }
+  .ds-btn:active:not(:disabled) {
+    transform: scale(0.98);
+  }
+  .ds-btn svg {
+    width: 1rem;
+    height: 1rem;
+    flex: none;
+  }
+  .ds-btn:disabled {
+    cursor: progress;
+    opacity: 0.7;
+  }
+  .ds-btn--primary {
+    color: var(--ds-btn-fg);
+    background: var(--ds-btn-bg);
+    border-color: var(--ds-btn-rim);
+    box-shadow: var(--ds-btn-shadow);
+  }
+  .ds-btn--secondary {
+    color: var(--ds-fg);
+    background: transparent;
+    border-color: var(--ds-outline);
+  }
+  .ds-btn--secondary:hover {
+    background-color: var(--ds-outline-hover);
+  }
+  .ds-btn--whatsapp {
+    color: #0a0a0a;
+    background-color: var(--ds-whatsapp);
+  }
+  .ds-btn--whatsapp:hover {
+    background-color: var(--ds-whatsapp-hover);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .ds-btn {
+      transition-property: transform, color, background-color, border-color, box-shadow, filter;
+    }
+    .ds-btn--primary:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.06);
+    }
+    .ds-btn:active {
+      transform: scale(0.97);
+    }
+  }
+}
+
+/* -------------------------------------------------------------------------
+   7. Motion. CSS first, framer-motion only where CSS cannot do it.
+   Everything is gated on no-preference; the global reduce rule in styles.css
+   is the second safety net.
+   ------------------------------------------------------------------------- */
+
+@keyframes ds-enter {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Enter once on load. Stagger with style={{ "--ds-delay": "120ms" }}. */
+@utility ds-enter {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: ds-enter var(--ds-dur-slow) var(--ds-ease) both;
+    animation-delay: var(--ds-delay, 0ms);
+  }
+}
+
+/* A linked card lifts 2px on hover (pointer devices only). */
+@utility ds-lift {
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    transition: transform var(--ds-dur-fast) var(--ds-ease);
+    &:hover {
+      transform: translateY(-2px);
+    }
+  }
+}
