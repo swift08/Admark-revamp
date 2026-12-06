@@ -517,13 +517,9 @@
   color: var(--ink);
 }
 .word-marquee.is-outline .word-marquee-track .word {
-  /* Fill with the section background and paint it over the stroke. A transparent fill shows the
-     overlapping contours inside variable-font letters as stray lines. The stroke is doubled because
-     only its outer half stays visible. */
-  color: var(--ds-bg, #fff);
-  -webkit-text-stroke: 3px var(--ink);
-  paint-order: stroke fill;
-  stroke-linejoin: round;
+  /* Solid ink, not a background-coloured fill. A hollow fill matches the page and fails contrast. */
+  color: var(--ink);
+  -webkit-text-stroke: 0;
 }
 .word-marquee-track em {
   padding-right: 0.4em;
@@ -540,8 +536,8 @@
     color: var(--brand-red);
   }
   .word-marquee.is-outline:hover .word-marquee-track .word {
-    color: var(--ds-bg, #fff);
-    -webkit-text-stroke-color: var(--brand-red);
+    color: var(--brand-red);
+    -webkit-text-stroke: 0;
   }
 }
 @keyframes word-marquee {

@@ -53,6 +53,12 @@ export const PREVIEW_LOGOS = [
   { name: "BLX Realty", src: "/clients/blx.webp", w: 118, h: 80 },
 ] as const;
 
+/** 1x file next to a 2x webp, so a normal screen does not download the retina file. */
+export function densitySrc(src: string) {
+  const oneX = src.replace(/\.webp$/, "@1x.webp");
+  return { src: oneX, srcSet: `${oneX} 1x, ${src} 2x` };
+}
+
 /** Hero nav logo, 2x of its 48px display height. */
 export const PREVIEW_NAV_LOGO = { src: "/preview/admark-logo-nav.webp", w: 336, h: 96 } as const;
 

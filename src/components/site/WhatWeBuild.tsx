@@ -180,21 +180,19 @@ export function WhatWeBuild() {
       <div className="mt-4 grid gap-6 sm:mt-5 lg:mt-6 lg:grid-cols-12 lg:items-stretch lg:gap-8">
         {/* LEFT RAIL (5 cols on desktop) */}
         <div className="flex min-w-0 flex-col lg:col-span-5">
-          {/* Desktop vertical tablist: active tab expands in place to show outcome, bullets, and side-by-side CTAs */}
+          {/* Desktop: the tablist holds only the tabs. Panels are siblings, ordered to sit under their tab. */}
           <div
-            role="tablist"
-            aria-label="What we build"
-            aria-orientation="vertical"
             onKeyDown={onKeyDown("svc-tab")}
-            className="hidden flex-1 flex-col divide-y divide-tone-line border-y border-tone-line lg:flex"
+            className="hidden flex-1 flex-col border-y border-tone-line lg:flex"
           >
-            {tabs.map((tab, tabIndex) => {
-              const on = tabIndex === index;
-              const tabId = `svc-tab-${tab.id}`;
-              const panelId = `svc-panel-${tab.id}`;
-              return (
-                <div key={tab.id} className={cn("flex flex-col py-2.5", on && "flex-1")}>
+            <div role="tablist" aria-label="What we build" aria-orientation="vertical" className="contents">
+              {tabs.map((tab, tabIndex) => {
+                const on = tabIndex === index;
+                const tabId = `svc-tab-${tab.id}`;
+                const panelId = `svc-panel-${tab.id}`;
+                return (
                   <button
+                    key={tab.id}
                     id={tabId}
                     type="button"
                     role="tab"
@@ -202,7 +200,11 @@ export function WhatWeBuild() {
                     aria-controls={panelId}
                     tabIndex={on ? 0 : -1}
                     onClick={() => setIndex(tabIndex)}
-                    className="group flex w-full cursor-pointer items-center text-left focus-visible:outline-2 focus-visible:outline-offset-2"
+                    style={{ order: tabIndex * 2 }}
+                    className={cn(
+                      "group flex w-full cursor-pointer items-center py-2.5 text-left focus-visible:outline-2 focus-visible:outline-offset-2",
+                      tabIndex > 0 && "border-t border-tone-line",
+                    )}
                   >
                     <span
                       className={cn(
@@ -224,16 +226,25 @@ export function WhatWeBuild() {
                       />
                     </span>
                   </button>
-
+                );
+              })}
+            </div>
+            {tabs.map((tab, tabIndex) => {
+              const on = tabIndex === index;
+              const tabId = `svc-tab-${tab.id}`;
+              const panelId = `svc-panel-${tab.id}`;
+              return (
                   <div
+                    key={panelId}
                     id={panelId}
                     role="tabpanel"
                     aria-labelledby={tabId}
                     aria-hidden={!on}
+                    style={{ order: tabIndex * 2 + 1 }}
                     className={cn(
                       "grid transition-[grid-template-rows,opacity,visibility] duration-300 ease-out motion-reduce:transition-none",
                       on
-                        ? "visible grid-rows-[1fr] opacity-100"
+                        ? "visible flex-1 grid-rows-[1fr] opacity-100"
                         : "invisible grid-rows-[0fr] opacity-0",
                     )}
                   >
@@ -265,7 +276,6 @@ export function WhatWeBuild() {
                       </div>
                     </div>
                   </div>
-                </div>
               );
             })}
           </div>

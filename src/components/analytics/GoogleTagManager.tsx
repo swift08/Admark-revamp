@@ -8,10 +8,10 @@ export function GtmNoscript() {
     <noscript>
       <iframe
         src={`https://www.googletagmanager.com/ns.html?id=${GTM_ID}`}
-        height="0"
-        width="0"
-        style={{ display: "none", visibility: "hidden" }}
+        height={0}
+        width={0}
         title="Google Tag Manager"
+        style={{ position: "absolute", width: 0, height: 0, border: 0 }}
       />
     </noscript>
   );

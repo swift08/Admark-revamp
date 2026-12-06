@@ -19,7 +19,8 @@ import {
   JUSTDIAL_URL,
   OFFICE_ADDRESS,
 } from "@/lib/contact";
-import { OG_IMAGE, SITE_ORIGIN, ogImageTags } from "@/lib/seo";
+import { OG_IMAGE, SITE_ORIGIN, SITE_UPDATED, ogImageTags } from "@/lib/seo";
+import { SCAN_PROFILES } from "@/data/scan-profiles";
 
 const SITE_URL = `${SITE_ORIGIN}/`;
 
@@ -106,7 +107,27 @@ function Home() {
         },
         hasMap: GOOGLE_MAPS_URL,
         sameAs: [PREVIEW_INSTAGRAM, GOOGLE_MAPS_URL, JUSTDIAL_URL],
+        founder: SCAN_PROFILES.map((person) => ({ "@id": `${SITE_ORIGIN}/scan/${person.slug}#person` })),
       },
+      {
+        "@type": "WebPage",
+        "@id": `${SITE_URL}#webpage`,
+        url: SITE_URL,
+        name: "Admark Digitals",
+        dateModified: SITE_UPDATED,
+        isPartOf: { "@id": `${SITE_URL}#website` },
+        about: { "@id": `${SITE_URL}#organization` },
+        publisher: { "@id": `${SITE_URL}#organization` },
+      },
+      ...SCAN_PROFILES.map((person) => ({
+        "@type": "Person",
+        "@id": `${SITE_ORIGIN}/scan/${person.slug}#person`,
+        name: person.name,
+        jobTitle: person.designation,
+        url: `${SITE_ORIGIN}/scan/${person.slug}`,
+        sameAs: [person.linkedin],
+        worksFor: { "@id": `${SITE_URL}#organization` },
+      })),
     ],
   };
 
