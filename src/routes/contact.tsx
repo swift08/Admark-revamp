@@ -269,7 +269,7 @@ function OfficeVisit() {
       pad="regular"
       cta={false}
     >
-      <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-12">
+      <div className="grid items-start gap-5 sm:gap-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-12">
         <div>
           <Eyebrow className="max-sm:hidden">Visit</Eyebrow>
           <Heading
@@ -286,18 +286,24 @@ function OfficeVisit() {
               </span>
             ))}
           </address>
-          <ol className="type-body mt-5 list-decimal space-y-2 pl-5 text-tone-muted">
+          {/* Phones: the address and the map already say where we are; the steps are desktop-only. */}
+          <ol className="type-body mt-5 list-decimal space-y-2 pl-5 text-tone-muted max-sm:hidden">
             <li>Come to Saraswathipuram, Mysuru 570009.</li>
             <li>The building is Prashanth Plaza, on 5th Cross, 4th Main.</li>
             <li>The pin on the map is the same point as our Google listing.</li>
           </ol>
-          <p className="type-body mt-4 max-w-xl text-tone-muted">
+          <p className="type-body mt-4 max-w-xl text-tone-muted max-sm:hidden">
             We also work with clients across India and remotely. For a visit, open directions and
             the route starts from wherever you are.
           </p>
-          <div className="mt-6 flex flex-wrap gap-3">
+          <div className="mt-4 flex flex-wrap gap-3 sm:mt-6">
             <Button href={GOOGLE_MAPS_DIRECTIONS_URL}>Get directions</Button>
-            <Button variant="secondary" href={GOOGLE_MAPS_URL} arrow={false}>
+            <Button
+              variant="secondary"
+              href={GOOGLE_MAPS_URL}
+              arrow={false}
+              className="max-sm:hidden"
+            >
               View on Google Maps
             </Button>
           </div>
@@ -336,7 +342,8 @@ function ContactPage() {
             We are based in Mysuru, Karnataka, and work with businesses across India and remotely.
             <span className="max-sm:hidden"> Start a project below, or open another topic.</span>
           </p>
-          <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-tone-muted">
+          {/* Phones: the Visit section further down has the address and map, so not twice. */}
+          <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-tone-muted max-sm:hidden">
             <span className="inline-flex items-center gap-1.5 text-tone-fg">
               <MapPin className="size-4 shrink-0 text-tone-accent" aria-hidden />
               {OFFICE_ADDRESS.lines.join(" ")}

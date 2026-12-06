@@ -3,6 +3,7 @@ import { getPageSeo } from "@/cms/public";
 import { ArrowUpRight } from "lucide-react";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Breadcrumbs } from "@/components/site/Breadcrumbs";
+import { MobileRow } from "@/components/site/MobileRow";
 import { PageShell } from "@/components/site/PageShell";
 import { Button, CONTACT_HREF, Eyebrow, Heading, Section } from "@/components/system";
 import { useCmsSnapshot } from "@/cms/CmsProvider";
@@ -114,40 +115,40 @@ function ResearchPage() {
       <PageShell>
         <Section id="research-hero" label="Research overview" tone="light" pad="roomy" cta={false}>
           <Breadcrumbs items={[{ label: "Research", path: "/research" }]} />
-          <Eyebrow>Research and innovation</Eyebrow>
+          <Eyebrow className="max-sm:hidden">Research and innovation</Eyebrow>
           <Heading
             size="display"
             as="h1"
             text="Research by our founders, and notes from the field."
             accent="our founders,"
-            className="mt-4 max-w-4xl"
+            className="max-w-4xl max-sm:text-[2rem] sm:mt-4"
           />
-          <p className="type-body-lg mt-5 max-w-2xl text-tone-muted">
+          <p className="type-body-lg mt-3 max-w-2xl text-tone-muted sm:mt-5">
             Peer-reviewed publications in IEEE Xplore and IJERT, alongside practical articles on
             custom software, automation, and operations.
           </p>
         </Section>
 
         <Section id="papers" label="Published papers" tone="tint" pad="regular" cta={false}>
-          <Eyebrow>Publications</Eyebrow>
+          <Eyebrow className="max-sm:hidden">Publications</Eyebrow>
           <Heading
             size="h2"
             as="h2"
             text="Published in IEEE Xplore and IJERT."
             accent="IEEE Xplore and IJERT."
-            className="mt-3"
+            className="sm:mt-3"
           />
 
-          <ol className="mt-8 divide-y divide-tone-line border-y border-tone-line">
+          <ol className="mt-3 divide-y divide-tone-line border-y border-tone-line sm:mt-8">
             {publications.map((paper, idx) => (
-              <li key={paper.href} className="py-5">
+              <li key={paper.href} className="py-4 sm:py-5">
                 <a
                   href={paper.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group grid grid-cols-[2.5rem_minmax(0,1fr)_auto] items-baseline gap-4"
+                  className="group grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-4 sm:grid-cols-[2.5rem_minmax(0,1fr)_auto]"
                 >
-                  <span className="type-caption font-medium text-tone-accent tabular-nums">
+                  <span className="type-caption font-medium text-tone-accent tabular-nums max-sm:hidden">
                     {String(idx + 1).padStart(2, "0")}
                   </span>
                   <div>
@@ -157,7 +158,7 @@ function ResearchPage() {
                     </p>
                   </div>
                   <span className="type-caption inline-flex min-h-11 items-center gap-1 font-medium text-tone-fg">
-                    Read
+                    <span className="max-sm:sr-only">Read</span>
                     <ArrowUpRight className="size-4" aria-hidden />
                   </span>
                 </a>
@@ -167,28 +168,33 @@ function ResearchPage() {
         </Section>
 
         <Section id="notes" label="R&D notes" tone="light" pad="regular" cta={false}>
-          <Eyebrow>R&D notes</Eyebrow>
+          <Eyebrow className="max-sm:hidden">R&D notes</Eyebrow>
           <Heading
             size="h2"
             as="h2"
             text="Articles and field notes."
             accent="field notes."
-            className="mt-3"
+            className="sm:mt-3"
           />
 
           {researchBlogs.length > 0 ? (
-            <div className="mt-8 grid gap-5 md:grid-cols-3">
+            <MobileRow
+              className="mt-4 sm:mt-8"
+              desktopClassName="sm:grid sm:grid-cols-1 sm:gap-5 md:grid-cols-3"
+            >
               {researchBlogs.map((post) => (
                 <article
                   key={post.slug}
-                  className="flex flex-col justify-between rounded-card border border-tone-line bg-[#f5f5f6] p-6"
+                  className="flex flex-col justify-between rounded-card border border-tone-line bg-[#f5f5f6] p-4 max-sm:w-[78%] max-sm:shrink-0 sm:p-6"
                 >
                   <div>
                     <p className="type-caption text-tone-muted">
                       {post.category} · {formatMonth(post.date)}
                     </p>
                     <h3 className="type-h3 mt-2 text-tone-fg">{post.title}</h3>
-                    <p className="type-body mt-2 text-tone-muted">{post.summary}</p>
+                    <p className="type-body mt-2 text-tone-muted max-sm:line-clamp-4">
+                      {post.summary}
+                    </p>
                   </div>
                   {post.href ? (
                     <a
@@ -201,7 +207,7 @@ function ResearchPage() {
                   ) : null}
                 </article>
               ))}
-            </div>
+            </MobileRow>
           ) : (
             <div className="mt-6 rounded-card border border-tone-line bg-[#f5f5f6] p-6 sm:p-8">
               <p className="type-body-lg font-medium text-tone-fg">
@@ -218,13 +224,13 @@ function ResearchPage() {
         <Section id="research-cta" label="Work with us" tone="red" pad="regular" cta={false}>
           <div className="flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-end">
             <div>
-              <Eyebrow>Work with us</Eyebrow>
+              <Eyebrow className="max-sm:hidden">Work with us</Eyebrow>
               <Heading
                 size="h2"
                 as="h2"
                 text="Have a problem worth engineering?"
                 accent="worth engineering?"
-                className="mt-3 max-w-2xl"
+                className="max-w-2xl sm:mt-3"
               />
             </div>
             <Button href={CONTACT_HREF}>Book a Free Consultation</Button>

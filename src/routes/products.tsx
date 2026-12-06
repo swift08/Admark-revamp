@@ -3,6 +3,7 @@ import { getPageSeo } from "@/cms/public";
 import { Check } from "lucide-react";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Breadcrumbs } from "@/components/site/Breadcrumbs";
+import { MobileDisclosure } from "@/components/site/MobileDisclosure";
 import { PageShell } from "@/components/site/PageShell";
 import { Button, CONTACT_HREF, Eyebrow, Heading, Section } from "@/components/system";
 import { FEATURED_PROJECT } from "@/data/work";
@@ -217,7 +218,10 @@ function ProductsPage() {
             Software we build and run ourselves, separate from our custom client work in Services.
           </p>
           <div className="mt-4 flex flex-wrap gap-3 sm:mt-5">
-            <Button href="#products">Explore products</Button>
+            {/* Phones: the products are already right below, so this jump is not needed. */}
+            <Button href="#products" className="max-sm:hidden">
+              Explore products
+            </Button>
             <Button variant="secondary" to="/tools" arrow={false}>
               Free tools
             </Button>
@@ -256,17 +260,19 @@ function ProductsPage() {
                 </div>
 
                 {product.features && product.features.length > 0 ? (
-                  <ul
-                    aria-label={`What ${product.name} includes`}
-                    className="grid gap-2 border-t border-tone-line pt-4 sm:grid-cols-2 sm:gap-x-8 sm:pt-6"
-                  >
-                    {product.features.map((feature) => (
-                      <li key={feature} className="type-body flex items-start gap-2 text-tone-fg">
-                        <Check className="mt-1 size-4 shrink-0" aria-hidden />
-                        <span>{feature}</span>
-                      </li>
-                    ))}
-                  </ul>
+                  <MobileDisclosure label={`What ${product.name} includes`}>
+                    <ul
+                      aria-label={`What ${product.name} includes`}
+                      className="grid gap-2 border-t border-tone-line pt-4 sm:grid-cols-2 sm:gap-x-8 sm:pt-6"
+                    >
+                      {product.features.map((feature) => (
+                        <li key={feature} className="type-body flex items-start gap-2 text-tone-fg">
+                          <Check className="mt-1 size-4 shrink-0" aria-hidden />
+                          <span>{feature}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </MobileDisclosure>
                 ) : null}
 
                 {product.early ? (

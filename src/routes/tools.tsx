@@ -4,6 +4,8 @@ import { Plus } from "lucide-react";
 import { useId, useState } from "react";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Breadcrumbs } from "@/components/site/Breadcrumbs";
+import { MobileDisclosure } from "@/components/site/MobileDisclosure";
+import { MobileRow, ROW_ITEM } from "@/components/site/MobileRow";
 import { PageShell } from "@/components/site/PageShell";
 import { Button, CONTACT_HREF, Eyebrow, Heading, Section } from "@/components/system";
 import { PREVIEW_TOOLS, PREVIEW_TOOLS_URL } from "@/data/preview-landing";
@@ -204,13 +206,13 @@ function ToolsPage() {
       <PageShell>
         <Section id="tool-hero" label="Free tools" tone="light" pad="compact" cta={false}>
           <Breadcrumbs items={[{ label: "Free tools", path: "/tools" }]} />
-          <Eyebrow>Free tools</Eyebrow>
+          <Eyebrow className="max-sm:hidden">Free tools</Eyebrow>
           <Heading
             size="h1"
             as="h1"
             text="Print address labels from an Excel list."
             accent="an Excel list."
-            className="mt-2.5 max-w-3xl"
+            className="max-w-3xl sm:mt-2.5"
           />
           <p className="type-body-lg mt-3 max-w-xl text-tone-muted">
             Simple, free utilities for small businesses. Turn an Excel list into printed address
@@ -218,31 +220,31 @@ function ToolsPage() {
           </p>
           <div className="mt-5 flex flex-wrap gap-3">
             <Button href={PREVIEW_TOOLS_URL}>Open the Sticker Sheet Maker</Button>
-            <Button variant="secondary" to="/products" arrow={false}>
+            <Button variant="secondary" to="/products" arrow={false} className="max-sm:hidden">
               Our software products
             </Button>
           </div>
         </Section>
 
         <Section id="tools" label="Available tools" tone="tint" pad="compact" cta={false}>
-          <Eyebrow>Available now</Eyebrow>
+          <Eyebrow className="max-sm:hidden">Available now</Eyebrow>
           <Heading
             size="h2"
             as="h2"
             text="Free tools for small businesses."
             accent="small businesses."
-            className="mt-2"
+            className="max-sm:sr-only sm:mt-2"
           />
-          <p className="type-body mt-2 max-w-xl text-tone-muted">
+          <p className="type-body mt-2 max-w-xl text-tone-muted max-sm:hidden">
             Practical utilities built to save time on everyday tasks. More launching once they are
             ready to use.
           </p>
 
-          <ul className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="grid gap-4 sm:mt-5 sm:grid-cols-2 lg:grid-cols-3">
             {PREVIEW_TOOLS.map((tool) => (
               <li
                 key={tool.id}
-                className="flex flex-col justify-between gap-6 rounded-card border border-tone-line bg-white p-5 sm:p-6"
+                className="flex flex-col justify-between gap-6 rounded-card border border-tone-line bg-white p-5 max-sm:hidden sm:p-6"
               >
                 <div>
                   <span className={`${BADGE} bg-brand-red text-white`}>Available</span>
@@ -258,7 +260,7 @@ function ToolsPage() {
                 </div>
               </li>
             ))}
-            <li className="flex min-h-40 items-center justify-center rounded-card border border-dashed border-black/35 bg-white p-5 text-center sm:p-6">
+            <li className="flex min-h-16 items-center justify-center sm:min-h-40 rounded-card border border-dashed border-black/35 bg-white p-5 text-center sm:p-6">
               <p className="font-display text-xl font-medium tracking-tight text-tone-muted">
                 More Tools Coming Soon
               </p>
@@ -267,13 +269,13 @@ function ToolsPage() {
         </Section>
 
         <Section id="sticker-howto" label="How to use" tone="light" pad="regular" cta={false}>
-          <Eyebrow>Sticker Sheet Maker</Eyebrow>
+          <Eyebrow className="max-sm:hidden">Sticker Sheet Maker</Eyebrow>
           <Heading
             size="h2"
             as="h2"
             text="How to print address labels from Excel."
             accent="from Excel."
-            className="mt-3 max-w-3xl max-sm:text-[1.625rem]"
+            className="max-w-3xl max-sm:text-[1.625rem] sm:mt-3"
           />
           <div className="type-body-lg mt-4 max-w-2xl space-y-4 text-tone-muted sm:mt-6 sm:space-y-5">
             <p>
@@ -281,36 +283,51 @@ function ToolsPage() {
               packs, membership renewals, wholesale dispatch lists. Doing that by hand from a
               spreadsheet means copy-paste into Word, broken layouts and wasted sticker sheets.
             </p>
-            <p>
-              The Sticker Sheet Maker turns an Excel list into a print-ready label layout in the
-              browser. Open the tool, add your list, preview the sheet, then print. There is no
-              login, no paid plan and no upload that stays on our servers. Your addresses stay on
-              your machine for the session.
-            </p>
-            <p>
-              Start with a clean spreadsheet: one row per recipient, with name and address columns
-              filled in the order you want them to appear. Keep phone numbers or notes in separate
-              columns only if you want them on the label; otherwise leave them out so each sticker
-              stays readable at sticker size.
-            </p>
-            <p>
-              If a row looks wrong in the preview, fix it in Excel and reload rather than fighting
-              the print dialog. Use the label stock your printer already knows — the tool lays out
-              the sheet; it does not sell hardware or force a brand of sticker paper.
-            </p>
-            <p>
-              This is the kind of free utility we publish while we build larger products and custom
-              systems. If you need something built for your team — packing slips, warehouse tags, or
-              an internal label workflow tied to your ERP — that work lives under Services, scoped
-              to your process.
-            </p>
+            {/* Phones: the first paragraph, then a Read more for the rest. */}
+            <MobileDisclosure
+              label="Read more"
+              openLabel="Show less"
+              toggleAfter
+              className="max-sm:-mt-2"
+            >
+              <div className="space-y-4 sm:space-y-5">
+                <p>
+                  The Sticker Sheet Maker turns an Excel list into a print-ready label layout in the
+                  browser. Open the tool, add your list, preview the sheet, then print. There is no
+                  login, no paid plan and no upload that stays on our servers. Your addresses stay
+                  on your machine for the session.
+                </p>
+                <p>
+                  Start with a clean spreadsheet: one row per recipient, with name and address
+                  columns filled in the order you want them to appear. Keep phone numbers or notes
+                  in separate columns only if you want them on the label; otherwise leave them out
+                  so each sticker stays readable at sticker size.
+                </p>
+                <p>
+                  If a row looks wrong in the preview, fix it in Excel and reload rather than
+                  fighting the print dialog. Use the label stock your printer already knows — the
+                  tool lays out the sheet; it does not sell hardware or force a brand of sticker
+                  paper.
+                </p>
+                <p>
+                  This is the kind of free utility we publish while we build larger products and
+                  custom systems. If you need something built for your team — packing slips,
+                  warehouse tags, or an internal label workflow tied to your ERP — that work lives
+                  under Services, scoped to your process.
+                </p>
+              </div>
+            </MobileDisclosure>
           </div>
 
-          <ol className="mt-8 grid gap-4 sm:mt-10 md:grid-cols-2 lg:grid-cols-4">
+          <MobileRow
+            as="ol"
+            className="mt-4 sm:mt-10"
+            desktopClassName="sm:grid sm:gap-4 md:grid-cols-2 lg:grid-cols-4"
+          >
             {HOW_TO_STEPS.map((step, index) => (
               <li
                 key={step.name}
-                className="rounded-card border border-tone-line bg-white p-4 sm:p-5"
+                className={cn("rounded-card border border-tone-line bg-white p-4 sm:p-5", ROW_ITEM)}
               >
                 <p className="type-caption font-medium text-tone-accent">
                   Step {String(index + 1).padStart(2, "0")}
@@ -319,9 +336,9 @@ function ToolsPage() {
                 <p className="type-body mt-2 text-tone-muted">{step.text}</p>
               </li>
             ))}
-          </ol>
+          </MobileRow>
 
-          <div className="mt-6">
+          <div className="mt-6 max-sm:hidden">
             <Button href={PREVIEW_TOOLS_URL}>Open the Sticker Sheet Maker</Button>
           </div>
         </Section>
@@ -333,13 +350,13 @@ function ToolsPage() {
           pad="regular"
           cta={false}
         >
-          <Eyebrow>FAQ</Eyebrow>
+          <Eyebrow className="max-sm:hidden">FAQ</Eyebrow>
           <Heading
             size="h2"
             as="h2"
             text="Questions about the Sticker Sheet Maker."
             accent="Sticker Sheet Maker."
-            className="mt-3 max-w-3xl max-sm:text-[1.625rem]"
+            className="max-w-3xl max-sm:text-[1.625rem] sm:mt-3"
           />
           <StickerFaq />
         </Section>
@@ -347,18 +364,18 @@ function ToolsPage() {
         <Section id="tools-cta" label="Custom tools" tone="red" pad="compact" cta={false}>
           <div className="flex flex-col items-start justify-between gap-5 lg:flex-row lg:items-center">
             <div>
-              <Eyebrow>Need a tool built for your team?</Eyebrow>
+              <Eyebrow className="max-sm:hidden">Need a tool built for your team?</Eyebrow>
               <Heading
                 size="h2"
                 as="h2"
                 text="Custom internal tools and automation."
                 accent="and automation."
-                className="mt-2 max-w-2xl"
+                className="max-w-2xl sm:mt-2"
               />
             </div>
             <div className="flex shrink-0 flex-wrap gap-3">
               <Button href={CONTACT_HREF}>Book a Free Consultation</Button>
-              <Button variant="secondary" to="/services">
+              <Button variant="secondary" to="/services" className="max-sm:hidden">
                 See all services
               </Button>
             </div>

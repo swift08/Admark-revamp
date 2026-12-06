@@ -4,6 +4,7 @@ import { ArrowUpRight } from "lucide-react";
 import { useRef } from "react";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Breadcrumbs } from "@/components/site/Breadcrumbs";
+import { MobileRow, ROW_ITEM } from "@/components/site/MobileRow";
 import { PageShell } from "@/components/site/PageShell";
 import { Button, CONTACT_HREF, Eyebrow, Heading, Section } from "@/components/system";
 import { useCmsSnapshot } from "@/cms/CmsProvider";
@@ -12,6 +13,7 @@ import { CLIENT_WEBSITES, FEATURED_PROJECT, SOFTWARE_PROJECTS } from "@/data/wor
 import { useAutoScroll } from "@/lib/auto-scroll";
 import { absoluteUrl, orgRef, webPageNode } from "@/lib/schema";
 import { OG_IMAGE, ogImageTags } from "@/lib/seo";
+import { cn } from "@/lib/utils";
 
 const TRUST_AND_HOPE_PATH = "/work/trust-and-hope";
 
@@ -180,17 +182,21 @@ function WorkPage() {
                 )}
               </article>
 
-              <div className="flex flex-col gap-3 sm:gap-4">
+              {/* Phones: the other case studies slide sideways instead of stacking. */}
+              <MobileRow desktopClassName="sm:flex sm:flex-col sm:gap-4">
                 {moreCases.map((item) => (
                   <article
                     key={item.id}
-                    className="flex flex-1 flex-col justify-center rounded-card border border-tone-line bg-black/15 p-4 sm:p-6"
+                    className={cn(
+                      "flex flex-col justify-center rounded-card border border-tone-line bg-black/15 p-4 sm:flex-1 sm:p-6",
+                      ROW_ITEM,
+                    )}
                   >
                     <p className="type-caption text-tone-muted">{item.display.name}</p>
                     <p className="type-h3 mt-2 text-tone-fg">{item.display.result}</p>
                   </article>
                 ))}
-              </div>
+              </MobileRow>
             </div>
           ) : null}
         </Section>

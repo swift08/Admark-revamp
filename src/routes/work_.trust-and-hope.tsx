@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Breadcrumbs } from "@/components/site/Breadcrumbs";
+import { MobileDisclosure } from "@/components/site/MobileDisclosure";
 import { PageShell } from "@/components/site/PageShell";
 import { Button, CONTACT_HREF, Eyebrow, Heading, Section } from "@/components/system";
 import { absoluteUrl, orgRef, webPageNode } from "@/lib/schema";
@@ -95,20 +96,20 @@ function TrustAndHopeCasePage() {
             ]}
           />
 
-          <Eyebrow>Case study · Healthcare</Eyebrow>
+          <Eyebrow className="max-sm:hidden">Case study · Healthcare</Eyebrow>
           <Heading
             size="display"
             as="h1"
             text="Trust & Hope Radiology: one system for the whole operation."
             accent="one system"
-            className="mt-4 max-w-4xl max-sm:text-[2rem]"
+            className="max-w-4xl max-sm:text-[2rem] sm:mt-4"
           />
           <p className="type-body-lg mt-4 max-w-2xl text-tone-muted sm:mt-5">
             A custom hospital management system that replaced manual processes and scattered reports
             — cutting over ₹2 lakh in monthly cost and 80% of the manual work.
           </p>
 
-          <dl className="mt-8 grid grid-cols-2 gap-6 border-t border-tone-line pt-6 sm:mt-10 sm:max-w-xl">
+          <dl className="mt-5 grid grid-cols-2 gap-4 border-t border-tone-line pt-5 sm:mt-10 sm:max-w-xl sm:gap-6 sm:pt-6">
             {STATS.map((stat) => (
               <div key={stat.label}>
                 <dt className="type-caption text-tone-muted">{stat.label}</dt>
@@ -130,29 +131,40 @@ function TrustAndHopeCasePage() {
             className="max-w-3xl max-sm:text-[1.625rem] sm:mt-3"
           />
 
-          <div className="type-body-lg mt-4 max-w-2xl space-y-4 text-tone-muted sm:mt-6 sm:space-y-5">
+          <div className="type-body-lg mt-3 max-w-2xl space-y-4 text-tone-muted sm:mt-6 sm:space-y-5">
             <p>
               Trust &amp; Hope Radiology needed technology that matched how a busy diagnostic centre
               actually runs — not another spreadsheet layer on top of the same manual work.
             </p>
-            <p>
-              Day-to-day operations depended on manual processes. Reports lived in different places.
-              That scatter created delay, rework and a high operational cost the team felt every
-              month.
-            </p>
-            <p>
-              Admark Digitals started with the business problem: where time and money were being
-              lost, and which steps could be automated without disrupting clinical work. From that,
-              we designed and built a custom hospital management system around their workflows.
-            </p>
-            <p>
-              The system brought the centre&apos;s core operational flows into one place and
-              automated the repetitive hand-offs that used to burn staff hours. The verified
-              outcome: over ₹2 lakh saved every month, and 80% less manual work.
-            </p>
+            {/* Phones: the first paragraph, then a Read more for the rest. */}
+            <MobileDisclosure
+              label="Read more"
+              openLabel="Show less"
+              toggleAfter
+              className="max-sm:-mt-2"
+            >
+              <div className="space-y-4 sm:space-y-5">
+                <p>
+                  Day-to-day operations depended on manual processes. Reports lived in different
+                  places. That scatter created delay, rework and a high operational cost the team
+                  felt every month.
+                </p>
+                <p>
+                  Admark Digitals started with the business problem: where time and money were being
+                  lost, and which steps could be automated without disrupting clinical work. From
+                  that, we designed and built a custom hospital management system around their
+                  workflows.
+                </p>
+                <p>
+                  The system brought the centre&apos;s core operational flows into one place and
+                  automated the repetitive hand-offs that used to burn staff hours. The verified
+                  outcome: over ₹2 lakh saved every month, and 80% less manual work.
+                </p>
+              </div>
+            </MobileDisclosure>
           </div>
 
-          <dl className="mt-8 grid gap-6 border-t border-tone-line pt-6 sm:mt-10 md:grid-cols-3 md:gap-8">
+          <dl className="mt-5 grid gap-4 border-t border-tone-line pt-5 sm:mt-10 sm:gap-6 sm:pt-6 md:grid-cols-3 md:gap-8">
             {STEPS.map((step) => (
               <div key={step.label}>
                 <dt className="type-caption font-medium text-tone-fg">{step.label}</dt>
@@ -171,12 +183,12 @@ function TrustAndHopeCasePage() {
             accent="not slide decks."
             className="max-w-3xl max-sm:text-[1.625rem] sm:mt-3"
           />
-          <p className="type-body-lg mt-4 max-w-2xl text-tone-muted sm:mt-5">
+          <p className="type-body-lg mt-4 max-w-2xl text-tone-muted max-sm:hidden sm:mt-5">
             The same approach applies when your team is stuck in manual reporting, disconnected
             tools or processes that only the longest-serving staff understand. We map the
             operational problem first, then ship the software that removes it.
           </p>
-          <ul className="mt-6 max-w-2xl space-y-3">
+          <ul className="mt-4 max-w-2xl space-y-3 sm:mt-6">
             {[
               "Diagnostic centres and clinics running on paper or fragmented software",
               "Teams paying for rework because reports and records live in multiple places",
@@ -207,7 +219,7 @@ function TrustAndHopeCasePage() {
             </div>
             <div className="flex flex-wrap gap-3">
               <Button href={CONTACT_HREF}>Book a Free Consultation</Button>
-              <Button variant="secondary" to="/work">
+              <Button variant="secondary" to="/work" className="max-sm:hidden">
                 More work
               </Button>
             </div>

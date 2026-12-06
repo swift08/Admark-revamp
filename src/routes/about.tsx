@@ -4,6 +4,8 @@ import { useState } from "react";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { FounderAvatar } from "@/components/site/FounderAvatar";
 import { Breadcrumbs } from "@/components/site/Breadcrumbs";
+import { MobileDisclosure } from "@/components/site/MobileDisclosure";
+import { MobileRow } from "@/components/site/MobileRow";
 import { PageShell } from "@/components/site/PageShell";
 import { Button, CONTACT_HREF, Eyebrow, Heading, Section } from "@/components/system";
 import { useCmsSnapshot } from "@/cms/CmsProvider";
@@ -122,14 +124,17 @@ function AboutPage() {
             ))}
           </dl>
 
-          <dl className="mt-6 grid gap-x-6 gap-y-3 sm:mt-8 sm:grid-cols-2">
-            {page.facts.map(({ label, value }) => (
-              <div key={label}>
-                <dt className="type-caption text-tone-muted">{label}</dt>
-                <dd className="type-body mt-1 text-tone-fg">{value}</dd>
-              </div>
-            ))}
-          </dl>
+          {/* Phones: six stacked facts sit behind one toggle. */}
+          <MobileDisclosure label="Company facts" className="mt-2 sm:mt-8">
+            <dl className="mt-3 grid gap-x-6 gap-y-3 sm:mt-0 sm:grid-cols-2">
+              {page.facts.map(({ label, value }) => (
+                <div key={label}>
+                  <dt className="type-caption text-tone-muted">{label}</dt>
+                  <dd className="type-body mt-1 text-tone-fg">{value}</dd>
+                </div>
+              ))}
+            </dl>
+          </MobileDisclosure>
         </Section>
 
         <Section id="our-story" label="Our story" tone="light" pad="regular" cta={false}>
@@ -182,9 +187,13 @@ function AboutPage() {
             {page.foundersLead}
           </p>
 
-          <ul className="mt-6 grid gap-4 sm:mt-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
+          <MobileRow
+            as="ul"
+            className="mt-4 sm:mt-8"
+            desktopClassName="sm:grid sm:grid-cols-2 sm:gap-4 lg:grid-cols-4 lg:gap-6"
+          >
             {founders.map((person, index) => (
-              <li key={person.slug}>
+              <li key={person.slug} className="max-sm:w-[64%] max-sm:shrink-0">
                 <Link
                   to="/scan/$slug"
                   params={{ slug: person.slug }}
@@ -210,9 +219,9 @@ function AboutPage() {
                 </Link>
               </li>
             ))}
-          </ul>
+          </MobileRow>
 
-          <div className="mt-6">
+          <div className="mt-4 sm:mt-6">
             <Button variant="secondary" to="/scan">
               All founder profiles
             </Button>

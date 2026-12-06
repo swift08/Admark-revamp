@@ -196,7 +196,8 @@ function ServicesIndexPage() {
               Practical software, automation, and AI built to solve real operational problems.
             </p>
 
-            <aside className="mt-4 flex flex-col justify-center rounded-card border border-tone-line bg-[#f5f5f6] px-4 py-3 sm:mt-6 sm:px-6 sm:py-4 lg:col-span-4 lg:col-start-9 lg:row-start-2 lg:mt-0 lg:self-stretch">
+            {/* Phones: the picker is right below and the page ends with the same ask, so not three times. */}
+            <aside className="mt-4 flex flex-col justify-center rounded-card border border-tone-line bg-[#f5f5f6] px-4 py-3 max-sm:hidden sm:mt-6 sm:px-6 sm:py-4 lg:col-span-4 lg:col-start-9 lg:row-start-2 lg:mt-0 lg:self-stretch">
               <p className="font-display text-lg font-semibold tracking-tight text-tone-fg">
                 Not sure where to start?
               </p>
@@ -369,7 +370,7 @@ function ServicesIndexPage() {
             })}
           </div>
 
-          <p className="type-caption mt-3 text-tone-muted sm:mt-5">
+          <p className="type-caption mt-3 text-tone-muted max-sm:hidden sm:mt-5">
             Can&apos;t find it?{" "}
             <a
               href={CONTACT_HREF}
