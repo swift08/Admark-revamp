@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { getPageSeo } from "@/cms/public";
 import { ArrowUpRight, MapPin, Plus } from "lucide-react";
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useId, useState } from "react";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Breadcrumbs } from "@/components/site/Breadcrumbs";
 import { ContactSection } from "@/components/site/ContactSection";
@@ -9,7 +9,6 @@ import { FaqSection } from "@/components/site/FaqSection";
 import { PageShell } from "@/components/site/PageShell";
 import { Button, Eyebrow, Heading, Section } from "@/components/system";
 import { CONTACT_PROJECT_ID } from "@/components/system/cta";
-import { useAutoScroll } from "@/lib/auto-scroll";
 import {
   CONTACT_CONNECT_EMAIL,
   CONTACT_EMAIL,
@@ -46,24 +45,11 @@ export const Route = createFileRoute("/contact")({
 });
 
 /** Jump chips in the hero. Project form is first so desktop visitors reach it faster. */
-const TOPIC_ORDER = [
-  CONTACT_PROJECT_ID,
-  "general-enquiries",
-  "business-partnerships",
-  "careers",
-  "research-and-innovation",
-  "other-enquiries",
-  "faq",
-] as const;
+const TOPIC_ORDER = [CONTACT_PROJECT_ID, "careers"] as const;
 
 const TOPIC_LABELS: Record<(typeof TOPIC_ORDER)[number], string> = {
   [CONTACT_PROJECT_ID]: "Start a Project",
-  "general-enquiries": "General Enquiries",
-  "business-partnerships": "Business Partnerships",
   careers: "Careers",
-  "research-and-innovation": "Research & Innovation",
-  "other-enquiries": "Other Enquiries",
-  faq: "FAQ",
 };
 
 type TopicAction = {
@@ -296,7 +282,7 @@ function OfficeVisit() {
             We also work with clients across India and remotely. For a visit, open directions and
             the route starts from wherever you are.
           </p>
-          <div className="mt-4 flex flex-wrap gap-3 sm:mt-6">
+          <div className="ds-btn-row mt-4 sm:mt-6">
             <Button href={GOOGLE_MAPS_DIRECTIONS_URL}>Get directions</Button>
             <Button
               variant="secondary"
@@ -321,9 +307,6 @@ function OfficeVisit() {
 }
 
 function ContactPage() {
-  const topicsRef = useRef<HTMLUListElement>(null);
-  useAutoScroll(topicsRef);
-
   return (
     <>
       <JsonLd data={buildContactSchema()} />
@@ -358,16 +341,19 @@ function ContactPage() {
               <ArrowUpRight className="size-3.5" aria-hidden />
             </a>
           </div>
+          {/* Every topic is on screen at once: no sideways scrolling or waiting for a chip to roll in. */}
           <nav aria-label="Contact topics" className="mt-4 sm:mt-6">
-            <ul
-              ref={topicsRef}
-              className="-mx-[var(--ds-pad-x)] flex gap-2 overflow-x-auto px-[var(--ds-pad-x)] [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 [&::-webkit-scrollbar]:hidden"
-            >
+            <ul className="flex flex-wrap gap-2">
               {TOPIC_ORDER.map((id) => (
-                <li key={id} className="shrink-0">
+                <li key={id}>
                   <a
                     href={`#${id}`}
-                    className="type-caption inline-flex min-h-11 items-center whitespace-nowrap rounded-full border border-tone-line px-4 font-medium text-tone-fg transition-colors hover:bg-black/5"
+                    className={cn(
+                      "type-caption inline-flex min-h-11 items-center whitespace-nowrap rounded-full border px-3.5 font-medium transition-colors sm:px-4",
+                      id === CONTACT_PROJECT_ID
+                        ? "border-brand-red bg-brand-red text-white hover:bg-brand-red/90"
+                        : "border-tone-line text-tone-fg hover:bg-black/5",
+                    )}
                   >
                     {TOPIC_LABELS[id]}
                   </a>

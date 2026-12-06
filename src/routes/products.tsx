@@ -20,7 +20,7 @@ export const Route = createFileRoute("/products")({
         { property: "og:title", content: TITLE },
         { property: "og:description", content: DESCRIPTION },
         { property: "og:url", content: "https://www.admarkdigitals.com/products" },
-        ...ogImageTags("Admark Digitals products: REXU", OG_IMAGE.products),
+        ...ogImageTags("Admark Digitals products: REXU, Recon and Rasoi", OG_IMAGE.products),
       ],
       links: [{ rel: "canonical", href: "https://www.admarkdigitals.com/products" }],
     };
@@ -56,7 +56,23 @@ type Product = {
   /** Concrete feature bullets for live / beta products (shown under the one-liner). */
   features?: readonly string[];
   early?: EarlyAccess;
+  /** Images only. No captions. */
+  slides?: readonly { src: string; alt: string }[];
 };
+
+const RECON_SLIDES = [
+  { src: "/products/recon-1.webp", alt: "You didn't start a business to live inside Excel." },
+  {
+    src: "/products/recon-2.webp",
+    alt: "Every month the same cycle: download the bank statement, find invoices, match payments, check credits and debits, and repeat.",
+  },
+  { src: "/products/recon-3.webp", alt: "Upload your bank statement. We do the reconciliation." },
+  { src: "/products/recon-4.webp", alt: "Upload. Match. Done. Every month for every payment." },
+  {
+    src: "/products/recon-5.webp",
+    alt: "Reconciliation, without the month-end chaos. Get early access.",
+  },
+] as const;
 
 // TODO: add a product URL and screenshots for each once they are confirmed for public use.
 const PRODUCTS: readonly Product[] = [
@@ -76,12 +92,13 @@ const PRODUCTS: readonly Product[] = [
     ],
   },
   {
-    // Owner brief Q134 to Q146. No pricing, no screenshots, no customer names and no Instagram slides.
+    // Owner brief Q134 to Q146. No pricing and no customer names. The five posts are images only.
     id: "recon",
     name: "Recon by Admark",
     kind: "Coming soon · Beta testing",
     line: "Simplify bank reconciliation. Spend less time matching transactions.",
     ctaLabel: "Ask about Recon",
+    slides: RECON_SLIDES,
     early: {
       description:
         "Recon by Admark is bank reconciliation software that helps businesses simplify transaction matching, reconcile financial records and generate reconciliation reports.",
@@ -129,8 +146,8 @@ const PRODUCTS: readonly Product[] = [
 
 const BADGE = "type-caption inline-flex items-center rounded-full px-2.5 py-0.5 font-medium";
 
-/** Recon and Rasoi stay in the data for when they are ready. The public page shows only live products. */
-const PUBLIC_PRODUCTS = PRODUCTS.filter((product) => !product.early);
+/** Live products and products still in development. */
+const PUBLIC_PRODUCTS = PRODUCTS;
 
 function buildProductsSchema() {
   const products = PUBLIC_PRODUCTS.map((product) => {
@@ -217,7 +234,11 @@ function ProductsPage() {
           <p className="type-body-lg mt-3 max-w-xl text-tone-muted max-sm:hidden">
             Software we build and run ourselves, separate from our custom client work in Services.
           </p>
-          <div className="mt-4 flex flex-wrap gap-3 sm:mt-5">
+          <p className="type-body mt-4 max-w-2xl text-tone-muted">
+            REXU is fleet management software in beta at rexu.in. Recon and Rasoi are coming soon.
+            A system built for one business is under Services.
+          </p>
+          <div className="ds-btn-row mt-4 sm:mt-5">
             {/* Phones: the products are already right below, so this jump is not needed. */}
             <Button href="#products" className="max-sm:hidden">
               Explore products
@@ -246,7 +267,7 @@ function ProductsPage() {
                   </div>
                   <div className="shrink-0">
                     {/* Every enquiry goes to the one contact form, with this product already chosen. */}
-                    <div className="flex flex-wrap gap-3">
+                    <div className="ds-btn-row">
                       <Button href={`/contact?need=${product.id}#start-a-project`}>
                         {product.ctaLabel}
                       </Button>
@@ -258,6 +279,24 @@ function ProductsPage() {
                     </div>
                   </div>
                 </div>
+
+                {product.slides ? (
+                  <ul className="grid grid-cols-2 gap-3 sm:grid-cols-5">
+                    {product.slides.map((slide) => (
+                      <li key={slide.src}>
+                        <img
+                          src={slide.src}
+                          alt={slide.alt}
+                          width={819}
+                          height={1024}
+                          loading="lazy"
+                          decoding="async"
+                          className="aspect-[4/5] h-auto w-full rounded-card border border-tone-line object-cover"
+                        />
+                      </li>
+                    ))}
+                  </ul>
+                ) : null}
 
                 {product.features && product.features.length > 0 ? (
                   <MobileDisclosure label={`What ${product.name} includes`}>
@@ -335,13 +374,14 @@ function ProductsPage() {
                         <p className="type-body mt-3 font-medium text-tone-fg">
                           {product.early.statusInvite}
                         </p>
-                        {/* TODO(asset): replace with a real product screenshot once one can be shown publicly. */}
-                        <div className="mt-5 grid h-28 place-content-center rounded-xl border border-dashed border-black/25 bg-white text-center">
-                          <p className="type-caption font-medium text-tone-fg">
-                            Preview coming soon
-                          </p>
-                          <p className="type-caption text-tone-muted">{product.name}</p>
-                        </div>
+                        {product.slides ? null : (
+                          <div className="mt-5 grid h-28 place-content-center rounded-xl border border-dashed border-black/25 bg-white text-center">
+                            <p className="type-caption font-medium text-tone-fg">
+                              Preview coming soon
+                            </p>
+                            <p className="type-caption text-tone-muted">{product.name}</p>
+                          </div>
+                        )}
                       </div>
                     </div>
                   </>
@@ -363,7 +403,7 @@ function ProductsPage() {
                 className="mt-2 max-w-2xl"
               />
             </div>
-            <div className="flex shrink-0 flex-wrap gap-3">
+            <div className="ds-btn-row shrink-0">
               <Button href={CONTACT_HREF}>Book a Free Consultation</Button>
               <Button variant="secondary" to="/services">
                 See all services

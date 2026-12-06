@@ -1,4 +1,14 @@
 import type { ServicePageItem } from "./service-pages";
+import {
+  AI_INVENTORY_DEPTH,
+  BI_DEPTH,
+  DOCFLOW_DEPTH,
+  FIELDOPS_DEPTH,
+  QUALITY_INSPECTION_DEPTH,
+  VISIONOPS_DEPTH,
+  VISIONSTOCK_DEPTH,
+  VOICE_AI_DEPTH,
+} from "./service-depth";
 
 /**
  * The additional capabilities from the Admark Digitals 30-slide Capability & Product Portfolio,
@@ -209,6 +219,7 @@ export const EXTENDED_SERVICE_PAGES: readonly ServicePageItem[] = [
    * ------------------------------------------------------------------------- */
   {
     slug: "docflow",
+    ...DOCFLOW_DEPTH,
     pillar: "automate",
     category: "Automate",
     name: "Document Automation (DocFlow)",
@@ -270,6 +281,7 @@ export const EXTENDED_SERVICE_PAGES: readonly ServicePageItem[] = [
   },
   {
     slug: "voice-ai",
+    ...VOICE_AI_DEPTH,
     pillar: "automate",
     category: "Automate",
     name: "Voice AI",
@@ -344,6 +356,7 @@ export const EXTENDED_SERVICE_PAGES: readonly ServicePageItem[] = [
    * ------------------------------------------------------------------------- */
   {
     slug: "fieldops",
+    ...FIELDOPS_DEPTH,
     pillar: "operate",
     category: "Operate",
     name: "Field Operations (FieldOps)",
@@ -648,13 +661,14 @@ export const EXTENDED_SERVICE_PAGES: readonly ServicePageItem[] = [
    * ------------------------------------------------------------------------- */
   {
     slug: "business-intelligence",
+    ...BI_DEPTH,
     pillar: "intelligence",
     category: "Intelligence",
     name: "Business Intelligence (BI)",
     shortLine: "From fragmented reports to one trusted executive command centre.",
     promise:
       "Unify CRM, ERP, website, marketing, WhatsApp, finance, accounting, and operations into live leadership dashboards.",
-    metaTitle: "Business Intelligence and Executive Dashboards | Admark Digitals",
+    metaTitle: "Business Intelligence Dashboards | Admark Digitals",
     metaDescription:
       "Executive command centre dashboards unifying CRM, ERP, marketing, WhatsApp, finance, and operations for real-time revenue, margin, and KPI tracking.",
     whatItIs: [
@@ -714,6 +728,7 @@ export const EXTENDED_SERVICE_PAGES: readonly ServicePageItem[] = [
   },
   {
     slug: "ai-inventory",
+    ...AI_INVENTORY_DEPTH,
     pillar: "intelligence",
     category: "Intelligence",
     name: "AI-Powered Inventory",
@@ -780,13 +795,14 @@ export const EXTENDED_SERVICE_PAGES: readonly ServicePageItem[] = [
   },
   {
     slug: "quality-inspection",
+    ...QUALITY_INSPECTION_DEPTH,
     pillar: "intelligence",
     category: "Intelligence",
     name: "AI Quality Inspection",
     shortLine: "Computer vision at the point of production for defect detection and verification.",
     promise:
       "Automated visual defect detection, assembly verification, packaging checks, and pass/fail quality logs.",
-    metaTitle: "AI Quality Inspection and Production Vision | Admark Digitals",
+    metaTitle: "AI Quality Inspection | Admark Digitals",
     metaDescription:
       "Production-line computer vision for visual defect detection, product classification, assembly verification, packaging inspection, and edge inference.",
     whatItIs: [
@@ -846,6 +862,7 @@ export const EXTENDED_SERVICE_PAGES: readonly ServicePageItem[] = [
   },
   {
     slug: "visionops",
+    ...VISIONOPS_DEPTH,
     pillar: "intelligence",
     category: "Intelligence",
     name: "VisionOps (CCTV Intelligence)",
@@ -912,6 +929,7 @@ export const EXTENDED_SERVICE_PAGES: readonly ServicePageItem[] = [
   },
   {
     slug: "visionstock",
+    ...VISIONSTOCK_DEPTH,
     pillar: "intelligence",
     category: "Intelligence",
     name: "VisionStock (Smart Warehouse)",

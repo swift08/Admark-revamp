@@ -32,6 +32,15 @@ const GOOGLE_TAGS = [
   "https://*.google.co.in",
 ].join(" ");
 const META_PIXEL = "https://connect.facebook.net https://www.facebook.com";
+/**
+ * The Meta Pixel (4707370986148569) is linked to a Meta Conversions API Gateway. Its config tells
+ * the browser to also send each event to this endpoint, and to the fallback if that fails. These
+ * are the two exact hosts, never a wildcard for all of AWS or Google Cloud. If Meta re-provisions
+ * the gateway the hostnames change; a console error saying `/events?cee=no` violates the CSP is
+ * the sign to update them (or switch the gateway off in Events Manager).
+ */
+const META_GATEWAY =
+  "https://7r-3c0d146726ae4cb698a4c85f7b2ff5f9.ecs.us-west-2.on.aws https://vwdb33u4tj1q.cloud.run";
 const FIREBASE =
   "https://*.googleapis.com wss://*.googleapis.com https://*.firebaseapp.com https://*.firebaseio.com wss://*.firebaseio.com";
 
@@ -42,7 +51,7 @@ const SECURITY_HEADERS = {
     "style-src 'self' 'unsafe-inline'",
     "img-src 'self' data: blob: https:",
     "font-src 'self' data:",
-    `connect-src 'self' ${GOOGLE_TAGS} ${META_PIXEL} ${FIREBASE}`,
+    `connect-src 'self' ${GOOGLE_TAGS} ${META_PIXEL} ${META_GATEWAY} ${FIREBASE}`,
     "frame-src https://*.googletagmanager.com https://td.doubleclick.net https://maps.google.com https://www.google.com https://*.firebaseapp.com https://accounts.google.com https://www.facebook.com",
     "object-src 'none'",
     "base-uri 'self'",

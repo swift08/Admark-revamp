@@ -145,8 +145,6 @@ export function defaultAboutPage(): CmsAboutPage {
       { label: "Headquarters", value: AEO_FACTS.headquarters },
       { label: "Founders", value: String(AEO_FACTS.founders) },
       { label: "Team", value: `${AEO_FACTS.employees} (${AEO_FACTS.employeesNote})` },
-      { label: "Legal form", value: AEO_FACTS.legalForm },
-      { label: "Industries", value: AEO_FACTS.industries.join(", ") },
     ],
   };
 }

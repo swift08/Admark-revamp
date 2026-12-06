@@ -4,7 +4,6 @@ import { Eyebrow, Heading, Section } from "@/components/system";
 import { useCmsSnapshot } from "@/cms/CmsProvider";
 import { getPublishedTestimonials } from "@/cms/public";
 import { useMotionAllowed } from "@/lib/motion";
-import { cn } from "@/lib/utils";
 
 const ROTATE_MS = 6500;
 
@@ -92,58 +91,19 @@ export function FloatingStories() {
         onFocus={() => setPaused(true)}
         onBlur={() => setPaused(false)}
       >
-        <div className="grid items-end gap-8 lg:grid-cols-[minmax(0,1fr)_22rem] lg:gap-14">
-          <div className="min-w-0">
-            <blockquote
-              className="story-quote max-w-[18em] font-display text-[clamp(1.7rem,2.6vw,2.5rem)] leading-[1.2] font-medium tracking-[-0.03em] text-balance text-tone-fg"
-              data-state={copyOn ? "in" : "out"}
-              aria-live="polite"
-            >
-              “{story.quote}”
-            </blockquote>
-            <figcaption className="mt-6">
-              <p className="font-display text-lg font-medium tracking-tight text-tone-fg">
-                {story.name}
-              </p>
-              <p className="type-caption mt-1 text-tone-muted">{story.role}</p>
-            </figcaption>
-          </div>
-
-          {/* The previous / next buttons above already switch stories on phones. */}
-          <ul className="grid grid-cols-2 gap-3 max-sm:hidden">
-            {stories.map((item, itemIndex) => {
-              const isActive = itemIndex === index;
-              return (
-                <li key={item.id}>
-                  <button
-                    type="button"
-                    aria-current={isActive ? "true" : undefined}
-                    aria-label={`Show what ${item.name} said`}
-                    onClick={() => choose(itemIndex)}
-                    className={cn(
-                      "group relative block aspect-[16/10] w-full overflow-hidden rounded-2xl border-2 bg-tint transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ds-focus)]",
-                      isActive ? "border-brand-red" : "border-tone-line hover:border-black/25",
-                    )}
-                  >
-                    {item.img ? (
-                      <img
-                        src={item.img}
-                        alt=""
-                        width={144}
-                        height={72}
-                        className="size-full object-cover object-top transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
-                      />
-                    ) : (
-                      <span className="font-display grid size-full place-items-center text-sm font-medium tracking-tight text-tone-muted">
-                        {item.name.slice(0, 2).toUpperCase()}
-                      </span>
-                    )}
-                  </button>
-                </li>
-              );
-            })}
-          </ul>
-        </div>
+        <blockquote
+          className="story-quote max-w-[18em] font-display text-[clamp(1.7rem,2.6vw,2.5rem)] leading-[1.2] font-medium tracking-[-0.03em] text-balance text-tone-fg"
+          data-state={copyOn ? "in" : "out"}
+          aria-live="polite"
+        >
+          “{story.quote}”
+        </blockquote>
+        <figcaption className="mt-6">
+          <p className="font-display text-lg font-medium tracking-tight text-tone-fg">
+            {story.name}
+          </p>
+          <p className="type-caption mt-1 text-tone-muted">{story.role}</p>
+        </figcaption>
       </figure>
     </Section>
   );

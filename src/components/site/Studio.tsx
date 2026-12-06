@@ -27,7 +27,7 @@ export function Studio() {
         as="h2"
         text={about.heading}
         accent={about.accent}
-        className="max-w-4xl max-sm:text-[2rem] sm:mt-2.5"
+        className="max-w-4xl max-sm:max-w-none max-sm:text-[min(4.5vw,1.45rem)] max-sm:whitespace-nowrap sm:mt-2.5 lg:max-w-none lg:whitespace-nowrap lg:text-[min(4.8vw,4.15rem)]"
       />
 
       <div className="mt-3 grid items-start gap-5 sm:mt-5 sm:gap-8 lg:grid-cols-[minmax(0,0.42fr)_minmax(0,0.58fr)] lg:gap-16">

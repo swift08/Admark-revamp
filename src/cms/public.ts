@@ -67,7 +67,7 @@ export function getPublishedServiceBySlug(slug: string): CmsServiceSummary | und
   return getPublishedServices().find((item) => item.slug === slug);
 }
 
-export function getPublishedInstagram(limit = 5): CmsInstagramItem[] {
+export function getPublishedInstagram(limit = 6): CmsInstagramItem[] {
   return getCmsCache()
     .instagram.filter((item) => item.published)
     .slice()

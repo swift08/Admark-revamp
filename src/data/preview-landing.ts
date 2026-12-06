@@ -194,4 +194,8 @@ export const PREVIEW_NEEDS = [
 ] as const;
 
 /** Our own products, listed under the services in the "What do you need?" drop-down. */
-export const PREVIEW_PRODUCT_NEEDS = [{ id: "rexu", label: "REXU" }] as const;
+export const PREVIEW_PRODUCT_NEEDS = [
+  { id: "rexu", label: "REXU" },
+  { id: "recon", label: "Recon" },
+  { id: "rasoi", label: "Rasoi" },
+] as const;

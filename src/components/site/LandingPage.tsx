@@ -1,6 +1,7 @@
 import { Link, useRouterState } from "@tanstack/react-router";
-import { ArrowRight, ArrowUpRight, Plus } from "lucide-react";
-import { useEffect, useId, useState, type ReactNode } from "react";
+import { ArrowRight, ArrowUp, ArrowUpRight, Plus } from "lucide-react";
+import { useEffect, useId, useRef, useState, type ReactNode } from "react";
+import { createPortal } from "react-dom";
 import { useCmsSnapshot } from "@/cms/CmsProvider";
 import { getHeroKpis, getHomepage, getPublishedLogos } from "@/cms/public";
 import { PREVIEW_INSTAGRAM, PREVIEW_NAV_LOGO, PREVIEW_TOOLS_URL } from "@/data/preview-landing";
@@ -14,8 +15,6 @@ import {
 } from "@/components/system";
 import {
   CONTACT_EMAIL,
-  CONTACT_PHONE_DISPLAY,
-  CONTACT_PHONE_URL,
   CONTACT_WHATSAPP_URL,
   GOOGLE_MAPS_URL,
   OFFICE_ADDRESS,
@@ -78,7 +77,7 @@ export function LandingPage() {
                 as="h2"
                 text="Have a problem worth solving?"
                 accent="worth solving?"
-                className="max-w-2xl sm:mt-2"
+                className="max-w-none max-sm:text-[min(5.05vw,1.65rem)] max-sm:whitespace-nowrap sm:mt-2"
               />
               <p className="type-body-lg mt-3 max-w-md text-tone-fg max-sm:hidden">
                 Share a few details and we will pick it up from there on WhatsApp.
@@ -301,14 +300,72 @@ function FooterGroup({ title, children }: { title: string; children: ReactNode }
   );
 }
 
+/**
+ * Shown only once the footer is on screen, sitting just above the WhatsApp button.
+ * Lives with the footer so it does not appear anywhere else on the page.
+ */
+function FooterHomeArrow({ aboveWhatsApp }: { aboveWhatsApp: boolean }) {
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+  if (!mounted) return null;
+
+  return createPortal(
+    <Link
+      to="/"
+      hash="top"
+      aria-label="Back to home"
+      data-site-float
+      className="focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black"
+      style={{
+        position: "fixed",
+        right: "calc(max(1rem, env(safe-area-inset-right, 0px)) + 0.375rem)",
+        bottom: aboveWhatsApp
+          ? "calc(max(1rem, env(safe-area-inset-bottom, 0px)) + 4.5rem)"
+          : "max(1rem, env(safe-area-inset-bottom, 0px))",
+        zIndex: 2147483000,
+        display: "flex",
+        width: "3rem",
+        height: "3rem",
+        alignItems: "center",
+        justifyContent: "center",
+        borderRadius: "9999px",
+        backgroundColor: "#ffffff",
+        color: "#0a0a0a",
+        border: "3px solid #ffffff",
+        boxShadow: "0 6px 28px rgba(0, 0, 0, 0.35)",
+        textDecoration: "none",
+      }}
+    >
+      <ArrowUp aria-hidden className="size-5" />
+    </Link>,
+    document.body,
+  );
+}
+
 export function LandingFooter() {
-  const onHome = useRouterState({ select: (state) => state.location.pathname === "/" });
+  const pathname = useRouterState({ select: (state) => state.location.pathname });
+  const onHome = pathname === "/";
+  const bottomRef = useRef<HTMLDivElement>(null);
+  const [atBottom, setAtBottom] = useState(false);
+
+  useEffect(() => {
+    const node = bottomRef.current;
+    if (!node) return;
+    const observer = new IntersectionObserver(([entry]) => setAtBottom(entry.isIntersecting), {
+      threshold: 1,
+    });
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <footer data-tone="dark" className="p-[var(--ds-gutter)] text-tone-fg">
       <div className="ds-sheet" data-pad="regular">
         <div className="ds-inner">
-          <div className="grid grid-cols-2 gap-x-6 gap-y-0 sm:grid-cols-3 sm:gap-y-10 xl:grid-cols-[1.9fr_1fr_1fr_1.4fr_1fr_1fr] xl:gap-x-8">
-            <div className="col-span-2 border-b border-tone-line pb-6 sm:col-span-3 sm:border-b-0 sm:pb-0 xl:col-span-1">
+          <div className="grid grid-cols-2 gap-x-6 gap-y-0 sm:gap-y-10 md:grid-cols-4 xl:grid-cols-[1.9fr_1.1fr_1.4fr_1fr_1fr] xl:gap-x-8">
+            <div className="col-span-2 border-b border-tone-line pb-6 sm:border-b-0 sm:pb-0 md:col-span-4 xl:col-span-1">
               <Link to="/" hash="top" className="mb-3 inline-flex sm:mb-5">
                 {/* Same 15 KB WebP as the hero nav. The old PNG was 103 KB and React preloaded it at the top of every load. */}
                 <img
@@ -340,7 +397,7 @@ export function LandingFooter() {
                 <ArrowUpRight className="size-4" aria-hidden />
                 <span className="sr-only">(opens in a new tab)</span>
               </a>
-              {/* Phones: the four contact links wrap in rows instead of one tall column. */}
+              {/* Phones: the contact links wrap in rows instead of one tall column. */}
               <ul className="mt-1 flex flex-wrap gap-x-5 sm:mt-3 sm:block">
                 <li>
                   <a
@@ -353,15 +410,6 @@ export function LandingFooter() {
                 </li>
                 <li>
                   <a
-                    href={CONTACT_PHONE_URL}
-                    onClick={() => pushGenerateLead("phone")}
-                    className={FOOTER_LINK}
-                  >
-                    {CONTACT_PHONE_DISPLAY}
-                  </a>
-                </li>
-                <li>
-                  <a
                     href={CONTACT_WHATSAPP_URL}
                     target="_blank"
                     rel="noopener noreferrer"
@@ -369,6 +417,7 @@ export function LandingFooter() {
                     className={FOOTER_LINK}
                   >
                     WhatsApp
+                    <span className="sr-only">(opens in a new tab)</span>
                   </a>
                 </li>
                 <li>
@@ -384,7 +433,7 @@ export function LandingFooter() {
               </ul>
             </div>
 
-            <FooterGroup title="Products">
+            <FooterGroup title="Products & Tools">
               {SITE_PRODUCT_LINKS.map((item) => (
                 <li key={item.hash}>
                   <Link to="/products" hash={item.hash} className={FOOTER_LINK}>
@@ -392,9 +441,6 @@ export function LandingFooter() {
                   </Link>
                 </li>
               ))}
-            </FooterGroup>
-
-            <FooterGroup title="Tools">
               <li>
                 <a
                   href={PREVIEW_TOOLS_URL}
@@ -444,14 +490,14 @@ export function LandingFooter() {
           </div>
 
           <div className="mt-6 flex flex-col gap-5 sm:mt-10 sm:flex-row sm:items-center sm:justify-between sm:border-t sm:border-tone-line sm:pt-6">
-            {/* Phones: right padding keeps these lines clear of the floating contact button. */}
-            <div className="type-caption space-y-1 text-tone-muted max-sm:pr-20">
+            {/* Phones: one line each, sized to stop short of the floating contact button. */}
+            <div className="type-caption space-y-1 text-tone-muted max-sm:[&_p]:text-[0.8125rem]">
               {/* The year is read in the browser, so it rolls over on 1 January without a rebuild. */}
               <p>
                 © <span suppressHydrationWarning>{new Date().getFullYear()}</span> Admark Digitals.
                 All rights reserved.
               </p>
-              <p>MSME / Udyam Registered. Udyam Registration No.: {UDYAM_NUMBER}</p>
+              <p>Udyam Registration No.: {UDYAM_NUMBER}</p>
             </div>
             {/* On the home page the phone has the sticky Book/WhatsApp bar, so the footer button is dropped there. */}
             <div className={onHome ? "max-md:hidden" : undefined}>
@@ -460,6 +506,8 @@ export function LandingFooter() {
           </div>
         </div>
       </div>
+      <div ref={bottomRef} aria-hidden className="h-px" />
+      {atBottom ? <FooterHomeArrow aboveWhatsApp={pathname !== "/contact"} /> : null}
     </footer>
   );
 }

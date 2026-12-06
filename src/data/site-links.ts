@@ -12,7 +12,11 @@ export const SITE_SERVICE_LINKS = SERVICE_PILLARS.map((pillar) => ({
   hash: pillar.id,
 }));
 
-export const SITE_PRODUCT_LINKS = [{ label: "REXU", hash: "rexu" }] as const;
+export const SITE_PRODUCT_LINKS = [
+  { label: "REXU", hash: "rexu" },
+  { label: "Recon", hash: "recon" },
+  { label: "Rasoi", hash: "rasoi" },
+] as const;
 
 export const SITE_COMPANY_LINKS = [
   { label: "About Admark", to: "/about" },

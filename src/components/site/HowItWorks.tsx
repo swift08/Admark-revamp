@@ -1,13 +1,13 @@
 import { Plus, X } from "lucide-react";
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Button, Eyebrow, GetQuoteButton, Heading } from "@/components/system";
 import { useCmsSnapshot } from "@/cms/CmsProvider";
 import { getHomepage, getPublishedInstagram } from "@/cms/public";
 import { PREVIEW_INSTAGRAM } from "@/data/preview-landing";
 import { useAutoScroll } from "@/lib/auto-scroll";
 
-/** Show the first five Instagram items: one row on desktop, a sideways snap row on smaller screens. */
-const MAX_INSTAGRAM_ITEMS = 5;
+/** Show the first six Instagram items: one row on desktop, a sideways snap row on smaller screens. */
+const MAX_INSTAGRAM_ITEMS = 6;
 
 /* ----------------------------------------------------------------------------------------- */
 
@@ -44,7 +44,7 @@ export function HowItWorks() {
                 as="h2"
                 text={copy.heading}
                 accent={copy.accent}
-                className="mt-2 max-w-[24ch] text-[clamp(1.875rem,3vw,3.35rem)] leading-[1.04] lg:max-w-none"
+                className="mt-2 max-w-[24ch] text-[clamp(1.875rem,3vw,3.35rem)] leading-[1.04] max-sm:max-w-none max-sm:text-[min(4.7vw,1.5rem)] max-sm:whitespace-nowrap lg:max-w-none"
               />
               <p className="type-body-lg mt-2 max-w-2xl text-tone-muted max-sm:hidden">
                 {copy.intro}
@@ -84,7 +84,10 @@ export function HowItWorks() {
           {/* From 640px: the 2-column and 4-column grids with the full detail. */}
           <ol className="mt-7 hidden gap-x-7 gap-y-0 sm:grid sm:grid-cols-2 lg:grid-cols-4">
             {steps.map((step, index) => (
-              <li key={step.title} className="flex flex-col border-t border-tone-line py-4 lg:pb-0">
+              <li
+                key={step.title}
+                className="row-span-5 grid grid-rows-subgrid border-t border-tone-line py-4 lg:pb-0"
+              >
                 <span
                   className="font-display text-2xl font-bold tracking-tight text-tone-accent tabular-nums"
                   aria-hidden
@@ -95,10 +98,15 @@ export function HowItWorks() {
                   <span className="sr-only">Step {index + 1}: </span>
                   {step.title}
                 </h3>
-                {step.timeframe ? (
-                  <p className="type-caption mt-1 text-tone-accent-text">{step.timeframe}</p>
-                ) : null}
-                <p className="type-body mt-3 text-tone-muted">{step.body}</p>
+                <p className="type-caption mt-1 text-tone-accent-text">{step.timeframe}</p>
+                <p className="type-body mt-3 text-tone-muted">
+                  <span className="lg:hidden">{step.body}</span>
+                  <span className="max-lg:hidden">
+                    {step.body.startsWith("You tell us your requirement.")
+                      ? "You tell us the requirement. Within a week we come back with how to start and where to cut cost."
+                      : step.body}
+                  </span>
+                </p>
                 <p className="type-caption mt-3 text-tone-fg">
                   <span className="text-tone-muted">Who: </span>
                   {step.who}
@@ -156,7 +164,7 @@ export function HowItWorks() {
           ) : null}
         </section>
 
-        {/* Instagram: title and Follow on one row, all five tiles in one row below. */}
+        {/* Instagram: title and Follow on one row, the reel covers in one row below. */}
         <section
           id="instagram"
           aria-label="Latest from Instagram"
@@ -178,28 +186,24 @@ export function HowItWorks() {
           {instaItems.length > 0 ? (
             <ul
               ref={instaRef}
-              className="mt-4 -mr-[var(--ds-pad-x)] flex items-start gap-2.5 overflow-x-auto pr-[var(--ds-pad-x)] pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:mr-0 lg:overflow-visible lg:pr-0 lg:pb-0"
+              className="mt-4 -mr-[var(--ds-pad-x)] flex items-start gap-2.5 overflow-x-auto pr-[var(--ds-pad-x)] pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:mr-0 lg:pr-0 lg:pb-0"
             >
               {instaItems.map((item) => {
-                const ratio = (item.width ?? 4) / (item.height ?? 5);
+                const width = item.width ?? 4;
+                const height = item.height ?? 5;
                 return (
                   <li
                     key={item.imageSrc}
-                    // On desktop each tile grows in proportion to its own shape, so every tile ends up the same height.
-                    style={{ "--tile-ratio": ratio } as CSSProperties}
-                    className={
-                      item.type === "reel"
-                        ? "w-[42%] shrink-0 sm:w-[26%] lg:w-auto lg:min-w-0 lg:[flex:var(--tile-ratio)_1_0%]"
-                        : "w-[62%] shrink-0 sm:w-[36%] lg:w-auto lg:min-w-0 lg:[flex:var(--tile-ratio)_1_0%]"
-                    }
+                    // Height is capped so a short row stays thumbnail-sized instead of stretching to fill the sheet.
+                    style={{ aspectRatio: `${width} / ${height}` }}
+                    className="h-[clamp(12.5rem,26vw,18rem)] w-auto shrink-0"
                   >
                     <a
                       href={item.href}
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={`Open on Instagram: ${item.alt}`}
-                      style={{ aspectRatio: `${item.width ?? 4} / ${item.height ?? 5}` }}
-                      className="ds-lift group relative block w-full overflow-hidden rounded-2xl bg-black/5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--ds-outline)]"
+                      className="ds-lift group relative block size-full overflow-hidden rounded-2xl bg-black/5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--ds-outline)]"
                     >
                       <img
                         src={item.imageSrc}
