@@ -2,7 +2,7 @@ import { Link, useRouterState } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { CONTACT_PROJECT_ID } from "@/components/system/cta";
-import { PREVIEW_NAV_LOGO, PREVIEW_NAV_LOGO_INK } from "@/data/preview-landing";
+import { PREVIEW_NAV_LOGO, PREVIEW_NAV_LOGO_INK, densitySrc } from "@/data/preview-landing";
 import { useFixedNav } from "@/hooks/use-fixed-nav";
 import { cn } from "@/lib/utils";
 
@@ -157,7 +157,7 @@ export function MainNav({ priorityLogo = false }: MainNavProps) {
             }}
           >
             <img
-              src={onDark ? PREVIEW_NAV_LOGO_INK.src : PREVIEW_NAV_LOGO.src}
+              {...densitySrc(onDark ? PREVIEW_NAV_LOGO_INK.src : PREVIEW_NAV_LOGO.src)}
               alt="Admark Digitals"
               width={PREVIEW_NAV_LOGO.w}
               height={PREVIEW_NAV_LOGO.h}

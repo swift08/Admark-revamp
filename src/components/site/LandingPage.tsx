@@ -4,7 +4,12 @@ import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { useCmsSnapshot } from "@/cms/CmsProvider";
 import { getHeroKpis, getHomepage, getPublishedLogos } from "@/cms/public";
-import { PREVIEW_INSTAGRAM, PREVIEW_NAV_LOGO, PREVIEW_TOOLS_URL } from "@/data/preview-landing";
+import {
+  PREVIEW_INSTAGRAM,
+  PREVIEW_NAV_LOGO,
+  PREVIEW_TOOLS_URL,
+  densitySrc,
+} from "@/data/preview-landing";
 import {
   Button,
   CONTACT_HREF,
@@ -32,6 +37,7 @@ import HeroProductCard, { HeroProductScene } from "@/components/site/HeroProduct
 import { MainNav } from "@/components/site/MainNav";
 import { ScarletSilverWallpaper } from "@/components/site/ScarletSilverWallpaper";
 import { ServiceMarquees } from "@/components/site/preview-systems";
+import { SITE_UPDATED } from "@/lib/seo";
 import { WhatWeBuild } from "@/components/site/WhatWeBuild";
 import { HowItWorks } from "@/components/site/HowItWorks";
 import { FreeToolsBand } from "@/components/site/FreeToolsBand";
@@ -228,9 +234,8 @@ function Hero() {
                   logos.map((logo, logoIndex) => (
                     <li key={`${copy}-${logo.id}`} aria-hidden={copy === 1 ? true : undefined}>
                       <img
-                        src={logo.src}
-                        alt={copy === 0 ? logo.name : ""}
-                        role={copy === 1 ? "presentation" : undefined}
+                        {...densitySrc(logo.src)}
+                        alt={logo.name}
                         width={logo.w}
                         height={logo.h}
                         loading={copy === 0 && logoIndex < EAGER_LOGOS ? "eager" : "lazy"}
@@ -369,7 +374,7 @@ export function LandingFooter() {
               <Link to="/" hash="top" className="mb-3 inline-flex sm:mb-5">
                 {/* Same 15 KB WebP as the hero nav. The old PNG was 103 KB and React preloaded it at the top of every load. */}
                 <img
-                  src={PREVIEW_NAV_LOGO.src}
+                  {...densitySrc(PREVIEW_NAV_LOGO.src)}
                   alt="Admark Digitals"
                   width={PREVIEW_NAV_LOGO.w}
                   height={PREVIEW_NAV_LOGO.h}
@@ -498,6 +503,9 @@ export function LandingFooter() {
                 All rights reserved.
               </p>
               <p>Udyam Registration No.: {UDYAM_NUMBER}</p>
+              <p>
+                Updated <time dateTime={SITE_UPDATED}>6 Dec 2026</time>
+              </p>
             </div>
             {/* On the home page the phone has the sticky Book/WhatsApp bar, so the footer button is dropped there. */}
             <div className={onHome ? "max-md:hidden" : undefined}>

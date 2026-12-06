@@ -111,8 +111,11 @@ export const Route = createRootRoute({
       ...ogImageTags(),
     ],
     links: [
-      { rel: "icon", type: "image/png", href: "/favicon.png?v=2" },
-      { rel: "icon", type: "image/webp", href: "/favicon.webp?v=2" },
+      { rel: "icon", type: "image/png", href: "/favicon-32.png", sizes: "32x32" },
+      { rel: "apple-touch-icon", href: "/apple-touch-icon.png", sizes: "180x180" },
+      { rel: "manifest", href: "/manifest.webmanifest" },
+      { rel: "alternate", href: "https://www.admarkdigitals.com/", hrefLang: "en" },
+      { rel: "alternate", href: "https://www.admarkdigitals.com/", hrefLang: "x-default" },
       { rel: "stylesheet", href: appCss },
       // Self-hosted fonts (see styles.css). The two latin files cover all the text, so start them now.
       {

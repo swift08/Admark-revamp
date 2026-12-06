@@ -6,6 +6,9 @@
 
 export const SITE_ORIGIN = "https://www.admarkdigitals.com";
 
+/** Date the public site content was last reviewed. Used in the sitemap and page schema. */
+export const SITE_UPDATED = "2026-12-06";
+
 export const DEFAULT_OG_IMAGE = `${SITE_ORIGIN}/og-image.png`;
 export const DEFAULT_OG_ALT = "Admark Digitals: Business Technology Consultancy";
 

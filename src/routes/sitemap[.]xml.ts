@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { getPublishedFounders, getPublishedResearchArticles } from "@/cms/public";
 import { ensureCmsSnapshot } from "@/cms/ssr";
 import { getMergedServicePages } from "@/lib/cms-services";
-import { SITE_ORIGIN } from "@/lib/seo";
+import { SITE_ORIGIN, SITE_UPDATED } from "@/lib/seo";
 
 type Entry = {
   path: string;
@@ -57,7 +57,10 @@ async function buildEntries(): Promise<Entry[]> {
     changefreq: "monthly",
     priority: "0.5",
   }));
-  return [...STATIC_PAGES, ...services, ...research, ...founders];
+  return [...STATIC_PAGES, ...services, ...research, ...founders].map((entry) => ({
+    ...entry,
+    lastmod: entry.lastmod ?? SITE_UPDATED,
+  }));
 }
 
 function renderSitemap(entries: Entry[]) {
