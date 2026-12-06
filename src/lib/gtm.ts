@@ -4,9 +4,14 @@ export function isGtmConfigured(): boolean {
   return Boolean(GTM_ID && /^GTM-[A-Z0-9]+$/i.test(GTM_ID));
 }
 
-/** Official GTM bootstrap, guarded so it only loads once per page. */
+/**
+ * GTM bootstrap, guarded so it only loads once per page. The dataLayer and the gtm.start time are
+ * set at once, so events pushed early are queued, but gtm.js itself (and the Meta Pixel and GA4 it
+ * pulls in) is fetched only after the page has loaded and the browser is idle. Loading it during
+ * page load cost about two seconds of blocked main thread on phones.
+ */
 export function getGtmBootstrapScript(id: string): string {
-  return `window.dataLayer=window.dataLayer||[];if(!window.__GTM_LOADED__){window.__GTM_LOADED__=true;(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${id}');}`;
+  return `window.dataLayer=window.dataLayer||[];if(!window.__GTM_LOADED__){window.__GTM_LOADED__=true;window.dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});var l=function(){var j=document.createElement('script');j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id=${id}';document.head.appendChild(j);};var q=function(){if('requestIdleCallback' in window){requestIdleCallback(l,{timeout:3000});}else{setTimeout(l,1500);}};if(document.readyState==='complete'){q();}else{window.addEventListener('load',q,{once:true});}}`;
 }
 
 function pushEvent(payload: Record<string, unknown>): void {

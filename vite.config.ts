@@ -15,18 +15,35 @@ const PAGE_CACHE = "public, max-age=0, s-maxage=60, stale-while-revalidate=600";
 
 /**
  * Baseline security headers for every page. The CSP allows what the site really loads: Google
- * Tag Manager, Google Maps, and Firebase Auth and Firestore. It keeps 'unsafe-inline' because the
- * router and GTM inject inline scripts. Tighten it with nonces later if that is ever needed.
+ * Tag Manager and the tags in its container (GA4, Google Ads signals, Meta Pixel), Google Maps,
+ * and Firebase Auth and Firestore. A new third-party tag added in GTM must also be added here, or
+ * the browser blocks it. It keeps 'unsafe-inline' because the router and GTM inject inline
+ * scripts. Tighten it with nonces later if that is ever needed.
  */
+const GOOGLE_TAGS = [
+  "https://*.googletagmanager.com",
+  "https://*.google-analytics.com",
+  "https://*.analytics.google.com",
+  "https://*.g.doubleclick.net",
+  "https://www.googleadservices.com",
+  "https://pagead2.googlesyndication.com",
+  "https://www.google.com",
+  "https://*.google.com",
+  "https://*.google.co.in",
+].join(" ");
+const META_PIXEL = "https://connect.facebook.net https://www.facebook.com";
+const FIREBASE =
+  "https://*.googleapis.com wss://*.googleapis.com https://*.firebaseapp.com https://*.firebaseio.com wss://*.firebaseio.com";
+
 const SECURITY_HEADERS = {
   "content-security-policy": [
     "default-src 'self'",
-    "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://apis.google.com",
+    `script-src 'self' 'unsafe-inline' https://apis.google.com ${GOOGLE_TAGS} https://connect.facebook.net`,
     "style-src 'self' 'unsafe-inline'",
     "img-src 'self' data: blob: https:",
     "font-src 'self' data:",
-    "connect-src 'self' https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://*.googleapis.com wss://*.googleapis.com https://*.firebaseapp.com https://*.firebaseio.com wss://*.firebaseio.com",
-    "frame-src https://www.googletagmanager.com https://maps.google.com https://www.google.com https://*.firebaseapp.com https://accounts.google.com",
+    `connect-src 'self' ${GOOGLE_TAGS} ${META_PIXEL} ${FIREBASE}`,
+    "frame-src https://*.googletagmanager.com https://td.doubleclick.net https://maps.google.com https://www.google.com https://*.firebaseapp.com https://accounts.google.com https://www.facebook.com",
     "object-src 'none'",
     "base-uri 'self'",
     "form-action 'self'",
