@@ -92,8 +92,8 @@ function Home() {
           },
         ],
         url: SITE_URL,
-        logo: `${SITE_URL}favicon.webp`,
-        image: `${SITE_URL}favicon.webp`,
+        logo: `${SITE_URL}preview/admark-logo-nav.webp`,
+        image: `${SITE_URL}preview/admark-logo-nav.webp`,
         email: CONTACT_EMAIL,
         telephone: [CONTACT_PHONE_DISPLAY, CONTACT_SECONDARY_PHONE_DISPLAY],
         address: {

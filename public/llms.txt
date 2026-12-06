@@ -7,7 +7,7 @@
 - [Home](https://www.admarkdigitals.com/): Overview of services, case studies, products, free tools, published research, FAQ and contact form.
 - [Services](https://www.admarkdigitals.com/services): Interactive directory of all 17 services grouped by Build, Automate, Operate, Intelligence and Connect.
 - [Our Work](https://www.admarkdigitals.com/work): Case studies, shipped software products and client websites.
-- [Products](https://www.admarkdigitals.com/products): In-house software products REXU, Recon by Admark and Rasoi by Admark.
+- [Products](https://www.admarkdigitals.com/products): REXU, fleet management software in beta at rexu.in. Recon and Rasoi are in development and are not on the public products page.
 - [Free Tools](https://www.admarkdigitals.com/tools): Free browser-based business utilities, including the Sticker Sheet Maker.
 - [About](https://www.admarkdigitals.com/about): Company story, positioning, location and founders.
 - [Research & Blog](https://www.admarkdigitals.com/research): Peer-reviewed founder publications (IEEE Xplore, IJERT) and R&D articles.

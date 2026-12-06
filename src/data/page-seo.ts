@@ -21,12 +21,12 @@ export const PAGE_SEO_DEFAULTS: Record<PageSeoId, PageSeo> = {
   services: {
     title: "Business Technology in Mysuru | ERP, CRM, WhatsApp | Admark",
     description:
-      "Business technology, automation, and intelligent systems — websites, mobile apps, ERP, CRM, WhatsApp automation, AI, and system integrations built around your business.",
+      "ERP, CRM, websites, mobile apps, WhatsApp automation and integrations, built in Mysuru around how your business works.",
   },
   work: {
     title: "Our Work · Case Studies | Admark Digitals",
     description:
-      "Case studies, shipped software products and client websites by Admark Digitals, including Trust & Hope Radiology, REXU, Dronark Aerospace and Vivid Infrastructures.",
+      "Case studies and client work by Admark Digitals: Trust & Hope Radiology, REXU, Dronark Aerospace and Vivid Infrastructures.",
   },
   products: {
     title: "Products by Admark | REXU Fleet Management | Admark Digitals",

@@ -217,6 +217,11 @@ function ProductsPage() {
           <p className="type-body-lg mt-3 max-w-xl text-tone-muted max-sm:hidden">
             Software we build and run ourselves, separate from our custom client work in Services.
           </p>
+          <p className="type-body mt-4 max-w-2xl text-tone-muted">
+            The product on this page is REXU, fleet management software in beta at rexu.in. Recon
+            and Rasoi are in development and are not listed here until they are ready for public
+            use. A system built for one business is under Services.
+          </p>
           <div className="mt-4 flex flex-wrap gap-3 sm:mt-5">
             {/* Phones: the products are already right below, so this jump is not needed. */}
             <Button href="#products" className="max-sm:hidden">

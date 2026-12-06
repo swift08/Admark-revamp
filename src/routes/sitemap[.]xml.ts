@@ -28,9 +28,13 @@ const STATIC_PAGES: readonly Entry[] = [
   { path: "/sitemap", changefreq: "monthly", priority: "0.3" },
 ];
 
-/** Only full YYYY-MM-DD dates are valid lastmod values; anything else is left out. */
+/** Sitemap lastmod accepts a full date or a year-month. Anything else is left out. */
 function isoDate(value: string | undefined) {
-  return value && /^\d{4}-\d{2}-\d{2}/.test(value) ? value.slice(0, 10) : undefined;
+  if (!value) return undefined;
+  const full = value.match(/^(\d{4}-\d{2}-\d{2})/);
+  if (full) return full[1];
+  const month = value.match(/^(\d{4}-\d{2})$/);
+  return month ? month[1] : undefined;
 }
 
 function escapeXml(value: string) {
