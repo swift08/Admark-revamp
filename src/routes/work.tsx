@@ -148,18 +148,15 @@ function WorkPage() {
                 <p className="font-display mt-2 text-3xl font-bold tracking-tight text-tone-fg sm:text-4xl">
                   {featuredCase.display.result}
                 </p>
-                <dl className="mt-4 grid gap-4 border-t border-tone-line pt-4 sm:mt-6 sm:grid-cols-3 sm:pt-5">
-                  <div className="max-sm:hidden">
+                {/* The result is the headline above, so it is not repeated here. */}
+                <dl className="mt-6 grid gap-4 border-t border-tone-line pt-5 max-sm:hidden sm:grid-cols-2">
+                  <div>
                     <dt className="type-caption text-tone-muted">Problem</dt>
                     <dd className="type-body mt-1 text-tone-fg">{featuredCase.display.problem}</dd>
                   </div>
-                  <div className="max-sm:hidden">
+                  <div>
                     <dt className="type-caption text-tone-muted">What we built</dt>
                     <dd className="type-body mt-1 text-tone-fg">{featuredCase.display.built}</dd>
-                  </div>
-                  <div>
-                    <dt className="type-caption text-tone-muted">Result</dt>
-                    <dd className="type-body mt-1 text-tone-fg">{featuredCase.display.result}</dd>
                   </div>
                 </dl>
                 {featuredCase.slug === "trust-and-hope" ? (
