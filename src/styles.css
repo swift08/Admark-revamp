@@ -535,8 +535,13 @@
   color: var(--ink);
 }
 @media (hover: hover) and (pointer: fine) {
-  .word-marquee:hover .word-marquee-track {
-    animation-play-state: paused;
+  .word-marquee:hover .word-marquee-track .word,
+  .word-marquee:hover .word-marquee-track em {
+    color: var(--brand-red);
+  }
+  .word-marquee.is-outline:hover .word-marquee-track .word {
+    color: var(--ds-bg, #fff);
+    -webkit-text-stroke-color: var(--brand-red);
   }
 }
 @keyframes word-marquee {

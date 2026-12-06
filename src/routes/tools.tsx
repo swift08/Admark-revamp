@@ -218,7 +218,7 @@ function ToolsPage() {
             Simple, free utilities for small businesses. Turn an Excel list into printed address
             labels with no login, free forever, and we do not store your data.
           </p>
-          <div className="mt-5 flex flex-wrap gap-3">
+          <div className="ds-btn-row mt-5">
             <Button href={PREVIEW_TOOLS_URL}>Open the Sticker Sheet Maker</Button>
             <Button variant="secondary" to="/products" arrow={false} className="max-sm:hidden">
               Our software products
@@ -373,7 +373,7 @@ function ToolsPage() {
                 className="max-w-2xl sm:mt-2"
               />
             </div>
-            <div className="flex shrink-0 flex-wrap gap-3">
+            <div className="ds-btn-row shrink-0">
               <Button href={CONTACT_HREF}>Book a Free Consultation</Button>
               <Button variant="secondary" to="/services" className="max-sm:hidden">
                 See all services

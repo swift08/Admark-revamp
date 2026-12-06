@@ -71,7 +71,7 @@ function InstagramAdmin() {
         <div>
           <h1 className={pageTitleClass}>Instagram strip</h1>
           <p className={pageLeadClass}>
-            Homepage tiles. The strip shows the first five tiles marked Show on the site. Alt text
+            Homepage tiles. The strip shows the first six tiles marked Show on the site. Alt text
             is the SEO piece.
           </p>
         </div>

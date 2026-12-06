@@ -124,15 +124,17 @@ function AboutPage() {
             ))}
           </dl>
 
-          {/* Phones: six stacked facts sit behind one toggle. */}
+          {/* Phones: the company facts sit behind one toggle. */}
           <MobileDisclosure label="Company facts" className="mt-2 sm:mt-8">
             <dl className="mt-3 grid gap-x-6 gap-y-3 sm:mt-0 sm:grid-cols-2">
-              {page.facts.map(({ label, value }) => (
-                <div key={label}>
-                  <dt className="type-caption text-tone-muted">{label}</dt>
-                  <dd className="type-body mt-1 text-tone-fg">{value}</dd>
-                </div>
-              ))}
+              {page.facts
+                .filter((fact) => fact.label !== "Legal form" && fact.label !== "Industries")
+                .map(({ label, value }) => (
+                  <div key={label}>
+                    <dt className="type-caption text-tone-muted">{label}</dt>
+                    <dd className="type-body mt-1 text-tone-fg">{value}</dd>
+                  </div>
+                ))}
             </dl>
           </MobileDisclosure>
         </Section>
@@ -240,7 +242,7 @@ function AboutPage() {
                 className="max-w-2xl max-sm:text-[1.75rem] sm:mt-3"
               />
             </div>
-            <div className="flex flex-wrap gap-3">
+            <div className="ds-btn-row">
               <Button href={CONTACT_HREF}>Book a Free Consultation</Button>
               <Button variant="secondary" to="/careers" className="max-sm:hidden">
                 View careers

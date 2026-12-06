@@ -2,8 +2,9 @@ import { Link } from "@tanstack/react-router";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { breadcrumbListNode } from "@/lib/schema";
 
+/* Phones: the link is 44px tall to tap, and the negative margin keeps the row as short as before. */
 const CRUMB_LINK =
-  "rounded-sm transition-colors hover:text-tone-fg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ds-outline)]";
+  "max-sm:-my-3 max-sm:inline-flex max-sm:min-h-11 max-sm:items-center rounded-sm transition-colors hover:text-tone-fg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ds-outline)]";
 
 /** Routes a crumb can link to. The current page is never a link. */
 const LINKABLE = new Set([

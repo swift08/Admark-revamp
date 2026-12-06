@@ -103,7 +103,7 @@ export function ContactSection({
       consent: consent ? undefined : "Tick the box so we can reply to your enquiry.",
       name: name ? undefined : "Enter your name.",
       phone: phoneRaw ? (phone ? undefined : PHONE_ERROR) : "Enter a phone number.",
-      need: need ? undefined : "Choose what you need.",
+      need: need || message ? undefined : "Choose an option or tell us what you need.",
     };
     setErrors(next);
     const first = next.name
@@ -120,13 +120,13 @@ export function ContactSection({
       return;
     }
 
-    // Same message as before (Name, Phone, Need), then the optional note, then the campaign footer.
+    // Name and Phone, then whichever of Need and Message were given, then the campaign footer.
     const attribution = captureAttribution();
     const text =
       [
         `Name: ${name}`,
         `Phone: ${phone}`,
-        `Need: ${need}`,
+        ...(need ? [`Need: ${need}`] : []),
         ...(message ? [`Message: ${message}`] : []),
       ].join("\n") + attributionFooter(attribution);
     const url = `${CONTACT_WHATSAPP_BASE_URL}?text=${encodeURIComponent(text)}`;
@@ -136,7 +136,7 @@ export function ContactSection({
     setStatus("sending");
     pushGenerateLead("whatsapp");
     // Analytics: GTM is set up in this repo, so this is a real event. No name or phone is sent.
-    pushFormSubmit("contact", { need, ...attribution });
+    pushFormSubmit("contact", { need: need || "Described in message", ...attribution });
     // Opened straight from the click, exactly as before, so pop-up blockers allow it.
     window.open(url, "_blank", "noopener,noreferrer");
     timer.current = window.setTimeout(() => setStatus("sent"), HANDOFF_MS);
@@ -272,14 +272,13 @@ export function ContactSection({
                   ref={needSelect}
                   id="contact-need"
                   name="need"
-                  required
                   defaultValue=""
                   aria-invalid={errors.need ? true : undefined}
                   aria-describedby={errors.need ? "contact-need-error" : undefined}
                   onChange={() => setErrors((prev) => ({ ...prev, need: undefined }))}
                   className={cn(
                     INPUT,
-                    "appearance-none pr-11 [color-scheme:light] [&:invalid]:text-black/60",
+                    "appearance-none pr-11 [color-scheme:light] [&:has(option[value='']:checked)]:text-black/60",
                   )}
                 >
                   <option value="" disabled>
@@ -305,27 +304,34 @@ export function ContactSection({
                   aria-hidden
                 />
               </div>
-              {errors.need ? (
-                <p id="contact-need-error" role="alert" className={ERROR}>
-                  {errors.need}
-                </p>
-              ) : null}
             </div>
 
-            {/* Optional 3-row textarea */}
+            {/* Required when nothing in the drop-down fits: one of the two must be filled. */}
             <div>
               <label htmlFor="contact-message" className={LABEL}>
-                Anything we should know?{" "}
-                <span className="font-normal text-tone-muted">(optional)</span>
+                Anything we should know?
               </label>
               <textarea
                 id="contact-message"
                 name="message"
                 rows={2}
                 maxLength={500}
+                placeholder="Not in the list? Tell us what you need here."
+                aria-invalid={errors.need ? true : undefined}
+                aria-describedby={errors.need ? "contact-need-error" : undefined}
                 onFocus={onFieldFocus}
+                onChange={(event) => {
+                  if (errors.need && event.currentTarget.value.trim()) {
+                    setErrors((prev) => ({ ...prev, need: undefined }));
+                  }
+                }}
                 className={TEXTAREA}
               />
+              {errors.need ? (
+                <p id="contact-need-error" role="alert" className={ERROR}>
+                  {errors.need}
+                </p>
+              ) : null}
             </div>
 
             {/* Consent to contact (owner answer, Q78). Required before the form can be sent. */}
@@ -415,7 +421,7 @@ export function ContactSection({
             opened, use the button below.
           </p>
           <p className="type-body mt-3 font-medium text-tone-fg">{RESPONSE_TIME_TEXT}</p>
-          <div className="mt-6 flex flex-wrap gap-3">
+          <div className="ds-btn-row mt-6">
             <Button href={waUrl}>Open WhatsApp</Button>
             <Button variant="secondary" onClick={() => thanksDialog.current?.close()}>
               Close

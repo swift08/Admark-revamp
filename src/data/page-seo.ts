@@ -31,7 +31,7 @@ export const PAGE_SEO_DEFAULTS: Record<PageSeoId, PageSeo> = {
   products: {
     title: "Products by Admark | REXU Fleet Management | Admark Digitals",
     description:
-      "REXU, a fleet management software for logistics companies, cab operators and fleet owners, built and run by Admark Digitals.",
+      "REXU fleet management software in beta, plus Recon and Rasoi, coming soon. Built and run by Admark Digitals.",
   },
   tools: {
     title: "Free Business Tools | Sticker Sheet Maker | Admark Digitals",

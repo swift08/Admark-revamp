@@ -165,7 +165,7 @@ export function TeamWall() {
           as="h2"
           text="Software for every desk in your business"
           accent="your business"
-          className="mx-auto max-w-3xl max-sm:text-[1.875rem]"
+          className="mx-auto max-w-3xl max-sm:max-w-none max-sm:text-[min(4.55vw,1.5rem)] max-sm:whitespace-nowrap"
         />
       </div>
 
@@ -189,14 +189,14 @@ function StaticGrid() {
 
 function Roll() {
   const viewportRef = useRef<HTMLDivElement>(null);
-  const [hovering, setHovering] = useState(false);
   const [focused, setFocused] = useState(false);
   const [inView, setInView] = useState(false);
   const columns = columnsOf(FACES);
   // One copy is about 1000px. Three copies keep the loop full on a 2560px screen.
   const loop = Array.from({ length: 6 }, () => columns).flat();
-  // Plays only when nothing asks it to stop: the pointer, the keyboard, or scrolling away.
-  const running = !hovering && !focused && inView;
+  // Keeps rolling under the mouse and after a tap. It stops only for keyboard focus (so keyboard
+  // users can pause moving content) and while it is scrolled out of view.
+  const running = !focused && inView;
 
   // Off-screen: pause the animation and stop the per-frame work.
   useEffect(() => {
@@ -282,11 +282,7 @@ function Roll() {
         "roll-viewport -mx-[var(--ds-pad-x)] focus-visible:outline-2 focus-visible:-outline-offset-2",
         !running && "is-paused",
       )}
-      onPointerEnter={(event) => {
-        if (event.pointerType === "mouse") setHovering(true);
-      }}
-      onPointerLeave={() => setHovering(false)}
-      onFocus={() => setFocused(true)}
+      onFocus={(event) => setFocused(event.currentTarget.matches(":focus-visible"))}
       onBlur={() => setFocused(false)}
     >
       <div className="roll-tilt">

@@ -13,6 +13,7 @@ import {
 import { ensureCmsSnapshot } from "@/cms/ssr";
 import { formatMonth } from "@/lib/date";
 import type { ResearchArticle } from "@/data/research-articles";
+import { getServicePageBySlug } from "@/data/service-pages";
 import { absoluteUrl, orgRef } from "@/lib/schema";
 import { DEFAULT_OG_IMAGE } from "@/lib/seo";
 
@@ -184,12 +185,15 @@ function ResearchArticlePage() {
               accent={article.cta.accent}
               className="max-w-2xl"
             />
-            {article.cta.kind === "contact" ? (
-              <Button href={CONTACT_HREF}>{article.cta.label}</Button>
-            ) : (
+            {/* An unknown service slug (this one is stored in the CMS) goes to the directory, not a 404. */}
+            {article.cta.kind === "service" && getServicePageBySlug(article.cta.slug) ? (
               <Button to="/services/$slug" params={{ slug: article.cta.slug }}>
                 {article.cta.label}
               </Button>
+            ) : article.cta.kind === "service" ? (
+              <Button to="/services">{article.cta.label}</Button>
+            ) : (
+              <Button href={CONTACT_HREF}>{article.cta.label}</Button>
             )}
           </div>
         </Section>

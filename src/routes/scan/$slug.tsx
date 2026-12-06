@@ -117,7 +117,7 @@ function ScanProfilePage() {
             <h1 className="type-display mt-4 text-tone-fg">{profile.name}</h1>
             <p className="type-body-lg mt-5 max-w-2xl text-tone-muted">{profile.summary}</p>
 
-            <div className="mt-8 flex flex-wrap gap-3">
+            <div className="ds-btn-row mt-8">
               <a
                 href={profile.linkedin}
                 target="_blank"

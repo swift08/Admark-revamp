@@ -159,8 +159,8 @@ export function WhatWeBuild() {
   return (
     // cta={false}: both "Open this service" and "Start a Project" live side-by-side inside the active tab panel.
     <Section id="services" label="Services" tone="tint" pad="compact" cta={false}>
-      {/* Header row: eyebrow + heading left, "See all services" bottom-aligned right on desktop */}
-      <div className="flex flex-col gap-3 sm:gap-4 lg:flex-row lg:items-end lg:justify-between">
+      {/* Heading and "See all services" sit on one row, including on a phone. */}
+      <div className="flex items-center justify-between gap-3">
         <div className="min-w-0">
           <Eyebrow className="max-sm:hidden">17+ services</Eyebrow>
           <Heading
@@ -168,10 +168,10 @@ export function WhatWeBuild() {
             as="h2"
             text="What we build, for businesses."
             accent="for businesses"
-            className="max-w-4xl max-sm:text-[1.875rem] sm:mt-2"
+            className="max-w-4xl max-sm:text-[min(4vw,1.15rem)] max-sm:leading-[1.15] sm:mt-2"
           />
         </div>
-        <Button variant="secondary" to="/services" arrow className="self-start lg:self-auto">
+        <Button variant="secondary" to="/services" arrow className="shrink-0 max-sm:px-3 max-sm:text-[0.75rem]">
           See all services
         </Button>
       </div>
@@ -254,7 +254,7 @@ export function WhatWeBuild() {
                             </li>
                           ))}
                         </ul>
-                        <div className="mt-4 flex flex-wrap items-center gap-3">
+                        <div className="ds-btn-row mt-4">
                           <Button to="/services/$slug" params={{ slug: tab.slug }}>
                             Open this service
                           </Button>
@@ -326,7 +326,7 @@ export function WhatWeBuild() {
                     </li>
                   ))}
                 </ul>
-                <div className="mt-3 flex flex-col gap-3 sm:mt-5 sm:flex-row sm:flex-wrap">
+                <div className="ds-btn-row mt-3 sm:mt-5">
                   <Button
                     to="/services/$slug"
                     params={{ slug: active.slug }}

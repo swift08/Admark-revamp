@@ -37,7 +37,7 @@ function NotFoundComponent() {
         <p className="type-body-lg mt-5 max-w-xl text-tone-muted">
           It may have moved. Try one of these instead.
         </p>
-        <div className="mt-8 flex flex-wrap gap-3">
+        <div className="ds-btn-row mt-8">
           <Button to="/services">See our services</Button>
           <Button variant="secondary" to="/work">
             Our work

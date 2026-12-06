@@ -24,7 +24,7 @@ export function FoundersStrip() {
             as="h2"
             text="The people behind Admark."
             accent="behind Admark."
-            className="max-w-2xl md:mt-3"
+            className="max-w-2xl max-sm:whitespace-nowrap max-sm:text-[min(6.2vw,1.75rem)] md:mt-3"
           />
         </div>
         <Button variant="secondary" to="/scan" className="max-md:hidden">

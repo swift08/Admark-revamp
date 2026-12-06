@@ -20,7 +20,7 @@ export type InstagramItem = {
 };
 
 /**
- * The homepage panel shows the first five tiles, in order. It renders only the heading + Follow
+ * The homepage panel shows the first six tiles, in order. It renders only the heading + Follow
  * button while this list is empty.
  *
  * The reel covers are the real cover images at their own size, with the Instagram play buttons
@@ -42,6 +42,38 @@ export const INSTAGRAM_ITEMS: readonly InstagramItem[] = [
     height: 431,
     alt: "Admark Digitals Instagram reel — Free tool for print-ready stickers",
     href: "https://www.instagram.com/admarkdigitals/reel/DgaCdOYyS1I/",
+    type: "reel",
+  },
+  {
+    imageSrc: "/instagram/reel-build-or-fail.jpg",
+    width: 360,
+    height: 640,
+    alt: "Admark Digitals Instagram reel — Harsh reality of a startup",
+    href: "https://www.instagram.com/reel/Ddd0NtHxBn1/",
+    type: "reel",
+  },
+  {
+    imageSrc: "/instagram/reel-follow-the-story.jpg",
+    width: 360,
+    height: 640,
+    alt: "Admark Digitals Instagram reel — The art of building",
+    href: "https://www.instagram.com/reel/Ddb0iHPM_Zt/",
+    type: "reel",
+  },
+  {
+    imageSrc: "/instagram/reel-the-bet.jpg",
+    width: 360,
+    height: 640,
+    alt: "Admark Digitals Instagram reel — The other side of risk",
+    href: "https://www.instagram.com/reel/DdLqdeqRwa-/",
+    type: "reel",
+  },
+  {
+    imageSrc: "/instagram/reel-something-cooking.jpg",
+    width: 360,
+    height: 640,
+    alt: "Admark Digitals Instagram reel — Something big is cooking, REXU coming soon",
+    href: "https://www.instagram.com/reel/DdDzNjMxkVO/",
     type: "reel",
   },
 ];

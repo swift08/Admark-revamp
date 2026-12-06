@@ -217,7 +217,7 @@ function TrustAndHopeCasePage() {
                 className="max-w-2xl max-sm:text-[1.75rem] sm:mt-3"
               />
             </div>
-            <div className="flex flex-wrap gap-3">
+            <div className="ds-btn-row">
               <Button href={CONTACT_HREF}>Book a Free Consultation</Button>
               <Button variant="secondary" to="/work" className="max-sm:hidden">
                 More work

@@ -77,7 +77,7 @@ export function ServicePageTemplate({ service, otherServices }: ServicePageTempl
                 <p className="type-body mt-1 text-tone-muted">{service.buildStatus.note}</p>
               </div>
             ) : null}
-            <div className="mt-8 flex flex-wrap items-center gap-3">
+            <div className="ds-btn-row mt-8">
               <Button href={CONTACT_HREF}>Book a Free Consultation</Button>
               {hasResults ? (
                 <Button variant="secondary" href="#results" arrow={false}>
@@ -719,7 +719,7 @@ export function ServicePageTemplate({ service, otherServices }: ServicePageTempl
                   "Tell us what your team is managing today and we will scope the right build with you."}
               </p>
             </div>
-            <div className="mt-7 flex flex-wrap gap-3 lg:mt-0 lg:shrink-0">
+            <div className="ds-btn-row mt-7 lg:mt-0 lg:shrink-0">
               <Button href={CONTACT_HREF}>Book a Free Consultation</Button>
               <Button variant="secondary" to="/services">
                 All services

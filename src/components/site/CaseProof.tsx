@@ -169,7 +169,7 @@ export function CaseProof() {
               as="h2"
               text="Real business problems. Measurable results."
               accent="Measurable results"
-              className="max-w-3xl max-sm:text-[1.875rem] sm:mt-3"
+              className="max-w-3xl max-sm:max-w-none max-sm:text-[min(4.4vw,1.45rem)] max-sm:whitespace-nowrap sm:mt-3 lg:max-w-none lg:whitespace-nowrap lg:text-[min(3.8vw,3.65rem)]"
             />
           </div>
 
@@ -271,7 +271,7 @@ export function CaseProof() {
 
         {/* Bottom row: CTAs left, slide selector pills right */}
         <div className="mt-4 flex items-center justify-between gap-3 sm:mt-7 sm:flex-row">
-          <div className="flex flex-wrap items-center gap-3">
+          <div className="ds-btn-row">
             <Button
               to={slides[index]?.slug === "trust-and-hope" ? "/work/trust-and-hope" : "/work"}
             >

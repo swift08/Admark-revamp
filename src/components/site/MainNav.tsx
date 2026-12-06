@@ -139,7 +139,23 @@ export function MainNav({ priorityLogo = false }: MainNavProps) {
           data-tone={onDark ? "light" : "dark"}
           className="pointer-events-auto relative mx-auto flex w-[90%] max-w-[calc(var(--ds-w-content)*0.9)] items-center gap-3 rounded-full xl:gap-4 border border-tone-line bg-tone-bg py-2 pr-2 pl-4 shadow-[0_10px_30px_rgba(0,0,0,0.25)] transition-colors duration-300"
         >
-          <Link to="/" className="relative z-10 flex shrink-0 items-center" onClick={closeMenu}>
+          <Link
+            to="/"
+            hash="top"
+            className="relative z-10 flex shrink-0 items-center"
+            onClick={(event) => {
+              closeMenu();
+              // Already on the homepage: a same-route click would stay put. Jump to the top.
+              if (pathname === "/") {
+                event.preventDefault();
+                const root = document.documentElement;
+                const previous = root.style.scrollBehavior;
+                root.style.scrollBehavior = "auto";
+                window.scrollTo(0, 0);
+                root.style.scrollBehavior = previous;
+              }
+            }}
+          >
             <img
               src={onDark ? PREVIEW_NAV_LOGO_INK.src : PREVIEW_NAV_LOGO.src}
               alt="Admark Digitals"
