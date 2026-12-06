@@ -66,7 +66,7 @@ export function HowItWorks() {
                   className="flex min-h-14 w-full items-center gap-3 py-2 text-left focus-visible:outline-2 focus-visible:outline-offset-2"
                 >
                   <span
-                    className="font-display text-lg font-bold tracking-tight text-tone-accent tabular-nums"
+                    className="font-display text-lg font-bold tracking-tight text-tone-accent-text tabular-nums"
                     aria-hidden
                   >
                     {String(index + 1).padStart(2, "0")}
@@ -96,7 +96,7 @@ export function HowItWorks() {
                   {step.title}
                 </h3>
                 {step.timeframe ? (
-                  <p className="type-caption mt-1 text-tone-accent">{step.timeframe}</p>
+                  <p className="type-caption mt-1 text-tone-accent-text">{step.timeframe}</p>
                 ) : null}
                 <p className="type-body mt-3 text-tone-muted">{step.body}</p>
                 <p className="type-caption mt-3 text-tone-fg">
@@ -124,7 +124,7 @@ export function HowItWorks() {
               className="m-auto w-[min(92vw,26rem)] rounded-card bg-tone-bg p-5 text-tone-fg shadow-2xl backdrop:bg-black/60"
             >
               <div className="flex items-start justify-between gap-4">
-                <p className="font-display text-sm font-bold text-tone-accent tabular-nums">
+                <p className="font-display text-sm font-bold text-tone-accent-text tabular-nums">
                   Step {(openStep ?? 0) + 1} of {steps.length}
                 </p>
                 <button
@@ -143,7 +143,9 @@ export function HowItWorks() {
                 {step.title}
               </h3>
               {step.timeframe ? (
-                <p className="type-caption mt-1 font-medium text-tone-accent">{step.timeframe}</p>
+                <p className="type-caption mt-1 font-medium text-tone-accent-text">
+                  {step.timeframe}
+                </p>
               ) : null}
               <p className="type-body mt-3 text-tone-muted">{step.body}</p>
               <p className="type-body mt-3 text-tone-fg">

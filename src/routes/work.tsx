@@ -220,7 +220,7 @@ function WorkPage() {
 
           <article className="mt-4 grid items-center gap-4 overflow-hidden rounded-card border border-tone-line bg-white/[0.04] p-4 sm:mt-8 sm:gap-8 sm:p-8 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)]">
             <div>
-              <p className="type-caption text-tone-accent">{FEATURED_PROJECT.tag}</p>
+              <p className="type-caption text-tone-accent-text">{FEATURED_PROJECT.tag}</p>
               <h3 className="type-h2 mt-2 text-tone-fg">{FEATURED_PROJECT.name}</h3>
               <p className="type-body-lg mt-2 font-medium text-tone-fg">
                 {FEATURED_PROJECT.headline}
@@ -260,7 +260,7 @@ function WorkPage() {
                   key={project.name}
                   className="rounded-card border border-tone-line bg-white/[0.04] p-4 sm:p-7 md:odd:last:col-span-2"
                 >
-                  <p className="type-caption text-tone-accent">
+                  <p className="type-caption text-tone-accent-text">
                     {project.ref} · {project.tag}
                   </p>
                   <h3 className="type-h3 mt-2 text-tone-fg">{project.name}</h3>

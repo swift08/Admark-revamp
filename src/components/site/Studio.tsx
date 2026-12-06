@@ -67,7 +67,7 @@ export function Studio() {
               key={step.title}
               className="flex w-[68%] shrink-0 flex-col gap-0.5 rounded-2xl border border-tone-line p-3 sm:grid sm:w-auto sm:grid-cols-[4rem_minmax(0,1fr)] sm:items-baseline sm:gap-x-2 sm:gap-y-0 sm:rounded-none sm:border-0 sm:border-t sm:p-0 sm:py-3"
             >
-              <span className="type-h3 text-tone-accent tabular-nums max-sm:text-lg">
+              <span className="type-h3 text-tone-accent-text tabular-nums max-sm:text-lg">
                 {String(index + 1).padStart(2, "0")}
               </span>
               <div>

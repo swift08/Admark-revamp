@@ -148,7 +148,7 @@ function ResearchPage() {
                   rel="noopener noreferrer"
                   className="group grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-4 sm:grid-cols-[2.5rem_minmax(0,1fr)_auto]"
                 >
-                  <span className="type-caption font-medium text-tone-accent tabular-nums max-sm:hidden">
+                  <span className="type-caption font-medium text-tone-accent-text tabular-nums max-sm:hidden">
                     {String(idx + 1).padStart(2, "0")}
                   </span>
                   <div>

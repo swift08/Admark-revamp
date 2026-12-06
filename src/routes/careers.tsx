@@ -139,7 +139,7 @@ function CareersPage() {
                 key={opening.id}
                 className="grid gap-4 py-4 sm:py-6 lg:grid-cols-[3rem_minmax(0,1fr)_auto] lg:items-center lg:gap-8"
               >
-                <span className="type-caption font-medium text-tone-accent tabular-nums max-sm:hidden">
+                <span className="type-caption font-medium text-tone-accent-text tabular-nums max-sm:hidden">
                   {String(idx + 1).padStart(2, "0")}
                 </span>
                 <div>

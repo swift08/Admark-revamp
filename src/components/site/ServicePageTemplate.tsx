@@ -151,7 +151,7 @@ export function ServicePageTemplate({ service, otherServices }: ServicePageTempl
                   ROW_ITEM,
                 )}
               >
-                <span className="type-caption font-medium text-tone-accent tabular-nums">
+                <span className="type-caption font-medium text-tone-accent-text tabular-nums">
                   {String(idx + 1).padStart(2, "0")}
                 </span>
                 <h3 className="type-h3 mt-3 text-tone-fg">{item.title}</h3>

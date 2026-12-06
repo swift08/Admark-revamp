@@ -62,6 +62,9 @@
   --ds-accent: var(--brand-red);
   /* Same logo scarlet on dark grounds (accents are large text, so 3:1 is enough). */
   --ds-accent-on-dark: var(--brand-red);
+  /* Accent for small text (numbers, labels), which needs 4.5:1. Brand red passes on light grounds
+     only; dark and red tones override it below. Use via text-tone-accent-text. */
+  --ds-accent-text: var(--brand-red);
   --ds-dot: var(--brand-red);
   --ds-eyebrow-fg: var(--ds-fg-muted);
   --ds-outline: color-mix(in srgb, #0a0a0a 50%, transparent);
@@ -95,6 +98,7 @@
   --color-tone-muted: var(--ds-fg-muted);
   --color-tone-line: var(--ds-line);
   --color-tone-accent: var(--ds-accent);
+  --color-tone-accent-text: var(--ds-accent-text);
   --radius-sheet: var(--ds-radius-sheet);
   --radius-card: var(--ds-radius-card);
   --container-sheet: var(--ds-w-sheet);
@@ -113,6 +117,7 @@
   --ds-fg-muted: color-mix(in srgb, #0a0a0a 64%, transparent);
   --ds-line: color-mix(in srgb, #0a0a0a 10%, transparent);
   --ds-accent: var(--brand-red);
+  --ds-accent-text: var(--brand-red);
   --ds-dot: var(--brand-red);
   --ds-eyebrow-fg: var(--ds-fg-muted);
   --ds-outline: color-mix(in srgb, #0a0a0a 50%, transparent);
@@ -129,6 +134,7 @@
 [data-tone="tint"] {
   --ds-bg: var(--ds-tint);
   --ds-accent: var(--brand-red);
+  --ds-accent-text: var(--brand-red);
   --ds-dot: var(--brand-red);
   --ds-focus: var(--brand-red);
 }
@@ -139,6 +145,7 @@
   --ds-fg-muted: color-mix(in srgb, #ffffff 72%, transparent);
   --ds-line: color-mix(in srgb, #ffffff 14%, transparent);
   --ds-accent: var(--ds-accent-on-dark);
+  --ds-accent-text: #ff3d3d; /* 5.7:1 on #0a0a0a; brand red is 4.0:1 */
   --ds-eyebrow-fg: #ffffff;
   --ds-outline: color-mix(in srgb, #ffffff 55%, transparent);
   --ds-outline-hover: color-mix(in srgb, #ffffff 12%, transparent);
@@ -156,6 +163,7 @@
   --ds-fg-muted: #ffffff; /* muted white fails 4.5:1 on red */
   --ds-line: color-mix(in srgb, #ffffff 35%, transparent);
   --ds-accent: #ffffff; /* 4.7:1 on red. Heading accents add an underline (.ds-accent) so they still read as emphasis. */
+  --ds-accent-text: #ffffff;
   --ds-dot: #ffffff;
   --ds-eyebrow-fg: #ffffff;
   --ds-outline: color-mix(in srgb, #ffffff 85%, transparent);

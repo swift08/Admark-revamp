@@ -329,7 +329,7 @@ function ToolsPage() {
                 key={step.name}
                 className={cn("rounded-card border border-tone-line bg-white p-4 sm:p-5", ROW_ITEM)}
               >
-                <p className="type-caption font-medium text-tone-accent">
+                <p className="type-caption font-medium text-tone-accent-text">
                   Step {String(index + 1).padStart(2, "0")}
                 </p>
                 <h3 className="type-h3 mt-2 text-tone-fg">{step.name}</h3>

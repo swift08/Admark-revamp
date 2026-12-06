@@ -315,7 +315,9 @@ function ServicesIndexPage() {
                   {/* Left 4 cols: category summary + CTA */}
                   <div className="flex flex-col justify-between gap-3 rounded-card border border-white/15 bg-white/[0.04] p-4 sm:gap-5 sm:p-6 lg:col-span-4 lg:h-full">
                     <div>
-                      <p className="type-caption font-medium text-tone-accent">{category.label}</p>
+                      <p className="type-caption font-medium text-tone-accent-text">
+                        {category.label}
+                      </p>
                       <p className="type-body mt-1.5 text-tone-fg sm:type-body-lg sm:mt-2">
                         {category.summary}
                       </p>
@@ -411,7 +413,7 @@ function ServicesIndexPage() {
                 className="ds-lift group flex w-[78%] shrink-0 flex-col justify-between gap-3 rounded-card border border-tone-line bg-white p-4 transition-colors hover:border-black/40 sm:p-5 md:w-auto"
               >
                 <div>
-                  <p className="type-caption font-medium text-tone-accent">{item.outcome}</p>
+                  <p className="type-caption font-medium text-tone-accent-text">{item.outcome}</p>
                   <h3 className="mt-1.5 font-display text-lg font-medium tracking-tight text-tone-fg">
                     {item.client}
                   </h3>
