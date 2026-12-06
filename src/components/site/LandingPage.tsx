@@ -371,7 +371,7 @@ export function LandingFooter() {
         <div className="ds-inner">
           <div className="grid grid-cols-2 gap-x-6 gap-y-0 sm:gap-y-10 md:grid-cols-4 xl:grid-cols-[1.9fr_1.1fr_1.4fr_1fr_1fr] xl:gap-x-8">
             <div className="col-span-2 border-b border-tone-line pb-6 sm:border-b-0 sm:pb-0 md:col-span-4 xl:col-span-1">
-              <Link to="/" hash="top" className="mb-3 inline-flex sm:mb-5">
+              <Link to="/" hash="top" aria-label="Admark Digitals" className="mb-3 inline-flex sm:mb-5">
                 {/* Same 15 KB WebP as the hero nav. The old PNG was 103 KB and React preloaded it at the top of every load. */}
                 <img
                   {...densitySrc(PREVIEW_NAV_LOGO.src)}

@@ -10,7 +10,7 @@ export function FreeToolsBand() {
   return (
     // No Start a Project here on purpose: the band is a single row and its own link is "Open the tool".
     <Section id="tools" label="Free tools" tone="red" pad="compact" cta={false}>
-      <div className="rounded-2xl bg-white p-4 text-tone-fg sm:rounded-none sm:bg-transparent sm:p-0">
+      <div className="tools-phone-sheet rounded-2xl bg-white p-4 text-tone-fg sm:rounded-none sm:bg-transparent sm:p-0">
         <div className="grid items-center gap-3 sm:gap-6 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-12">
           <div>
             <Eyebrow className="max-sm:hidden">Free tools</Eyebrow>
@@ -25,16 +25,16 @@ export function FreeToolsBand() {
               Simple tools to save time and run your business smoothly. More launching soon.
             </p>
             {live ? (
-              <div className="mt-3 flex items-center justify-between gap-3 border-t border-tone-line pt-3 sm:hidden">
+              <div className="mt-3 flex flex-col items-start gap-3 border-t border-tone-line pt-3 sm:hidden">
                 <div className="min-w-0">
                   <span className="inline-flex items-center rounded-full bg-brand-red px-2.5 py-0.5 text-sm font-medium text-white">
                     Available
                   </span>
-                  <p className="mt-2 font-display text-xl font-medium tracking-tight text-tone-fg">
+                  <p className="mt-2 font-display text-xl font-medium tracking-tight text-balance text-tone-fg">
                     {live.name}
                   </p>
                 </div>
-                <Button variant="secondary" href={PREVIEW_TOOLS_URL} arrow className="shrink-0">
+                <Button variant="secondary" href={PREVIEW_TOOLS_URL} arrow>
                   Open the tool
                 </Button>
               </div>

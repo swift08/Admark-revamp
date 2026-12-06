@@ -148,6 +148,7 @@ export function MainNav({ priorityLogo = false }: MainNavProps) {
           <Link
             to="/"
             hash="top"
+            aria-label="Admark Digitals"
             className="relative z-10 flex shrink-0 items-center"
             onClick={(event) => {
               closeMenu();

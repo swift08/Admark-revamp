@@ -111,6 +111,7 @@ export const Route = createRootRoute({
       ...ogImageTags(),
     ],
     links: [
+      { rel: "icon", type: "image/png", href: "/icon-192.png", sizes: "192x192" },
       { rel: "icon", type: "image/png", href: "/favicon-32.png", sizes: "32x32" },
       { rel: "apple-touch-icon", href: "/apple-touch-icon.png", sizes: "180x180" },
       { rel: "manifest", href: "/manifest.webmanifest" },

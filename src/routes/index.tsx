@@ -132,6 +132,11 @@ function Home() {
         isPartOf: { "@id": `${SITE_URL}#website` },
         about: { "@id": `${SITE_URL}#organization` },
         publisher: { "@id": `${SITE_URL}#organization` },
+        author: {
+          "@type": "Organization",
+          "@id": `${SITE_URL}#organization`,
+          name: "Admark Digitals",
+        },
       },
       ...SCAN_PROFILES.map((person) => ({
         "@type": "Person",

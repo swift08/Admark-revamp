@@ -42,7 +42,7 @@ function earlyRedirect(request: Request): Response | null {
   if (request.method !== "GET" && request.method !== "HEAD") return null;
   const url = new URL(request.url);
   if (url.pathname === "/favicon.ico") {
-    return Response.redirect(new URL("/favicon.png", url.origin), 308);
+    return Response.redirect(new URL("/icon-192.png", url.origin), 308);
   }
   if (url.pathname.length > 1 && url.pathname.endsWith("/")) {
     url.pathname = url.pathname.replace(/\/+$/, "") || "/";
