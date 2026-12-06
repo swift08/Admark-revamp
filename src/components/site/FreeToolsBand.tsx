@@ -10,7 +10,40 @@ export function FreeToolsBand() {
   return (
     // No Start a Project here on purpose: the band is a single row and its own link is "Open the tool".
     <Section id="tools" label="Free tools" tone="red" pad="compact" cta={false}>
-      <div className="grid items-center gap-3 sm:gap-6 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-12">
+      {/* Phones: one white card holding the heading, the tool and both links. */}
+      <div data-tone="light" className="rounded-2xl bg-white p-4 text-tone-fg sm:hidden">
+        <Heading
+          size="h2"
+          as="h2"
+          text="Free tools for small businesses"
+          accent="small businesses"
+          className="max-w-xl text-[min(5.6vw,1.6rem)] whitespace-nowrap"
+        />
+        {live ? (
+          <div className="mt-3 flex items-center justify-between gap-3 border-t border-tone-line pt-3">
+            <div className="min-w-0">
+              <span className="inline-flex items-center rounded-full bg-brand-red px-2.5 py-0.5 text-sm font-medium text-white">
+                Available
+              </span>
+              <p className="mt-2 font-display text-xl font-medium tracking-tight text-tone-fg">
+                {live.name}
+              </p>
+            </div>
+            <Button variant="secondary" href={PREVIEW_TOOLS_URL} arrow className="shrink-0">
+              Open the tool
+            </Button>
+          </div>
+        ) : null}
+        <Link
+          to="/tools"
+          className="type-body mt-1 inline-flex min-h-11 items-center gap-1 font-medium underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2"
+        >
+          See all free tools
+          <ArrowUpRight className="size-4" aria-hidden />
+        </Link>
+      </div>
+
+      <div className="grid items-center gap-3 max-sm:hidden sm:gap-6 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-12">
         <div>
           <Eyebrow className="max-sm:hidden">Free tools</Eyebrow>
           <Heading

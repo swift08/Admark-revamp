@@ -109,7 +109,8 @@ export function FloatingStories() {
             </figcaption>
           </div>
 
-          <ul className="grid grid-cols-2 gap-3">
+          {/* The previous / next buttons above already switch stories on phones. */}
+          <ul className="grid grid-cols-2 gap-3 max-sm:hidden">
             {stories.map((item, itemIndex) => {
               const isActive = itemIndex === index;
               return (
