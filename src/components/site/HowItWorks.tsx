@@ -1,5 +1,5 @@
 import { Plus, X } from "lucide-react";
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Button, Eyebrow, GetQuoteButton, Heading } from "@/components/system";
 import { useCmsSnapshot } from "@/cms/CmsProvider";
 import { getHomepage, getPublishedInstagram } from "@/cms/public";
@@ -178,28 +178,24 @@ export function HowItWorks() {
           {instaItems.length > 0 ? (
             <ul
               ref={instaRef}
-              className="mt-4 -mr-[var(--ds-pad-x)] flex items-start gap-2.5 overflow-x-auto pr-[var(--ds-pad-x)] pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:mr-0 lg:overflow-visible lg:pr-0 lg:pb-0"
+              className="mt-4 -mr-[var(--ds-pad-x)] flex items-start gap-2.5 overflow-x-auto pr-[var(--ds-pad-x)] pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:mr-0 lg:pr-0 lg:pb-0"
             >
               {instaItems.map((item) => {
-                const ratio = (item.width ?? 4) / (item.height ?? 5);
+                const width = item.width ?? 4;
+                const height = item.height ?? 5;
                 return (
                   <li
                     key={item.imageSrc}
-                    // On desktop each tile grows in proportion to its own shape, so every tile ends up the same height.
-                    style={{ "--tile-ratio": ratio } as CSSProperties}
-                    className={
-                      item.type === "reel"
-                        ? "w-[42%] shrink-0 sm:w-[26%] lg:w-auto lg:min-w-0 lg:[flex:var(--tile-ratio)_1_0%]"
-                        : "w-[62%] shrink-0 sm:w-[36%] lg:w-auto lg:min-w-0 lg:[flex:var(--tile-ratio)_1_0%]"
-                    }
+                    // Height is capped so a short row stays thumbnail-sized instead of stretching to fill the sheet.
+                    style={{ aspectRatio: `${width} / ${height}` }}
+                    className="h-[clamp(12.5rem,26vw,18rem)] w-auto shrink-0"
                   >
                     <a
                       href={item.href}
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={`Open on Instagram: ${item.alt}`}
-                      style={{ aspectRatio: `${item.width ?? 4} / ${item.height ?? 5}` }}
-                      className="ds-lift group relative block w-full overflow-hidden rounded-2xl bg-black/5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--ds-outline)]"
+                      className="ds-lift group relative block size-full overflow-hidden rounded-2xl bg-black/5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--ds-outline)]"
                     >
                       <img
                         src={item.imageSrc}
