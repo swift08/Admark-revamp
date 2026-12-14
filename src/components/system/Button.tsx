@@ -4,7 +4,7 @@ import type { MouseEventHandler, ReactNode } from "react";
 import { CTA } from "@/components/system/cta";
 import { WhatsAppIcon } from "@/components/system/WhatsAppIcon";
 import { CONTACT_WHATSAPP_URL } from "@/lib/contact";
-import { pushClickEmail, pushCtaClick, pushGenerateLead } from "@/lib/gtm";
+import { pushContactClick, pushCtaClick } from "@/lib/gtm";
 import { cn } from "@/lib/utils";
 
 export type ButtonVariant = "primary" | "secondary" | "whatsapp";
@@ -78,11 +78,11 @@ export function Button(props: ButtonProps) {
     const labelText = typeof children === "string" ? children : undefined;
     const handleClick: MouseEventHandler<HTMLAnchorElement> = (event) => {
       if (variant === "whatsapp") {
-        pushGenerateLead("whatsapp");
+        pushContactClick("whatsapp", "button");
       } else if (href.startsWith("mailto:")) {
-        pushClickEmail(href.slice(7));
+        pushContactClick("email", "button");
       } else if (href.startsWith("tel:")) {
-        pushGenerateLead("phone");
+        pushContactClick("phone", "button");
       } else if (variant === "primary" && labelText) {
         pushCtaClick(labelText, href);
       }

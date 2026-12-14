@@ -31,7 +31,7 @@ import {
   SITE_PRODUCT_LINKS,
   SITE_SERVICE_LINKS,
 } from "@/data/site-links";
-import { pushClickEmail, pushGenerateLead } from "@/lib/gtm";
+import { pushContactClick } from "@/lib/gtm";
 import { useInPageHashLinks } from "@/lib/scroll";
 import HeroProductCard, { HeroProductScene } from "@/components/site/HeroProductCard";
 import { MainNav } from "@/components/site/MainNav";
@@ -407,7 +407,7 @@ export function LandingFooter() {
                 <li>
                   <a
                     href={`mailto:${CONTACT_EMAIL}`}
-                    onClick={() => pushClickEmail(CONTACT_EMAIL)}
+                    onClick={() => pushContactClick("email", "landing_page")}
                     className={FOOTER_LINK}
                   >
                     {CONTACT_EMAIL}
@@ -418,7 +418,7 @@ export function LandingFooter() {
                     href={CONTACT_WHATSAPP_URL}
                     target="_blank"
                     rel="noopener noreferrer"
-                    onClick={() => pushGenerateLead("whatsapp")}
+                    onClick={() => pushContactClick("whatsapp", "landing_page")}
                     className={FOOTER_LINK}
                   >
                     WhatsApp

@@ -5,7 +5,7 @@ import { Button, Eyebrow, Section } from "@/components/system";
 import { PREVIEW_NEEDS, PREVIEW_PRODUCT_NEEDS } from "@/data/preview-landing";
 import { attributionFooter, captureAttribution } from "@/lib/attribution";
 import { CONTACT_WHATSAPP_BASE_URL, CONTACT_WHATSAPP_URL } from "@/lib/contact";
-import { pushFormStart, pushFormSubmit, pushGenerateLead } from "@/lib/gtm";
+import { pushContactHandoff } from "@/lib/gtm";
 import { PHONE_ERROR, parsePhone } from "@/lib/phone";
 import { cn } from "@/lib/utils";
 
@@ -54,7 +54,6 @@ export function ContactSection({
   const [sentName, setSentName] = useState("");
   /** Changing this key remounts the form, which clears every field after the pop-up closes. */
   const [formKey, setFormKey] = useState(0);
-  const formStarted = useRef(false);
   const timer = useRef<number | undefined>(undefined);
   const thanksDialog = useRef<HTMLDialogElement>(null);
   const needSelect = useRef<HTMLSelectElement>(null);
@@ -134,11 +133,9 @@ export function ContactSection({
     setWaUrl(url);
     setSentName(name.split(/\s+/)[0] ?? "");
     setStatus("sending");
-    pushGenerateLead("whatsapp");
-    // Analytics: GTM is set up in this repo, so this is a real event. No name or phone is sent.
-    pushFormSubmit("contact", { need: need || "Described in message", ...attribution });
     // Opened straight from the click, exactly as before, so pop-up blockers allow it.
     window.open(url, "_blank", "noopener,noreferrer");
+    pushContactHandoff();
     timer.current = window.setTimeout(() => setStatus("sent"), HANDOFF_MS);
   }
 
@@ -178,12 +175,7 @@ export function ContactSection({
           <form
             key={formKey}
             onSubmit={handleSubmit}
-            onFocus={() => {
-              if (!formStarted.current) {
-                formStarted.current = true;
-                pushFormStart(id);
-              }
-            }}
+            id="contact-enquiry"
             noValidate
             className="grid gap-3.5 md:gap-4"
           >

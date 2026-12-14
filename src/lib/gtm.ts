@@ -37,50 +37,39 @@ export function pushGtmPageView(payload: GtmPageViewPayload): void {
   pushEvent(payload);
 }
 
-export type LeadMethod = "form" | "phone" | "whatsapp";
-
-/** Fired from a user action (never on page load). For forms, call only after validation passes. */
-export function pushGenerateLead(method: LeadMethod): void {
-  pushEvent({ event: "generate_lead", method });
-  if (method === "phone") pushEvent({ event: "click_phone" });
-  if (method === "whatsapp") pushEvent({ event: "click_whatsapp" });
-}
-
-/** Fired once when a visitor begins interacting with the enquiry form. */
-export function pushFormStart(formId: string): void {
-  pushEvent({ event: "form_start", form_id: formId });
-}
-
-/** Fired when a form is submitted (a user action, never on page load). `fields` carries extra context. */
-export function pushFormSubmit(
-  formId: string,
-  fields: Record<string, string | undefined> = {},
-): void {
-  pushEvent({ event: "form_submit", form_id: formId, ...fields });
-}
-
-/** Fired when a visitor clicks a mailto: email link. */
-export function pushClickEmail(email?: string): void {
-  pushEvent({ event: "click_email", ...(email ? { email } : {}) });
-}
-
-/** Fired when a visitor clicks a tel: phone link. */
-export function pushClickPhone(phone?: string): void {
-  pushEvent({ event: "click_phone", ...(phone ? { phone } : {}) });
-}
-
-/** Fired when a visitor clicks a WhatsApp CTA link. */
-export function pushClickWhatsapp(location?: string): void {
-  pushEvent({ event: "click_whatsapp", ...(location ? { location } : {}) });
-}
-
-/** Fired when a visitor clicks an important CTA button. */
-export function pushCtaClick(label: string, destination?: string): void {
+// Reset optional fields on every event so GTM cannot reuse previous click details.
+function interaction(event: string, fields: Record<string, string> = {}) {
   pushEvent({
-    event: "cta_click",
-    cta_label: label,
-    ...(destination ? { cta_destination: destination } : {}),
+    event,
+    method: undefined,
+    form_id: undefined,
+    cta_label: undefined,
+    cta_destination: undefined,
+    contact_location: undefined,
+    ...fields,
   });
+}
+
+// GA4 enhanced measurement owns form_start and form_submit. This event only
+// indicates a validated WhatsApp handoff attempt, never message delivery.
+export function pushContactHandoff() {
+  interaction("contact_handoff", { method: "whatsapp", form_id: "contact" });
+}
+
+export function pushContactClick(method: "email" | "phone" | "whatsapp", location: string) {
+  interaction("click_" + method, { method, contact_location: location });
+}
+
+export function pushCtaClick(label: string, destination: string): void {
+  let target = "other";
+  try {
+    const url = new URL(destination, window.location.origin);
+    if (url.origin === window.location.origin) target = url.pathname;
+    else if (["http:", "https:"].includes(url.protocol)) target = url.hostname;
+  } catch {
+    // Ignore malformed destinations without interrupting the click.
+  }
+  interaction("cta_click", { cta_label: label.slice(0, 100), cta_destination: target });
 }
 
 declare global {
