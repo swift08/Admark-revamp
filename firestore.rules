@@ -25,6 +25,10 @@ rules_version = '2';
 // never visible on the public site or through the public REST API.
 // Publishing copies a draft into cms and deletes it from cmsDrafts.
 //
+// Collection: cmsAdmin
+// Document ID: performance. Aggregated monthly analytics entered in the CMS.
+// ONLY verified team members may read or write it; public pages never use it.
+//
 // Nothing else in this database is readable or writable.
 //
 // Team access requires a verified Google account whose email is on the
@@ -143,6 +147,19 @@ service cloud.firestore {
       allow create, update: if isTeamMember() && docId != 'meta'
         && (isValidArrayDoc(docId) || isValidObjectDoc(docId));
       allow delete: if isTeamMember();
+    }
+
+    // Private, aggregated analytics entered in the CMS. This is never read by public pages.
+    match /cmsAdmin/{docId} {
+      allow get: if isTeamMember() && docId == 'performance';
+      allow list: if false;
+      allow create, update: if isTeamMember()
+        && docId == 'performance'
+        && request.resource.data.keys().hasOnly(['reports', 'updatedAt'])
+        && request.resource.data.reports is list
+        && request.resource.data.reports.size() <= 36
+        && freshTimestamp();
+      allow delete: if false;
     }
 
     match /{document=**} {

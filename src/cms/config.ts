@@ -14,6 +14,15 @@ export function isFirebaseConfigured() {
   return Boolean(firebaseConfig.apiKey && firebaseConfig.projectId && firebaseConfig.appId);
 }
 
+/** Firebase-free editing is permitted only on a loopback Vite development server. */
+export function canUseLocalCms() {
+  return (
+    import.meta.env.DEV &&
+    typeof window !== "undefined" &&
+    ["localhost", "127.0.0.1", "::1"].includes(window.location.hostname)
+  );
+}
+
 /** Firestore paths: one doc per module under collection `cms` (what the live site shows). */
 export const CMS_COLLECTION = "cms";
 
@@ -22,3 +31,6 @@ export const CMS_COLLECTION = "cms";
  * so a draft is never visible on the public site or through the public REST API.
  */
 export const CMS_DRAFTS_COLLECTION = "cmsDrafts";
+
+/** Team-only reports used by the private CMS performance dashboard. */
+export const CMS_ADMIN_COLLECTION = "cmsAdmin";

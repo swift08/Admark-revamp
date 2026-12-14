@@ -3,7 +3,7 @@ import { useEffect, useState, type ReactNode } from "react";
 import type { User } from "firebase/auth";
 import { cmsAuthErrorMessage, signInCmsWithGoogle, signOutCms, subscribeCmsAuth } from "@/cms/auth";
 import { CMS_MODULES, CMS_MODULE_KEY } from "@/cms/types";
-import { isFirebaseConfigured } from "@/cms/firebase";
+import { canUseLocalCms, isFirebaseConfigured } from "@/cms/firebase";
 import { hydrateCmsCache, importSeedToFirestore } from "@/cms/store";
 import { useDraftKeys } from "@/cms/use-drafts";
 import { cn } from "@/lib/utils";
@@ -117,6 +117,9 @@ export function AdminShell({ children }: { children?: ReactNode }) {
   const uid = user?.uid;
   useEffect(() => {
     if (!ready) return;
+    // Local editing is a development convenience. A production build without Firebase must
+    // never fall back to an unauthenticated editor.
+    if (!isFirebaseConfigured() && !canUseLocalCms()) return;
     if (isFirebaseConfigured() && !uid) {
       setContent("ready");
       return;
@@ -140,7 +143,30 @@ export function AdminShell({ children }: { children?: ReactNode }) {
     setNavOpen(false);
   }, [pathname]);
 
-  if (!ready || content === "loading") {
+  if (!ready) {
+    return (
+      <div className="cms-app flex min-h-screen items-center justify-center bg-[var(--cms-bg)]">
+        <p className="text-[14px] text-[var(--cms-muted)]">Loading content…</p>
+      </div>
+    );
+  }
+
+  if (!isFirebaseConfigured() && !canUseLocalCms()) {
+    return (
+      <div className="cms-app flex min-h-screen items-center justify-center bg-[var(--cms-bg)] px-4">
+        <div className="w-full max-w-[420px] rounded-[18px] bg-[var(--cms-surface)] p-8 text-center shadow-[var(--cms-shadow)]">
+          <p className="text-[15px] font-semibold text-[var(--cms-ink)]">
+            The CMS is temporarily unavailable.
+          </p>
+          <p className="mt-2 text-[13px] text-[var(--cms-muted)]">
+            Secure sign-in is not configured for this site. Please contact the Admark team.
+          </p>
+        </div>
+      </div>
+    );
+  }
+
+  if (content === "loading") {
     return (
       <div className="cms-app flex min-h-screen items-center justify-center bg-[var(--cms-bg)]">
         <p className="text-[14px] text-[var(--cms-muted)]">Loading content…</p>

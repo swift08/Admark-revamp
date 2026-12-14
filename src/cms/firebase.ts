@@ -1,15 +1,21 @@
 /**
  * Firebase client for the Content CMS. Only the admin imports this file; public pages use
  * `@/cms/config` and `@/cms/cache` so they never download the SDK.
- * When VITE_FIREBASE_* env vars are missing, helpers return null and the store
- * falls back to seed + localStorage so local/dev never breaks.
+ * When VITE_FIREBASE_* env vars are missing, helpers return null. The store may use
+ * seed + localStorage only on a loopback development server; production fails closed.
  */
 import { initializeApp, getApps, type FirebaseApp } from "firebase/app";
 import { getAuth, type Auth } from "firebase/auth";
 import { getFirestore, type Firestore } from "firebase/firestore";
 import { firebaseConfig, isFirebaseConfigured } from "@/cms/config";
 
-export { CMS_COLLECTION, CMS_DRAFTS_COLLECTION, isFirebaseConfigured } from "@/cms/config";
+export {
+  canUseLocalCms,
+  CMS_ADMIN_COLLECTION,
+  CMS_COLLECTION,
+  CMS_DRAFTS_COLLECTION,
+  isFirebaseConfigured,
+} from "@/cms/config";
 
 let app: FirebaseApp | null = null;
 let auth: Auth | null = null;

@@ -342,9 +342,9 @@ export const CMS_MODULES = [
   },
   {
     id: "kpis",
-    title: "KPIs",
+    title: "Homepage stats",
     path: "/admin/kpis",
-    blurb: "Hero and About stats (value + label).",
+    blurb: "Numbers displayed on the homepage; separate from private performance reports.",
     group: "proof",
   },
   {

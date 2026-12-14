@@ -6,7 +6,7 @@
  *
  * Editors always work on live + drafts ("working"). "Save draft" writes the draft copy;
  * "Publish" writes the live copy and removes the draft. Nothing reaches the public site
- * until it is published. In local mode (no Firebase) there are no drafts: saving is publishing.
+ * until it is published. In loopback development without Firebase there are no drafts: saving is local.
  */
 import { buildCmsSeed } from "@/cms/seed";
 import {
@@ -19,6 +19,7 @@ import {
 import {
   CMS_COLLECTION,
   CMS_DRAFTS_COLLECTION,
+  canUseLocalCms,
   getCmsAuth,
   getCmsFirestore,
   isFirebaseConfigured,
@@ -109,6 +110,9 @@ async function readModules(collectionName: string): Promise<Partial<CmsSnapshot>
  */
 export async function hydrateCmsCache(): Promise<CmsSnapshot> {
   if (!isFirebaseConfigured()) {
+    if (!canUseLocalCms()) {
+      throw new Error("Secure CMS sign-in is not configured for this production site.");
+    }
     const local = loadLocalSnapshot();
     live = local;
     working = local;
@@ -164,6 +168,9 @@ export async function saveCmsModules(patch: Partial<CmsSnapshot>, mode: SaveMode
   }
 
   if (!isFirebaseConfigured()) {
+    if (!canUseLocalCms()) {
+      throw new Error("Secure CMS sign-in is not configured for this production site.");
+    }
     const next = { ...(working ?? loadLocalSnapshot()), ...patch } as CmsSnapshot;
     writeLocalOverlay(next);
     live = next;

@@ -1,6 +1,7 @@
 ﻿import { Link, createFileRoute } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import { Search } from "lucide-react";
+import { PerformanceDashboard } from "@/components/cms/PerformanceDashboard";
 import { isFirebaseConfigured } from "@/cms/firebase";
 import {
   discardCmsDrafts,
@@ -95,6 +96,8 @@ function AdminHome() {
             : " Local saves until Firebase is connected."}
         </p>
       </header>
+
+      <PerformanceDashboard />
 
       {draftKeys.length > 0 ? (
         <section className={panelClass} aria-label="Unpublished changes">
