@@ -7,7 +7,7 @@ import { MobileDisclosure } from "@/components/site/MobileDisclosure";
 import { PageShell } from "@/components/site/PageShell";
 import { Button, CONTACT_HREF, Eyebrow, Heading, Section } from "@/components/system";
 import { FEATURED_PROJECT } from "@/data/work";
-import { absoluteUrl, orgRef, webPageNode } from "@/lib/schema";
+import { absoluteUrl, webPageNode } from "@/lib/schema";
 import { OG_IMAGE, ogImageTags } from "@/lib/seo";
 
 export const Route = createFileRoute("/products")({
@@ -150,37 +150,12 @@ const BADGE = "type-caption inline-flex items-center rounded-full px-2.5 py-0.5 
 const PUBLIC_PRODUCTS = PRODUCTS;
 
 function buildProductsSchema() {
-  const products = PUBLIC_PRODUCTS.map((product) => {
-    const isComingSoon = Boolean(product.early);
-    const description = product.early?.description ?? product.line;
-    const url =
-      product.id === "rexu" ? FEATURED_PROJECT.url : absoluteUrl(`/products#${product.id}`);
-    const featureList = product.features ?? product.early?.benefits;
-    return {
-      "@type": "Product" as const,
-      "@id": absoluteUrl(`/products#${product.id}`),
-      name: product.name,
-      description,
-      brand: { "@type": "Brand" as const, name: "Admark Digitals" },
-      manufacturer: orgRef(),
-      url,
-      category: product.kind,
-      ...(featureList && featureList.length > 0
-        ? {
-            additionalProperty: featureList.map((name) => ({
-              "@type": "PropertyValue" as const,
-              name,
-            })),
-          }
-        : {}),
-      offers: {
-        "@type": "Offer" as const,
-        url: absoluteUrl(`/products#${product.id}`),
-        availability: isComingSoon ? "https://schema.org/PreOrder" : "https://schema.org/InStock",
-        seller: orgRef(),
-      },
-    };
-  });
+  const items = PUBLIC_PRODUCTS.map((product) => ({
+    name: product.name,
+    description: product.early?.description ?? product.line,
+    url:
+      product.id === "rexu" ? FEATURED_PROJECT.url : absoluteUrl(`/products#${product.id}`),
+  }));
   const listId = `${absoluteUrl("/products")}#itemlist`;
   return {
     "@context": "https://schema.org",
@@ -198,14 +173,13 @@ function buildProductsSchema() {
         "@type": "ItemList",
         "@id": listId,
         name: "Admark Digitals products",
-        numberOfItems: products.length,
-        itemListElement: products.map((product, index) => ({
+        numberOfItems: items.length,
+        itemListElement: items.map((item, index) => ({
           "@type": "ListItem",
           position: index + 1,
-          item: { "@id": product["@id"] },
+          item: { "@type": "Thing", ...item },
         })),
       },
-      ...products,
     ],
   };
 }

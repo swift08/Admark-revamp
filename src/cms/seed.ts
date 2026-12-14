@@ -38,7 +38,7 @@ export function defaultHomepage(): CmsHomepage {
       line2: "Run your business",
       accentLine: "on one system.",
       subcopy:
-        "We design and build custom software, websites, apps and automations that simplify operations, reduce manual work and help businesses grow.",
+        "Based in Mysuru, we build custom ERP, CRM, billing software, websites, apps and WhatsApp automation around your team’s daily work.",
       primaryCtaLabel: "Book a Free Consultation",
       secondaryCtaLabel: "See Our Work",
       trustedByLabel: "Trusted by",

@@ -2,7 +2,7 @@
 
 export const PREVIEW_TITLE = "Admark Digitals | Business Technology Consultancy in Mysuru";
 export const PREVIEW_DESCRIPTION =
-  "Admark Digitals helps businesses solve operational challenges through custom software, AI automation, web applications and business technology consulting.";
+  "Custom ERP, CRM, billing software, websites and WhatsApp automation for businesses in Mysuru and across India. Book a free consultation.";
 
 export const PREVIEW_AEO_LEAD =
   "Admark Digitals is a business technology consultancy. We help small and growing businesses, across industries, fix operational problems with ERP, CRM, billing, websites, apps and WhatsApp automation.";
